@@ -1,4 +1,43 @@
 {
   "updated": "2026-12-22",
-  "jobs": []
+  "jobs": [
+    {
+      "added": "2026-12-22",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "phone": "",
+      "email": "",
+      "id": "ratman-barber-jezyce-2026-12",
+      "name": "RATMAN, barbershop",
+      "role": "barberka",
+      "area": "Jeżyce",
+      "address": "ul. Jana Henryka Dąbrowskiego 36/1, 60-843 Poznań",
+      "web": "https://www.pracuj.pl/praca/barber-barberka-poznan,oferta,1005243253",
+      "pay": "4 500–6 000 zł brutto (zlecenie)",
+      "contract": "umowa o pracę, zlecenie или B2B",
+      "about": "Объявление до 26 декабря, откликайся сразу. Есть отметка «bez doświadczenia», зовут и тех, у кого мало опыта. При этом в требованиях мужские стрижки и борода: честно напиши, что ты после школы и хочешь доучиться. Соглашайся на umowa o pracę или zlecenie, не на B2B.",
+      "src": "pracuj.pl, до 26.12.2026",
+      "prio": 1
+    },
+    {
+      "added": "2026-12-22",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "phone": "",
+      "email": "",
+      "id": "ekstraktt-barber-wilda-2026-12",
+      "name": "Studio Urody Ekstraktt",
+      "role": "barberka / fryzjerka męska",
+      "area": "Wilda",
+      "address": "ul. Mieczysława Niedziałkowskiego 10A, Poznań",
+      "web": "https://www.pracuj.pl/praca/barber-fryzjer-meski-poznan-mieczyslawa-niedzialkowskiego-10a,oferta,1005259984",
+      "pay": "",
+      "contract": "umowa o pracę, pełny etat",
+      "about": "Смены 8–16 и 12–20, вторник–суббота. Обещают доучить, но просят опыт мужских стрижек и бороды, так что это запасной вариант. В письме подчеркни практику в салоне и готовность учиться.",
+      "src": "pracuj.pl, до 03.01.2027",
+      "prio": 3
+    }
+  ]
 }

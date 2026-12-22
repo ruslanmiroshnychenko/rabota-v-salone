@@ -55,19 +55,16 @@ const CVGEN = (() => {
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1), cyr = s => /[а-яёіїєґ]/i.test(s);
   const plain = s => String(s || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
-  // Название для CV: без «Sp. z o.o.», адреса и слов по-русски
-  const firm = p => { const n = plain(p.name).split(",")[0].replace(/\s*Sp\. z o\.? ?o\.?/i, "").trim(); return !n || cyr(n) || /^(salon|salon fryzjerski|pup.*)$/i.test(n) ? "" : n; };
-
   const build = (id, p, over) => {
     const t = TYPE[id] || TYPE.salon, c = { id: TYPE[id] ? id : "salon", headline: t.headline, sub: t.sub, profile: [t.intro, `Szukam pracy jako **${t.target}** w Poznaniu. ${t.goal} Mówię po polsku, ukraińsku i rosyjsku.`], chips: ["Dostępna od zaraz", "Pełny lub część etatu", "Praca na zmiany", "Praca w weekendy"], file: t.file, why: [], miss: [] };
     let sk = t.skills, ex = t.exp;
     const extra = ["Mieszkam w Poznaniu, mogę rozpocząć pracę od zaraz."];
     if (p && p.group !== "pup") {
-      const raw = [p.name, p.role, p.about, p.contract, p.ad].join(" "), x = norm(raw), roleX = norm(p.role + " " + p.name), f = p.fit || {}, co = firm(p), has = r => r.test(x);
+      const raw = [p.name, p.role, p.about, p.contract, p.ad].join(" "), x = norm(raw), roleX = norm(p.role + " " + p.name), f = p.fit || {}, has = r => r.test(x);
       const role = cyr(p.role || "") ? "" : plain(p.role), barber = c.id === "salon" && /barber|mesk/.test(roleX);
       let target = t.target, goal = t.goal;
       if (c.id === "salon") {
-        if (barber) { c.headline = "Młodsza fryzjerka / Asystentka w barber shopie"; target = "młodsza fryzjerka / asystentka w barber shopie"; goal = "Chcę nauczyć się strzyżenia męskiego i pielęgnacji brody pod okiem doświadczonego zespołu."; c.why.push("цель: учиться мужским стрижкам"); }
+        if (barber) { c.headline = "Młodsza fryzjerka / Asystentka w barber shopie"; c.sub = "Barber shopy i salony fryzjerskie w Poznaniu · gotowa do nauki pod okiem zespołu"; c.file = "barber"; target = "młodsza fryzjerka / asystentka w barber shopie"; goal = "Chcę nauczyć się strzyżenia męskiego i pielęgnacji brody pod okiem doświadczonego zespołu."; c.why.push("цель: учиться мужским стрижкам"); }
         else if (/pomoc|asyst|junior|mlodsz/.test(roleX) && role) { const r = role.split("/")[0].trim(); target = r + " / młodsza fryzjerka"; c.headline = cap(r) + " / Młodsza fryzjerka"; }
         else { c.headline = "Fryzjerka po szkole / Młodsza fryzjerka"; target = "fryzjerka po szkole / młodsza fryzjerka"; }
         if (!barber && has(/koloryz|kolorys|farbow|окраш|колорист/)) { goal = "Chcę rozwijać się w koloryzacji pod okiem doświadczonych fryzjerów i na co dzień wspierać zespół."; c.why.push("цель: учиться окрашиванию"); }
@@ -75,12 +72,11 @@ const CVGEN = (() => {
       } else if (c.id === "recepcja" && has(/booksy/)) goal = "Znajomość usług ułatwi mi rozmowę z klientami, a pracy w Booksy szybko się nauczę.";
       else if (c.id === "kosmetyki") {
         if (has(/perfum|дух[иоа]|zapach|аромат/)) { c.headline = "Doradczyni klienta / Sprzedawczyni w perfumerii"; target = "sprzedawczyni / doradczyni klienta"; goal = "Chętnie pomogę klientom w wyborze zapachu i zadbam o ekspozycję."; }
-        else if (p.group === "shop") { c.headline = "Doradczyni klienta – kosmetyki do włosów"; target = "doradczyni klienta w sklepie z kosmetykami do włosów"; goal = "Produkty do pielęgnacji i stylizacji włosów znam z pracy w salonie."; }
+        else if (p.group === "shop") { c.headline = "Doradczyni klienta – kosmetyki do włosów"; c.sub = "Sklepy i hurtownie z kosmetykami do włosów w Poznaniu"; target = "doradczyni klienta w sklepie z kosmetykami do włosów"; goal = "Produkty do pielęgnacji i stylizacji włosów znam z pracy w salonie."; }
       }
       if (f.headline) c.headline = f.headline; if (f.goal) goal = f.goal;
       c.why.unshift(`заголовок: ${c.headline}`);
-      if (co) { c.sub = "Aplikacja do: " + co; c.file = norm(co).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""); c.why.push("название места в CV и в имени файла"); }
-      c.profile[1] = `Szukam pracy jako **${target}**${co ? ` i chętnie dołączę do zespołu **${co}**` : " w Poznaniu"}. ${goal} Mówię po polsku, ukraińsku i rosyjsku.`;
+      c.profile[1] = `Szukam pracy jako **${target}** w Poznaniu. ${goal} Mówię po polsku, ukraińsku i rosyjsku.`;
       const pick = (ids, all) => Array.isArray(ids) ? [...new Set(ids)].filter(i => all[i]) : [];
       const rank = (ids, all, k) => ids.map((i, n) => [i, all[i][k] && all[i][k].test(x) ? 1 : 0, n]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(a => a[0]);
       const fs = pick(f.skills, SKILLS), fe = pick(f.exp, EXP);

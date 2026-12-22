@@ -1,7 +1,9 @@
 """Проверка jobs.json перед отправкой: python3 tools/check_jobs.py"""
 import json, re, sys
-KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed", "until"}
+KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed", "until", "fit"}
 MAX = {"name": 120, "role": 120, "area": 60, "address": 200, "phone": 40, "email": 120, "web": 500, "pay": 80, "contract": 100, "about": 700, "src": 120}
+SK = set("uslugi kosmetyki higiena klient recepcja oferta jezyki doradztwo sprzedaz towar styl cechy".split())
+EX = set("mycie uslugi stanowisko dobor prezentacja kontakt zapas higiena".split())
 bad = []
 f = json.load(open("jobs.json", encoding="utf-8"))
 if set(f) != {"updated", "jobs"}: bad.append("в корне нужны только updated и jobs")
@@ -26,6 +28,15 @@ for n, j in enumerate(f.get("jobs", [])):
     if j.get("tpl") not in ("ogloszenie", "zapytanie", "sklep", "rosyjski"): e("tpl")
     if j.get("prio") not in (1, 2, 3): e("prio 1–3")
     if j.get("until") and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(j["until"])): e("until: дата ГГГГ-ММ-ДД или пусто")
+    if "fit" in j:
+        t = j["fit"]
+        if not isinstance(t, dict) or set(t) - {"headline", "goal", "skills", "exp"}: e("fit: только headline, goal, skills, exp")
+        else:
+            for k, m in (("headline", 80), ("goal", 220)):
+                v = t.get(k, "")
+                if not isinstance(v, str) or len(v) > m or re.search("[а-яё]", v, re.I): e(f"fit.{k}: по-польски, до {m} знаков")
+            for k, ok in (("skills", SK), ("exp", EX)):
+                if set(t.get(k, [])) - ok: e(f"fit.{k}: неизвестно {set(t.get(k, [])) - ok}")
     if "closed" in j and not isinstance(j["closed"], bool): e("closed: true или false")
 print("\n".join(bad) if bad else f"OK, вакансий: {len(ids)}")
 sys.exit(bool(bad))

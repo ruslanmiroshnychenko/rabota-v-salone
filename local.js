@@ -47,16 +47,18 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
     if (!D || !navigator.onLine || Date.now() - last < 6e5) return; last = Date.now();
     let f; try { const r = await fetch("jobs.json?t=" + last, { cache: "no-store" }); if (!r.ok) return; f = await r.json(); } catch { last = 0; return; }
     if (!Array.isArray(f?.jobs)) return;
+    const fitOf = f => { if (!f || typeof f !== "object") return null; const ids = a => Array.isArray(a) ? a.filter(i => /^[a-z]{3,12}$/.test(i)).slice(0, 8) : []; return { headline: T(f.headline, 80), goal: T(f.goal, 220), skills: ids(f.skills), exp: ids(f.exp) }; };
     const seen = D["settings/feed"]?.seen || {}, webs = new Set(Object.keys(D).filter(k => k.startsWith("places/")).map(k => D[k].web && olx(D[k].web))); let added = 0, closed = 0;
     for (const j of f.jobs.slice(0, 200)) {
       const id = T(j?.id, 80); if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !T(j.name)) continue;
       const p = D["places/" + id];
       const until = /^\d{4}-\d\d-\d\d$/.test(j.until) ? j.until : "";
       if (p && until && p.until !== until && p.status === "new") D["places/" + id] = { ...p, until };
+      if (p && !p.fit && j.fit && p.status === "new") D["places/" + id] = { ...D["places/" + id], fit: fitOf(j.fit) };
       if (j.closed === true) { if (p?.status === "new") { D["places/" + id] = { ...p, status: "no", fresh: false, log: [...(p.log || []), { d: day(), t: "Объявление закрыто" }] }; closed++; } seen[id] = 1; continue; }
       const web = /^https:\/\//.test(j.web) ? T(j.web, 500) : "";
       if (seen[id] || p || (web && webs.has(olx(web)))) { seen[id] = 1; continue; }
-      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
+      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, fit: fitOf(j.fit), about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
       webs.add(olx(web)); seen[id] = 1; added++;
     }
     D["settings/feed"] = { seen, updated: T(f.updated, 10) }; try { keep(); } catch { } fire();

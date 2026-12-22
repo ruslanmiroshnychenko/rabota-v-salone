@@ -1,6 +1,6 @@
 """Проверка jobs.json перед отправкой: python3 tools/check_jobs.py"""
 import json, re, sys
-KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed", "until", "fit"}
+KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed", "until", "fit", "kw"}
 MAX = {"name": 120, "role": 120, "area": 60, "address": 200, "phone": 40, "email": 120, "web": 500, "pay": 80, "contract": 100, "about": 700, "src": 120}
 SK = set("uslugi kosmetyki higiena klient recepcja oferta jezyki doradztwo sprzedaz towar styl cechy".split())
 EX = set("mycie uslugi stanowisko dobor prezentacja kontakt zapas higiena".split())
@@ -37,6 +37,9 @@ for n, j in enumerate(f.get("jobs", [])):
                 if not isinstance(v, str) or len(v) > m or re.search("[а-яё]", v, re.I): e(f"fit.{k}: по-польски, до {m} знаков")
             for k, ok in (("skills", SK), ("exp", EX)):
                 if set(t.get(k, [])) - ok: e(f"fit.{k}: неизвестно {set(t.get(k, [])) - ok}")
+    if "kw" in j:
+        w = j["kw"]
+        if not isinstance(w, list) or len(w) > 25 or any(not isinstance(x, str) or not 2 < len(x) <= 60 or re.search("[а-яё@]|\\d{6}", x, re.I) for x in w): e("kw: до 25 фраз по-польски, 3–60 знаков, без контактов")
     if "closed" in j and not isinstance(j["closed"], bool): e("closed: true или false")
 print("\n".join(bad) if bad else f"OK, вакансий: {len(ids)}")
 sys.exit(bool(bad))

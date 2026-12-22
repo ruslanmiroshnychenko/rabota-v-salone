@@ -28,7 +28,7 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
   const gate = () => new Promise(done => {
     document.querySelector("nav").hidden = true;
     document.getElementById("boot").textContent = "Твой список салонов и готовые резюме.";
-    document.getElementById("boot").parentElement.insertAdjacentHTML("afterbegin", `<img class="logo" src="icon-192.png?v=12" alt="">`);
+    document.getElementById("boot").parentElement.insertAdjacentHTML("afterbegin", `<img class="logo" src="icon-192.png?v=13" alt="">`);
     const box = document.createElement("div"); box.className = "in";
     box.innerHTML = (standalone ? "" : `<div class="card stack"><h2>Сначала поставь на экран</h2><p><b>iPhone:</b> открой в Safari, нажми «Поделиться», потом «На экран Домой».</p><p><b>Android:</b> в Chrome открой меню с тремя точками, потом «Установить приложение».</p><p class="mut">Дальше открывай с иконки и вводи код уже там.</p></div>`) +
       `<form class="card stack"><label><span>Код доступа</span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label><button class="btn main full">Открыть</button><p id="cmsg" role="status" class="mut"></p></form><label class="lnk pick" style="justify-content:center">Загрузить из сохранённой копии<input type="file" id="gfile" accept=".json,application/json"></label>`;
@@ -49,6 +49,7 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
     let f; try { const r = await fetch("jobs.json?t=" + last, { cache: "no-store" }); if (!r.ok) return; f = await r.json(); } catch { last = 0; return; }
     if (!Array.isArray(f?.jobs)) return;
     const fitOf = f => { if (!f || typeof f !== "object") return null; const ids = a => Array.isArray(a) ? a.filter(i => /^[a-z]{3,12}$/.test(i)).slice(0, 8) : []; return { headline: T(f.headline, 80), goal: T(f.goal, 220), skills: ids(f.skills), exp: ids(f.exp) }; };
+    const kwOf = a => Array.isArray(a) ? a.filter(x => typeof x === "string" && x.length > 2 && x.length <= 60).slice(0, 25) : [];
     const seen = D["settings/feed"]?.seen || {}, webs = new Set(Object.keys(D).filter(k => k.startsWith("places/")).map(k => D[k].web && olx(D[k].web))); let added = 0, closed = 0;
     for (const j of f.jobs.slice(0, 200)) {
       const id = T(j?.id, 80); if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !T(j.name)) continue;
@@ -56,10 +57,11 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
       const until = /^\d{4}-\d\d-\d\d$/.test(j.until) ? j.until : "";
       if (p && until && p.until !== until && p.status === "new") D["places/" + id] = { ...p, until };
       if (p && !p.fit && j.fit && p.status === "new") D["places/" + id] = { ...D["places/" + id], fit: fitOf(j.fit) };
+      if (p && p.status === "new" && Array.isArray(j.kw) && JSON.stringify(kwOf(j.kw)) !== JSON.stringify(p.kw || [])) D["places/" + id] = { ...D["places/" + id], kw: kwOf(j.kw) };
       if (j.closed === true) { if (p?.status === "new") { D["places/" + id] = { ...p, status: "no", fresh: false, log: [...(p.log || []), { d: day(), t: "Объявление закрыто" }] }; closed++; } seen[id] = 1; continue; }
       const web = /^https:\/\//.test(j.web) ? T(j.web, 500) : "";
       if (seen[id] || p || (web && webs.has(olx(web)))) { seen[id] = 1; continue; }
-      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, fit: fitOf(j.fit), about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
+      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, fit: fitOf(j.fit), kw: kwOf(j.kw), about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
       webs.add(olx(web)); seen[id] = 1; added++;
     }
     D["settings/feed"] = { seen, updated: T(f.updated, 10) }; try { keep(); } catch { } fire();

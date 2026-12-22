@@ -19,7 +19,21 @@
       "about": "Объявление до 26 декабря, откликайся сразу. Есть отметка «bez doświadczenia», зовут и тех, у кого мало опыта. При этом в требованиях мужские стрижки и борода: честно напиши, что ты после школы и хочешь доучиться. Соглашайся на umowa o pracę или zlecenie, не на B2B.",
       "src": "pracuj.pl, до 26.12.2026",
       "prio": 1,
-      "until": "2026-12-26"
+      "until": "2026-12-26",
+      "kw": [
+        "doświadczenie zawodowe",
+        "strzyżenie męskie",
+        "pielęgnacja męskich włosów i brody",
+        "komunikatywność",
+        "trendy fryzjerskie",
+        "techniki stylizacji",
+        "elastyczność godzin pracy",
+        "praca w zespole",
+        "chęć do nauki",
+        "pozytywne nastawienie",
+        "praca od zaraz",
+        "praca w soboty"
+      ]
     },
     {
       "added": "2026-12-22",
@@ -39,7 +53,22 @@
       "about": "Смены 8–16 и 12–20, вторник–суббота. Обещают доучить, но просят опыт мужских стрижек и бороды, так что это запасной вариант. В письме подчеркни практику в салоне и готовность учиться.",
       "src": "pracuj.pl, до 03.01.2027",
       "prio": 3,
-      "until": "2027-01-03"
+      "until": "2027-01-03",
+      "kw": [
+        "doświadczenie zawodowe",
+        "strzyżenie męskie",
+        "stylizacja i konturowanie brody",
+        "zaangażowanie",
+        "dokładność",
+        "podejście do klienta",
+        "komunikatywność",
+        "pozytywne nastawienie",
+        "chęć rozwoju",
+        "praca zmianowa",
+        "praca w soboty",
+        "praca od zaraz",
+        "praca w zespole"
+      ]
     },
     {
       "added": "2026-12-22",
@@ -58,7 +87,26 @@
       "contract": "umowa zlecenie, niepełny etat",
       "about": "Ресепшен в салоне красоты с парикмахерской, опыт не нужен. Около 80–90 часов в месяц, смены и выходные. Нужно отвечать на звонки, вести запись в Booksy и принимать оплату. Опыт с Booksy и кассой будет плюсом: напиши, что готова быстро научиться.",
       "src": "OLX, 17.12.2026",
-      "prio": 1
+      "prio": 1,
+      "kw": [
+        "recepcja",
+        "obsługa klientów salonu",
+        "odbieranie telefonów",
+        "Booksy",
+        "kasa fiskalna",
+        "terminal płatniczy",
+        "przyjmowanie płatności",
+        "porządek i estetyka recepcji",
+        "kultura osobista",
+        "komunikatywność",
+        "organizacja pracy",
+        "dokładność i sumienność",
+        "zaangażowanie",
+        "pozytywne nastawienie",
+        "praca zmianowa",
+        "praca w weekendy",
+        "niepełny etat"
+      ]
     },
     {
       "added": "2026-12-22",
@@ -77,7 +125,12 @@
       "contract": "umowa zlecenie, 20–40 godz. tygodniowo",
       "about": "В требованиях только профессиональное образование и CV, стаж в годах не указан. Обслуживание клиентов салона и чистота рабочего места, часы по договорённости. Должность называется просто «fryzjer», поэтому сразу напиши, что ты после школы, и спроси, доучивают ли.",
       "src": "Jooble, оферта PUP Poznań, ок. 18.12.2026",
-      "prio": 2
+      "prio": 2,
+      "kw": [
+        "wykształcenie zawodowe",
+        "obsługa klientów salonu",
+        "czystość stanowiska pracy"
+      ]
     },
     {
       "added": "2026-12-22",
@@ -96,7 +149,14 @@
       "contract": "umowa zlecenie, 40 godz. tygodniowo",
       "about": "Просят профессиональное образование и желание работать, стаж в годах не указан. Смены между 9 и 20, полная занятость. Нужны CV и książeczka sanepidowska. Обязанности почти не описаны: уточни, берут ли после школы и кто будет учить.",
       "src": "Jooble, оферта PUP Poznań, ок. 17.12.2026",
-      "prio": 2
+      "prio": 2,
+      "kw": [
+        "wykształcenie zawodowe",
+        "chęć do pracy",
+        "książeczka sanepidowska",
+        "praca zmianowa",
+        "pełny etat"
+      ]
     },
     {
       "added": "2026-12-22",
@@ -115,7 +175,21 @@
       "contract": "umowa o pracę, zlecenie, praktyka/staż lub B2B; pełny etat lub 1/2",
       "about": "Среди форм договора есть praktyka/staż, обещают обучение и поддержку на старте. Но в объявлении отмечен профессиональный опыт, так что это запасной вариант. Честно напиши, что ты после школы, и спроси о месте помощницы. На B2B не соглашайся.",
       "src": "OLX, 15.12.2026",
-      "prio": 3
+      "prio": 3,
+      "kw": [
+        "umiejętności fryzjerskie",
+        "odpowiedzialność",
+        "zaangażowanie",
+        "punktualność",
+        "jakość usług",
+        "estetyka stanowiska",
+        "komunikatywność",
+        "relacje z klientami",
+        "trendy",
+        "elastyczna dyspozycyjność",
+        "obsługa klientów",
+        "rozwój zawodowy"
+      ]
     },
     {
       "added": "2026-12-22",
@@ -134,7 +208,24 @@
       "contract": "umowa zlecenie, pełny etat",
       "about": "Продажа духов на островке в торговой галерее, опыт не нужен. Нужно советовать ароматы, следить за витриной и выполнять план продаж. Начать можно сразу. Это не салон, а запасной вариант.",
       "src": "OLX, 21.12.2026",
-      "prio": 3
+      "prio": 3,
+      "kw": [
+        "obsługa klientów",
+        "doradztwo w wyborze perfum",
+        "prezentacja zapachów",
+        "estetyka stoiska",
+        "relacje z klientami",
+        "realizacja celów sprzedażowych",
+        "doświadczenie w pracy z klientem",
+        "chęć nauki sprzedaży",
+        "komunikatywność",
+        "pozytywne nastawienie",
+        "zaangażowanie",
+        "odpowiedzialność",
+        "elastyczne godziny",
+        "praca od zaraz",
+        "pełny etat"
+      ]
     }
   ]
 }

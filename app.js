@@ -61,15 +61,16 @@ const setStatus = (id, st) => {
 
 // ---------- резюме ----------
 // Базовое CV + правки Кати + подгонка под место + правки только для этого места
-const cvOf = (id, p) => { const d = cvs.find(x => x.id === id) || cvs[0]; return { ...CVGEN.build(d.id, p, [d.ed && { ...d.ed, keepGoal: true, ...(p ? { headline: "" } : {}) }, p?.cvEd], me.num), photo: classic() ? d.foto === true : d.photo, label: d.label }; };
+const cvOf = (id, p) => { const d = cvs.find(x => x.id === id) || cvs[0]; return { ...CVGEN.build(d.id, p, [d.ed && { ...d.ed, keepGoal: true, ...(p ? { headline: "" } : {}) }, p?.cvEd], me.num), photo: classic() ? d.foto !== false : d.photo, label: d.label }; };
 const classic = () => me.style !== "color";
 const bare = s => String(s).replace(/\*\*/g, "");
 const LANGS = [["Ukraiński", "ojczysty"], ["Rosyjski", "ojczysty"], ["Polski", "B1"], ["Angielski", "A2"]];
 const JOB = () => ({ title: "Fryzjerka – praktyczna nauka zawodu", place: me.job.place, dates: "09.2023 – 08.2026", note: "3 lata w ramach szkoły branżowej" + (me.num?.hours ? `, ${me.num.hours} godz. tygodniowo` : "") });
+const INSTA = () => me.num?.insta ? "instagram.com/" + me.num.insta : "";
 const CERT = () => me.num?.certs ? "Kursy i certyfikaty: " + me.num.certs.replace(/\.$/, "") : "", LANGLINE = () => "Języki: " + "ukraiński i rosyjski – ojczyste, polski – B1, angielski – A2.";
 const phone48 = () => "+48 " + me.tel.replace(/^\+48\s*/, "");
 const splitSkill = x => { const i = x.indexOf(": "); return i > 0 && i < 50 ? [x.slice(0, i + 1), x.slice(i + 1)] : ["", x]; };
-const cvText = c => [me.name, c.headline, `${me.city} | ${phone48()} | ${me.email}`, "", "PODSUMOWANIE", c.profile.map(bare).join(" "), "", "DOŚWIADCZENIE", `${JOB().place}, ${JOB().dates}`, `${JOB().title}, ${JOB().note}`, ...c.exp.map(x => "• " + bare(x)), "", "UMIEJĘTNOŚCI", ...[...c.skills, LANGLINE()].map(bare), "", "WYKSZTAŁCENIE", `${me.edu.school}, 2023 – 2026`, me.edu.degree, ...(CERT() ? [CERT()] : []), "", "DODATKOWE INFORMACJE", ...c.extra, "", me.rodo].join("\n");
+const cvText = c => [me.name, c.headline, `${me.city} | ${phone48()} | ${me.email}`, ...(INSTA() ? ["Portfolio: " + INSTA()] : []), c.avail, "", "PODSUMOWANIE", c.profile.map(bare).join(" "), "", "DOŚWIADCZENIE", `${JOB().place}, ${JOB().dates}`, `${JOB().title}, ${JOB().note}`, ...c.exp.map(x => "• " + bare(x)), "", "UMIEJĘTNOŚCI", ...[...c.skills, LANGLINE()].map(bare), "", "WYKSZTAŁCENIE", `${me.edu.school}, 2023 – 2026`, me.edu.degree, ...(CERT() ? [CERT()] : []), "", "DODATKOWE INFORMACJE", ...c.extra, "", me.rodo].join("\n");
 const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const cvHtml = c => classic() ? hvHtml(c) : colorHtml(c);
 const colorHtml = c => `<div class="paper" lang="pl"><div class="hd"><div><h2>${esc(me.name.toUpperCase())}</h2><p class="hl">${esc(c.headline)}</p><p class="sb">${esc(c.sub)}</p><p style="overflow-wrap:anywhere">${esc(me.city)} | ${esc(phone48())} | ${esc(me.email)}</p></div>${c.photo && me.photo ? `<img src="${esc(me.photo)}" alt="Фото для CV">` : ""}</div><p class="cps">${c.chips.map(x => `<span>${esc(x)}</span>`).join("")}</p>
@@ -79,9 +80,9 @@ const colorHtml = c => `<div class="paper" lang="pl"><div class="hd"><div><h2>${
 
 // Эталонный формат: чёрный текст, один шрифт, одна колонка
 const hvHtml = c => { const d = (a, b) => `<div class="dt"><b>${esc(a)}</b><span>${b}</span></div>`, sk = x => { const [a, b] = splitSkill(bare(x)); return `<p><b>${esc(a)}</b>${esc(b)}</p>`; };
-  return `<div class="paper hv ${c.photo && me.photo ? "ph" : ""}" lang="pl"><div class="hd"><div><h2>${esc(me.name)}</h2><p class="hl">${esc(c.headline)}</p><p>${esc(me.city)} | ${esc(phone48())} | ${esc(me.email)}</p></div>${c.photo && me.photo ? `<img src="${esc(me.photo)}" alt="Фото для CV">` : ""}</div>
+  return `<div class="paper hv ${c.photo && me.photo ? "ph" : ""}" lang="pl"><div class="hd"><div><h2>${esc(me.name)}</h2><p class="hl">${esc(c.headline)}</p><p>${esc(me.city)} | ${esc(phone48())} | ${esc(me.email)}</p>${INSTA() ? `<p>Portfolio: ${esc(INSTA())}</p>` : ""}<p><b>${esc(c.avail)}</b></p></div>${c.photo && me.photo ? `<img src="${esc(me.photo)}" alt="Фото для CV">` : ""}</div>
 <h3>Podsumowanie</h3><p>${esc(c.profile.map(bare).join(" "))}</p><h3>Doświadczenie</h3>${d(JOB().place, JOB().dates)}<p>${esc(JOB().title)}, ${esc(JOB().note)}</p><ul>${c.exp.map(x => `<li>${esc(bare(x))}`).join("")}</ul>
-<h3>Umiejętności</h3>${[...c.skills, LANGLINE()].map(sk).join("")}<h3>Wykształcenie</h3>${d(me.edu.school, "2023 – 2026")}<p>${esc(me.edu.degree)}</p>${CERT() ? `<p>${esc(CERT())}</p>` : ""}<h3>Dodatkowe informacje</h3>${c.extra.map(x => `<p>${esc(x)}</p>`).join("")}<small>${esc(me.rodo)}</small></div>`; };
+<h3>Umiejętności</h3>${[...c.skills, LANGLINE()].map(sk).join("")}<h3>Wykształcenie</h3>${d(me.edu.school, "2023 – 2026")}<p>${esc(me.edu.degree)}</p>${CERT() ? `<p>${esc(CERT())}</p>` : ""}${c.extra.length ? `<h3>Dodatkowe informacje</h3>${c.extra.map(x => `<p>${esc(x)}</p>`).join("")}` : ""}<small>${esc(me.rodo)}</small></div>`; };
 const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
 let libs; const pdfLibs = () => libs ||= Promise.all([loadJs(PDFMAKE), loadJs("fonts.js")]).catch(e => { libs = null; throw e; });
 const TEAL = "#227d74", INK = "#1e2a35", GREY = "#64707c", LINEC = "#d9e0e3", W = 510;
@@ -129,7 +130,7 @@ const hvDoc = async (c, z = 1) => {
   const sk = x => { const [a, b] = splitSkill(bare(x)); return p([{ text: a, bold: true }, b]); };
   return { pageSize: "A4", pageMargins: [54, 46, 54, 30], info: { title: "CV " + me.name, author: me.name }, defaultStyle: { font: "Roboto", fontSize: 10.5, lineHeight: 1.22, color: "#000" }, content: [
     ...(pic ? [{ image: pic, width: 72, absolutePosition: { x: 469, y: 42 } }] : []),
-    { text: me.name, bold: true, fontSize: 21, alignment: al, lineHeight: 1.1 }, { text: c.headline, fontSize: 12, alignment: al, margin: [0, 2, 0, 3] }, { text: `${me.city}  |  ${phone48()}  |  ${me.email}`, alignment: al, margin: [0, 0, 0, pic ? 26 : 0] },
+    { text: me.name, bold: true, fontSize: 21, alignment: al, lineHeight: 1.1 }, { text: c.headline, fontSize: 12, alignment: al, margin: [0, 2, 0, 3] }, { text: `${me.city}  |  ${phone48()}  |  ${me.email}`, alignment: al, margin: [0, 0, 0, 2] }, ...(INSTA() ? [{ text: "Portfolio: " + INSTA(), alignment: al, margin: [0, 0, 0, 2] }] : []), { text: c.avail, bold: true, alignment: al, margin: [0, 0, 0, pic ? (INSTA() ? 0 : 12) : 0] },
     h("Podsumowanie"), p(c.profile.map(bare).join(" ")),
     h("Doświadczenie"), d(JOB().place, JOB().dates), p(JOB().title + ", " + JOB().note), { ul: c.exp.map(x => ({ text: bare(x), margin: [2, 0, 0, 2.5 * z] })) },
     h("Umiejętności"), ...[...c.skills, LANGLINE()].map(sk),
@@ -138,7 +139,7 @@ const hvDoc = async (c, z = 1) => {
 };
 const pdfCache = {};
 const makePdf = c => {
-  const key = JSON.stringify([c.headline, c.sub, c.chips, c.profile, c.exp, c.skills, c.extra, c.photo, me.tel, me.email, me.style, me.num]);
+  const key = JSON.stringify([c.headline, c.sub, c.chips, c.profile, c.exp, c.skills, c.extra, c.photo, c.avail, me.tel, me.email, me.style, me.num]);
   const one = async z => { const doc = await (classic() ? hvDoc : pdfDoc)(c, z); let pages = 1; doc.footer = (n, all) => { pages = all; return ""; }; const blob = await new Promise((ok, no) => { try { pdfMake.createPdf(doc, null, { Fira: { normal: "r.ttf", bold: "s.ttf" }, FiraB: { normal: "b.ttf", bold: "b.ttf" }, Roboto: { normal: "hr.ttf", bold: "hb.ttf" } }, { "hr.ttf": FONT.hr, "hb.ttf": FONT.hb, "r.ttf": FONT.r, "s.ttf": FONT.s, "b.ttf": FONT.b }).getBlob(ok); } catch (e) { no(e); } }); return [blob, pages]; };
   return pdfCache[key] ||= pdfLibs().then(async () => { let r; for (const z of [1, .8, .55, .3]) { r = await one(z); if (r[1] < 2) break; } return r[0]; }).catch(e => { delete pdfCache[key]; throw e; });
 };
@@ -264,7 +265,7 @@ ${S.wk == null ? row("share", "Отправить Руслану 🙂", "Ито�
     return `${mini("Места")}<div class="in"><div class="top"><h1>Места</h1><button class="btn pill" data-a="add">${ic("plus")}Место</button></div>
 <div class="stack"><label class="find">${ic("find")}<input id="q" data-f="q" value="${esc(S.q)}" type="search" placeholder="Название, район, должность" aria-label="Поиск"></label>${F.length < 3 ? "" : `<div class="chips">${F.map(f => `<button class="chip" data-a="filter" data-v="${f[0]}" aria-pressed="${S.filter === f[0]}">${f[1]}<i>${cnt(f[0])}</i></button>`).join("")}</div>`}</div>
 <div id="list" data-swap style="display:grid;gap:24px">${groups.map(([k, a]) => `<section class="sect"><h2>${G[k]}</h2><div class="list">${a.map(item).join("")}</div></section>`).join("") || `<p class="mut">${q ? "Ничего не нашлось. Попробуй другое слово." : "Здесь пока пусто."}</p>`}</div>
-<section class="sect"><div class="list">${det("data", "Копия и таблица", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><button class="btn full" data-a="csv">Скачать список таблицей</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 11</small></section></div>`;
+<section class="sect"><div class="list">${det("data", "Копия и таблица", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><button class="btn full" data-a="csv">Скачать список таблицей</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 12</small></section></div>`;
   },
 
   detail() {
@@ -326,9 +327,9 @@ ${f("insta", "Ссылка на Instagram", 'inputmode="url" autocapitalize="off
     if (downloads) makePdf(c).catch(() => { });
     return `${mini("Резюме")}<div class="in"><h1>Резюме</h1><div class="stack">${seg("cv", "cvtab", c.id, cvs.map(x => [x.id, x.label]))}<p class="mut" style="padding-inline:4px">${esc(c.for)} При отклике CV само подстроится под вакансию.</p></div>
 <div class="stack"><div data-swap>${S.peek ? cvHtml(c) : `<div class="peek">${cvHtml(c)}</div>`}</div><div class="wrap"><button class="btn main" data-a="cvpdf">Сохранить PDF</button><button class="btn" data-a="peek">${S.peek ? "Свернуть" : "Показать целиком"}</button></div></div>
-${S.num ? `<div class="card stack"><h2>Цифры и факты для CV</h2><p class="mut">Пиши только правду: на собеседовании могут спросить. Чего не помнишь, оставь пустым.</p>${[["clients", "Сколько клиентов в день, в среднем", 1], ["team", "Сколько человек работало в салоне", 1], ["hours", "Сколько часов практики в неделю", 1], ["brands", "Марки косметики, с которыми работала"], ["certs", "Курсы и сертификаты: название, год"]].map(([k, l, n]) => `<label><span>${l}</span><input id="n-${k}" data-f="num.${k}" value="${esc(S.num[k])}" ${n ? 'inputmode="numeric" maxlength="2"' : 'autocapitalize="words" maxlength="160"'}></label>`).join("")}<div class="wrap"><button class="btn main" data-a="numsave">Сохранить</button><button class="btn" data-a="numoff">Отмена</button></div></div>` : ""}
+${S.num ? `<div class="card stack"><h2>Факты для CV</h2><p class="mut">Пиши только правду: на собеседовании могут спросить. Чего не помнишь, оставь пустым.</p>${[["svc", "Что умеешь делать сама, без помощи мастера", CVGEN.SVC], ["tools", "Чем умеешь пользоваться", CVGEN.TOOLS]].map(([k, l, all]) => `<div class="stack"><small>${l}</small><div class="wrap many">${Object.entries(all).map(([i, x]) => `<button class="chip" data-a="numtog" data-v="${k}.${i}" aria-pressed="${!!S.num[k]?.includes(i)}">${x[0]}</button>`).join("")}${k === "tools" ? `<button class="chip" data-a="numtog" data-v="sanepid" aria-pressed="${!!S.num.sanepid}">Есть книжка санэпида</button>` : ""}</div></div>`).join("")}${[["clients", "Сколько клиентов в день, в среднем", 1], ["team", "Сколько человек работало в салоне", 1], ["hours", "Сколько часов практики в неделю", 1], ["brands", "Марки косметики, с которыми работала"], ["certs", "Курсы и сертификаты: название, год"], ["insta", "Instagram с работами, если он есть"]].map(([k, l, n]) => `<label><span>${l}</span><input id="n-${k}" data-f="num.${k}" value="${esc(S.num[k])}" ${n ? 'inputmode="numeric" maxlength="2"' : 'autocapitalize="off" maxlength="160"'}></label>`).join("")}<div class="wrap"><button class="btn main" data-a="numsave">Сохранить</button><button class="btn" data-a="numoff">Отмена</button></div></div>` : ""}
 <section class="sect"><h2>Стиль CV</h2>${seg("style", "style", classic() ? "classic" : "color", [["classic", "Эталонный"], ["color", "Цветной"]])}</section>
-<div class="list">${S.num ? "" : row("plus", "Цифры и факты", me.num && Object.keys(me.num).length ? "Добавлены, можно изменить" : "Сделают CV сильнее: клиенты, марки, курсы", `data-a="num"`)}${sw("ph", "photo", c.photo, "Фото в CV")}${S.ced ? `<div class="pad">${edForm("cvsave")}</div>` : row("pen", "Изменить текст", "", `data-a="cvedit"`)}${base.ed && !S.ced ? row("undo", "Вернуть исходный текст", "", `data-a="cvreset"`, "", "") : ""}${row("copy", "Скопировать текстом", "", `data-a="cvcopy"`, "", "")}</div>
+<div class="list">${S.num ? "" : row("plus", "Факты для CV", me.num && Object.keys(me.num).length ? "Добавлены, можно изменить" : "Сделают CV сильнее: услуги, клиенты, марки", `data-a="num"`)}${sw("ph", "photo", c.photo, "Фото в CV")}${S.ced ? `<div class="pad">${edForm("cvsave")}</div>` : row("pen", "Изменить текст", "", `data-a="cvedit"`)}${base.ed && !S.ced ? row("undo", "Вернуть исходный текст", "", `data-a="cvreset"`, "", "") : ""}${row("copy", "Скопировать текстом", "", `data-a="cvcopy"`, "", "")}</div>
 <section class="sect"><h2>Фото работ</h2><div class="card stack"><p class="mut">Укладки, уход, причёски: до ${MAXPH} фото. Их можно отправить вместе с CV. Если видно лицо, спроси у человека разрешение.</p>${photos.length ? `<div class="phs">${photos.map((p, i) => `<figure><img src="${esc(p.img)}" alt="Работа ${i + 1}"><button data-a="delph" data-v="${esc(p.id)}" aria-label="Удалить фото ${i + 1}">${ic("x")}</button></figure>`).join("")}</div>` : ""}${photos.length < MAXPH ? `<label class="btn full pick">${ic("plus")}Добавить фото<input type="file" id="addph" accept="image/*" multiple></label>` : ""}</div></section></div>`;
   },
 
@@ -475,9 +476,13 @@ const A = {
   style(v) { me.style = v; write("settings/me", () => db.doc("settings/me").update({ style: v })); },
   num() { S.num = { ...me.num }; },
   numoff() { S.num = null; },
+  numtog(v) { const [k, i] = v.split("."); if (k === "sanepid") S.num.sanepid = !S.num.sanepid; else { const a = S.num[k] || []; S.num[k] = a.includes(i) ? a.filter(x => x !== i) : [...a, i]; } },
   numsave() {
     const q = {}; for (const [k, max] of [["clients", 60], ["team", 40], ["hours", 40]]) { const v = String(S.num[k] || "").trim(); if (!v) continue; if (!/^\d{1,2}$/.test(v) || +v < 1 || +v > max) return toast(`Проверь число: от 1 до ${max}.`), true; q[k] = +v; }
     for (const k of ["brands", "certs"]) { const v = String(S.num[k] || "").replace(/\s+/g, " ").trim().slice(0, 160); if (v) q[k] = v; }
+    const ig = String(S.num.insta || "").trim().replace(/^https?:\/\//, "").replace(/^(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?].*$/, "");
+    if (ig && !/^[\w.]{1,30}$/.test(ig)) return toast("Проверь Instagram: нужно имя вроде @kate.hair."), true; if (ig) q.insta = ig;
+    for (const [k, all] of [["svc", CVGEN.SVC], ["tools", CVGEN.TOOLS]]) { const a = Object.keys(all).filter(i => S.num[k]?.includes(i)); if (a.length) q[k] = a; } if (S.num.sanepid) q.sanepid = true;
     me.num = q; S.num = null; write("settings/me", () => db.doc("settings/me").update({ num: q })); toast("Готово, CV обновлено.");
   },
   cvedit() { edOpen(cvOf(S.cv)); },

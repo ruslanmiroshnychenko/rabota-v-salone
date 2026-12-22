@@ -26,10 +26,13 @@ const CVGEN = (() => {
     zapas: ["Kontrolowałam zużycie i dostępność kosmetyków, uzupełniałam i przechowywałam produkty.", /towar|uzupeln|magazyn|товар/],
     higiena: ["Dezynfekowałam narzędzia i dbałam o porządek w salonie zgodnie z zasadami higieny i BHP.", /higien|czysto|porzad|bhp|чистот|порядок/]
   };
+  // То, что Катя отмечает сама: [по-русски для кнопки, по-польски для CV]
+  const SVC = { modelowanie: ["Укладка на щётку", "modelowanie na szczotkę"], loki: ["Локоны, выпрямление", "loki i prostowanie"], damskie: ["Женская стрижка", "strzyżenie damskie"], meskie: ["Мужская стрижка", "strzyżenie męskie"], dzieci: ["Детская стрижка", "strzyżenie dziecięce"], odrosty: ["Окрашивание корней", "farbowanie odrostów"], kolor: ["Окрашивание", "koloryzacja"], tonowanie: ["Тонирование", "tonowanie"], upiecia: ["Причёски, косы", "upięcia i warkocze"], zabiegi: ["Уходовые процедуры", "zabiegi pielęgnacyjne"], masaz: ["Массаж головы", "masaż skóry głowy"] };
+  const TOOLS = { booksy: ["Booksy", "Booksy"], kasa: ["Касса", "kasa fiskalna"], terminal: ["Терминал", "terminal płatniczy"] };
   const TYPE = {
     salon: {
       headline: "Asystentka fryzjera / Młodsza fryzjerka", sub: "Salony fryzjerskie i beauty w Poznaniu · gotowa do nauki pod okiem zespołu", target: "asystentka fryzjera / młodsza fryzjerka",
-      intro: "Absolwentka szkoły branżowej w zawodzie fryzjer, z **dyplomem zawodowym** i **3-letnią praktyką w salonie fryzjerskim**: mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie, dobór kosmetyków i obsługa klientów.",
+      intro: "Absolwentka szkoły branżowej w zawodzie fryzjer, z **dyplomem zawodowym** i **3-letnią praktyką w salonie fryzjerskim**.",
       goal: "Chcę rozwijać umiejętności pod okiem doświadczonych fryzjerów i na co dzień wspierać zespół.",
       skills: ["uslugi", "kosmetyki", "higiena", "klient", "cechy"], exp: ["mycie", "uslugi", "stanowisko", "dobor", "prezentacja", "zapas", "higiena"], file: "fryzjerka"
     },
@@ -56,21 +59,23 @@ const CVGEN = (() => {
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1), cyr = s => /[а-яёіїєґ]/i.test(s);
   const plain = s => String(s || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
   const build = (id, p, over, num) => {
-    const n = num || {}; // цифры, которые Катя вписала сама
+    const n = num || {}; // факты, которые Катя вписала сама
+    const own = n.svc || [], tools = n.tools || [];
     const t = TYPE[id] || TYPE.salon, c = { id: TYPE[id] ? id : "salon", headline: t.headline, sub: t.sub, profile: [t.intro, `Szukam pracy jako **${t.target}** w Poznaniu. ${t.goal}`], chips: ["Dostępna od zaraz", "Pełny lub część etatu", "Praca na zmiany", "Praca w weekendy"], file: t.file, why: [], miss: [] };
+    if (c.id === "recepcja" && tools.includes("booksy")) c.profile[1] = c.profile[1].replace(t.goal, "Znajomość usług i systemu Booksy ułatwi mi rozmowę z klientami i umawianie wizyt.");
     let sk = t.skills, ex = t.exp;
     const extra = ["Mieszkam w Poznaniu, mogę rozpocząć pracę od zaraz."];
     if (p && p.group !== "pup") {
       const raw = [p.name, p.role, p.about, p.contract, p.ad].join(" "), x = norm(raw), roleX = norm(p.role + " " + p.name), f = p.fit || {}, has = r => r.test(x);
       const role = cyr(p.role || "") ? "" : plain(p.role), barber = c.id === "salon" && /barber|mesk/.test(roleX);
-      let target = t.target, goal = t.goal;
+      let target = t.target, goal = c.id === "recepcja" && tools.includes("booksy") ? "Znajomość usług i systemu Booksy ułatwi mi rozmowę z klientami i umawianie wizyt." : t.goal;
       if (c.id === "salon") {
-        if (barber) { c.headline = "Młodsza fryzjerka / Asystentka w barber shopie"; c.sub = "Barber shopy i salony fryzjerskie w Poznaniu · gotowa do nauki pod okiem zespołu"; c.file = "barber"; target = "młodsza fryzjerka / asystentka w barber shopie"; goal = "Chcę nauczyć się strzyżenia męskiego i pielęgnacji brody pod okiem doświadczonego zespołu."; c.why.push("цель: учиться мужским стрижкам"); }
+        if (barber) { c.headline = "Młodsza fryzjerka / Asystentka w barber shopie"; c.sub = "Barber shopy i salony fryzjerskie w Poznaniu · gotowa do nauki pod okiem zespołu"; c.file = "barber"; target = "młodsza fryzjerka / asystentka w barber shopie"; goal = own.includes("meskie") ? "Chcę rozwijać się w strzyżeniu męskim i pielęgnacji brody pod okiem doświadczonego zespołu." : "Chcę nauczyć się strzyżenia męskiego i pielęgnacji brody pod okiem doświadczonego zespołu."; c.why.push("цель: учиться мужским стрижкам"); }
         else if (/pomoc|asyst|junior|mlodsz/.test(roleX) && role) { const r = role.split("/")[0].trim(); target = r + " / młodsza fryzjerka"; c.headline = cap(r) + " / Młodsza fryzjerka"; }
         else { c.headline = "Fryzjerka po szkole / Młodsza fryzjerka"; target = "fryzjerka po szkole / młodsza fryzjerka"; }
         if (!barber && has(/koloryz|kolorys|farbow|окраш|колорист/)) { goal = "Chcę rozwijać się w koloryzacji pod okiem doświadczonych fryzjerów i na co dzień wspierać zespół."; c.why.push("цель: учиться окрашиванию"); }
         if (has(/praktyk[ai]? ?\/ ?staz|staz\b/)) extra.push("Jestem zainteresowana także praktyką lub stażem w salonie.");
-      } else if (c.id === "recepcja" && has(/booksy/)) goal = "Znajomość usług ułatwi mi rozmowę z klientami, a pracy w Booksy szybko się nauczę.";
+      } else if (c.id === "recepcja" && has(/booksy/) && !tools.includes("booksy")) goal = "Znajomość usług ułatwi mi rozmowę z klientami, a pracy w Booksy szybko się nauczę.";
       else if (c.id === "kosmetyki") {
         if (has(/perfum|дух[иоа]|zapach|аромат/)) { c.headline = "Doradczyni klienta / Sprzedawczyni w perfumerii"; target = "sprzedawczyni / doradczyni klienta"; goal = "Chętnie pomogę klientom w wyborze zapachu i zadbam o ekspozycję."; }
         else if (p.group === "shop") { c.headline = "Doradczyni klienta – kosmetyki do włosów"; c.sub = "Sklepy i hurtownie z kosmetykami do włosów w Poznaniu"; target = "doradczyni klienta w sklepie z kosmetykami do włosów"; goal = "Produkty do pielęgnacji i stylizacji włosów znam z pracy w salonie."; }
@@ -86,17 +91,21 @@ const CVGEN = (() => {
       c.why.push("первым стоит: " + SKILLS[sk[0]][0]);
       const part = has(/niepeln|1\/2|czesc etatu|часть ставки|неполн/), full = has(/pelny etat|полная|полную|40 godz/) && !part;
       if (part || full) { c.chips[1] = part ? "Chętnie część etatu" : "Pełny etat"; c.why.push(part ? "готова на часть ставки" : "готова на полную ставку"); }
-      if (has(/sanepid|санэпид/)) c.miss.push("книжка санэпида (książeczka sanepidowska): уточни, успеешь ли оформить");
-      if (has(/booksy/)) c.miss.push("опыт с Booksy: в CV написано, что быстро научишься");
-      if (barber) c.miss.push("опыт мужских стрижек и бороды: скажи честно, что хочешь научиться");
+      if (has(/sanepid|санэпид/) && !n.sanepid) c.miss.push("книжка санэпида (książeczka sanepidowska): уточни, успеешь ли оформить");
+      if (has(/booksy/) && !tools.includes("booksy")) c.miss.push("опыт с Booksy: в CV написано, что быстро научишься");
+      if (barber && !own.includes("meskie")) c.miss.push("опыт мужских стрижек и бороды: скажи честно, что хочешь научиться");
       if (has(/zdjec|portfolio|фото работ/)) c.miss.push("фото работ: приложи их из раздела «Резюме»");
     }
     // Эталонный формат: конкретные навыки без личных качеств, 5 пунктов опыта, цифра один раз
     { const m = ex.find(i => i === "mycie" || i === "kontakt"); if (m) ex = [m, ...ex.filter(i => i !== m)]; } ex = ex.slice(0, 5); let used = false;
     c.skills = sk.filter(i => i !== "cechy" && i !== "jezyki").slice(0, 4).map(i => SKILLS[i][0] + ": " + SKILLS[i][1] + ".");
+    const names = (ids, all) => ids.filter(i => all[i]).map(i => all[i][1]).join(", ");
+    if (names(own, SVC) && /salon|recepcja/.test(c.id)) c.skills.splice(c.id === "salon" ? 0 : 1, 0, "Samodzielnie wykonuję: " + names(own, SVC) + ".");
+    if (names(tools, TOOLS)) c.skills.push("Systemy i kasa: " + names(tools, TOOLS) + ".");
     if (n.brands) c.skills.push("Marki kosmetyków: " + n.brands.replace(/\.$/, "") + ".");
     c.exp = ex.map(i => { const f = EXP[i][0]; if (typeof f === "string") return f; const cl = i === "mycie" || i === "kontakt", r = f(cl && used ? {} : n); if (cl) { if (used) return i === "mycie" ? "Myłam, pielęgnowałam i stylizowałam włosy klientów salonu." : "Rozpoznawałam potrzeby klientów i dopasowywałam ofertę."; used = true; } return r; });
-    c.extra = [`Dostępność: od zaraz, ${c.chips[1].toLowerCase()}, praca na zmiany i w weekendy.`, ...extra.slice(1), ...(p?.group === "pup" ? ["Zarejestrowana w Powiatowym Urzędzie Pracy w Poznaniu."] : [])];
+    c.avail = `Dostępna od zaraz, ${c.chips[1].toLowerCase()}, także w soboty`;
+    c.extra = [...(c.id === "salon" || c.id === "recepcja" ? ["Chętnie przyjdę na dzień próbny."] : ["Mogę pracować na zmiany i w weekendy."]), ...(n.sanepid ? ["Mam aktualną książeczkę sanepidowską."] : []), ...extra.slice(1), ...(p?.group === "pup" ? ["Zarejestrowana w Powiatowym Urzędzie Pracy w Poznaniu."] : [])];
     for (const o of [].concat(over || [])) if (o) {
       if (o.headline) c.headline = o.headline;
       if (o.profile) c.profile = o.keepGoal && p ? [o.profile[0], c.profile[1]] : o.profile;
@@ -104,6 +113,6 @@ const CVGEN = (() => {
     }
     return c;
   };
-  return { build, SKILLS, EXP };
+  return { build, SKILLS, EXP, SVC, TOOLS };
 })();
 if (typeof module !== "undefined") module.exports = CVGEN;

@@ -1,0 +1,30 @@
+"""Проверка jobs.json перед отправкой: python3 tools/check_jobs.py"""
+import json, re, sys
+KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed"}
+MAX = {"name": 120, "role": 120, "area": 60, "address": 200, "phone": 40, "email": 120, "web": 500, "pay": 80, "contract": 100, "about": 700, "src": 120}
+bad = []
+f = json.load(open("jobs.json", encoding="utf-8"))
+if set(f) != {"updated", "jobs"}: bad.append("в корне нужны только updated и jobs")
+if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(f.get("updated"))): bad.append("updated: дата ГГГГ-ММ-ДД")
+ids, webs = set(), set()
+for n, j in enumerate(f.get("jobs", [])):
+    e = lambda t: bad.append(f"{n} {j.get('id')}: {t}")
+    if set(j) - KEYS: e(f"лишние поля {set(j) - KEYS}")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,79}", str(j.get("id"))): e("id: строчная латиница, цифры, дефис")
+    if j.get("id") in ids: e("повтор id")
+    ids.add(j.get("id"))
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(j.get("added"))): e("added: дата")
+    for k in ("name", "role", "web", "about"):
+        if not j.get(k): e(f"пусто: {k}")
+    for k, m in MAX.items():
+        if not isinstance(j.get(k, ""), str) or len(j.get(k, "")) > m: e(f"{k}: строка до {m} знаков")
+    if not str(j.get("web", "")).startswith("https://"): e("web: только https://")
+    if j.get("web") in webs: e("повтор ссылки")
+    webs.add(j.get("web"))
+    if j.get("group") not in ("salon", "shop", "retail"): e("group")
+    if j.get("cv") not in ("salon", "recepcja", "kosmetyki", "odziez"): e("cv")
+    if j.get("tpl") not in ("ogloszenie", "zapytanie", "sklep", "rosyjski"): e("tpl")
+    if j.get("prio") not in (1, 2, 3): e("prio 1–3")
+    if "closed" in j and not isinstance(j["closed"], bool): e("closed: true или false")
+print("\n".join(bad) if bad else f"OK, вакансий: {len(ids)}")
+sys.exit(bool(bad))

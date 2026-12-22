@@ -1,6 +1,6 @@
 // Всё нужное лежит в телефоне: запуск мгновенный и без интернета. Чтобы выпустить версию, меняй V здесь и ?v= в index.html и manifest.
-const V = "22", C = "salon-v" + V, Q = "?v=" + V;
-const SHELL = ["./", "index.html", "local.js" + Q, "content.js" + Q, "cvgen.js" + Q, "salons.js" + Q, "app.js" + Q, "manifest.webmanifest" + Q, "data.enc.json"];
+const V = "23", C = "salon-v" + V, Q = "?v=" + V;
+const SHELL = ["./", "index.html", "local.js" + Q, "content.js" + Q, "cvgen.js" + Q, "salons.js" + Q, "braid.js" + Q, "app.js" + Q, "manifest.webmanifest" + Q, "data.enc.json"];
 const BIG = ["pdfmake.min.js?v=1", "roboto.js?v=1", "icon-192.png?v=10", "icon-512.png?v=10"]; // переходят из прошлой версии без новой загрузки
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(C); await c.addAll(SHELL.map(f => new Request(f, { cache: "reload" })));

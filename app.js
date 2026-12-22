@@ -57,8 +57,7 @@ const setStatus = (id, st) => {
   if (st === "sent") { patch.sent = p.sent || today(); patch.next = remindDay(today()); }
   if (["reply", "trial", "hired", "no", "new"].includes(st)) patch.next = "";
   if (st === "new") patch.sent = "";
-  save(id, patch, stOf(st)[1]);
-  if (st === "hired") hud("Поздравляю!");
+  weave(() => save(id, patch, stOf(st)[1]), st === "hired" ? "Поздравляю!" : "");
   toast(st === "sent" ? `Отмечено. Напомню ${nice(patch.next)}.` : st === "hired" ? "Поздравляю! Это твоя работа." : "Статус изменён.", () => save(id, was));
 };
 
@@ -155,7 +154,7 @@ const str = (x, n = 3000) => typeof x === "string" ? x.slice(0, n) : "";
 
 // ---------- экраны ----------
 const IC = {
-  plus: "M12 5v14M5 12h14", dn: "M7 10l5 5 5-5", back: "M15 5l-7 7 7 7", ch: "M9 5l7 7-7 7", cut: "M8.500 15.600L17.500 4M15.500 15.600L6.500 4M6.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400zM17.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400z", bell: "M4 18h16M6 18v-1.500a6 6 0 0112 0V18M12 10.500V7.500M10 7.500h4", bag: "M5.500 8.500h13l-1 11.500h-11zM9 8.500V7a3 3 0 016 0v1.500", doc: "M7 3.500h7l4 4v13H6v-16zM9.500 12h5M9.500 15.500h5", undo: "M8 5L4 9l4 4M4 9h9.500a5.500 5.500 0 010 11H8", out: "M6.500 17.500l11-11M8.500 6.500h9v9", ok: "M5 12.500l4.500 4.500L19 7.500", x: "M6 6l12 12M18 6L6 18", find: "M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4.500 4.500",
+  plus: "M12 5v14M5 12h14", bow: "M12 12C9 7 4 6.500 4 11s5 5 8 1zM12 12c3-5 8-5.500 8-1s-5 5-8 1zM11 13l-3 6M13 13l3 6", star: "M12 4l2.400 5 5.500.700-4 3.800 1 5.500L12 16.300 7.100 19l1-5.500-4-3.800 5.500-.700z", map: "M9 5L4 7v12l5-2 6 2 5-2V5l-5 2zM9 5v12M15 7v12", dn: "M7 10l5 5 5-5", back: "M15 5l-7 7 7 7", ch: "M9 5l7 7-7 7", cut: "M8.500 15.600L17.500 4M15.500 15.600L6.500 4M6.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400zM17.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400z", bell: "M4 18h16M6 18v-1.500a6 6 0 0112 0V18M12 10.500V7.500M10 7.500h4", bag: "M5.500 8.500h13l-1 11.500h-11zM9 8.500V7a3 3 0 016 0v1.500", doc: "M7 3.500h7l4 4v13H6v-16zM9.500 12h5M9.500 15.500h5", undo: "M8 5L4 9l4 4M4 9h9.500a5.500 5.500 0 010 11H8", out: "M6.500 17.500l11-11M8.500 6.500h9v9", ok: "M5 12.500l4.500 4.500L19 7.500", x: "M6 6l12 12M18 6L6 18", find: "M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4.500 4.500",
   mail: "M4 6h16v12H4zM4 7l8 6 8-6", tel: "M6 4h3.500l1.500 4-2 1.500a11 11 0 005.500 5.500l1.500-2 4 1.500V18a2 2 0 01-2 2A15 15 0 014 6a2 2 0 012-2z", chat: "M4 5h16v11H11l-4.500 4v-4H4z", link: "M10 14a4 4 0 005.700 0l3-3A4 4 0 0013 5.300l-1 1M14 10a4 4 0 00-5.700 0l-3 3A4 4 0 0011 18.700l1-1",
   pin: "M12 21s7-6.200 7-11.500a7 7 0 10-14 0C5 14.800 12 21 12 21zM12 7a2.500 2.500 0 100 5 2.500 2.500 0 000-5z", copy: "M9 9h11v11H9zM15 9V4H4v11h5", save: "M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14", share: "M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9.500h14V11h-1", cam: "M4 7.500h4L9.500 5h5L16 7.500h4V19H4zM12 10a3 3 0 100 6 3 3 0 000-6z",
   play: "M5 9.500v5h3.500L13 18V6L8.500 9.500zM16.500 9a4 4 0 010 6M18.800 6.500a7.500 7.500 0 010 11", pen: "M5 19l1-4L16 5l3 3L9 18zM14 7l3 3", cal: "M4.500 6h15v13.500h-15zM4.500 10.500h15M8.500 3.500v4M15.500 3.500v4", cash: "M3.500 7h17v10h-17zM12 9.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5z", clock: "M12 3.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zM12 7.500V12l3 2"
@@ -227,10 +226,60 @@ const tasks = () => {
 };
 const fresh = () => places.filter(p => p.status === "new").sort((a, b) => byDue(a, b) || !!b.fresh - !!a.fresh || (a.prio || 9) - (b.prio || 9));
 
+// ---------- коса: прогресс ----------
+// Считаем дела, а не удачу: отклик, поход в салон, ответ, встреча. Всё берётся из самих записей, поэтому «Отменить» расплетает прядь
+const plural = (n, a, b, c) => { const x = n % 100, y = n % 10; return x > 10 && x < 15 ? c : y === 1 ? a : y > 1 && y < 5 ? b : c; };
+const KIND = { s: ["Отклики", "s"], w: ["Салоны", "w"], t: ["Ответы и встречи", "t"] };
+const deeds = () => {
+  const o = [], add = (d, k, t, n, id, f) => d && o.push({ d: d.slice(0, 10), k, t, n, id, f });
+  for (const p of places) if (p.group !== "pup") {
+    const n = title(p), L = p.log || [], first = r => L.find(l => r.test(l.t))?.d; if (p.sent) p.id.startsWith("w-") ? add(p.sent, "w", "CV в салоне", n, p.id, "walk") : add(p.sent, "s", "Отклик", n, p.id, "sent");
+    for (const l of L) if (/^(Напомнила|Написала ещё)/.test(l.t)) add(l.d, "s", "Напоминание", n, p.id, "more");
+    add(first(/^Ответили/), "t", "Ответили", n, p.id, "reply"); add(first(/^Встреча( \d|$)/), "t", "Встреча", n, p.id, "meet"); add(first(/^Взяли/), "t", "Взяли на работу", n, p.id, "hired");
+  }
+  for (const w of W0) { const m = walk[w.id]; if (!m) continue; for (const d of m.v || []) add(d, "w", "Зашла в салон", w.name, "", "walk"); if (m.st !== "cv") add(m.d, "w", "Зашла в салон", w.name, "", "walk"); }
+  return o.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+};
+const weekOf = d => { const x = parse(d); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return iso(x); };
+const goalOf = w => { const g = me.gw || {}, k = Object.keys(g).filter(x => x <= w).sort().at(-1); return k ? g[k] : me.goal || 10; };
+const weeks = () => { const m = {}; for (const x of deeds()) (m[weekOf(x.d)] ||= []).push(x); m[weekStart()] ||= []; return Object.keys(m).sort().reverse().map(w => ({ w, a: m[w], goal: goalOf(w), bow: m[w].length >= goalOf(w) })); };
+const span = w => { const a = parse(w), b = parse(w); b.setDate(b.getDate() + 6); return a.getMonth() === b.getMonth() ? a.getDate() + "–" + nice(iso(b)) : nice(w) + " – " + nice(iso(b)); };
+const IK = { sent: "out", walk: "pin" };
+const firsts = () => {
+  const a = deeds(), f = k => a.filter(x => x.f === k), nth = (k, n) => f(k)[n - 1]?.d, full = weeks().filter(x => x.bow).at(-1), area = WALK.map(([, l]) => l.map(x => walk[x[0]]?.st && walk[x[0]].st !== "later" ? walk[x[0]].d : "")).filter(l => l.every(Boolean)).map(l => l.sort().at(-1)).sort()[0];
+  return [["out", "Первый отклик", nth("sent", 1)], ["pin", "Первый салон", nth("walk", 1)], ["bow", "Первый бант", full?.a[full.goal - 1]?.d], ["mail", "Пять откликов", nth("sent", 5)], ["chat", "Первый ответ", nth("reply", 1)], ["cal", "Первая встреча", nth("meet", 1)], ["cut", "Десять салонов", nth("walk", 10)], ["map", "Целый район", area], ["star", "Новая работа", nth("hired", 1)]];
+};
+// Рисунок. from — с какой пряди показать, как она вплетается
+const lobeSvg = (i, x, cls = "", attr = "") => { const L = BRAID.L[i % 2]; return `<g transform="translate(0 ${6 + i * BRAID.STEP})"><g class="lb ${x ? "k" + x.k : ""} ${cls}" ${attr}><path d="${L.d}"/>${x ? L.h.map(h => `<path class="hr" d="${h}"/>`).join("") : ""}</g></g>`; };
+const braidSvg = (a, slots, o = {}) => {
+  const n = Math.max(slots, a.length, 1), bow = o.bow, last = a.at(-1), W = BRAID.len(n, bow), g = [...Array(n)].map((_, i) => lobeSvg(i, a[i], (o.from != null && i >= o.from && a[i] ? "fresh" : "") + (o.pick === i ? " pick" : ""), (o.tap && a[i] ? `data-a="lobe" data-v="${i}" role="button" tabindex="0" aria-label="${esc(short(a[i].d) + ", " + a[i].t + ", " + a[i].n)}"` : "") + (o.from != null && i >= o.from ? ` style="animation-delay:${(o.wait || 0) + (i - o.from) * 110}ms"` : ""))).join("");
+  const b = bow ? `<g transform="translate(0 ${BRAID.end(n) + 2})"><g class="lb k${last?.k || "s"}"><path d="${BRAID.TAIL}"/>${BRAID.TAILH.map(h => `<path class="hr" d="${h}"/>`).join("")}</g><g class="bow ${o.tie ? "fresh" : ""}" ${o.tie ? `style="animation-delay:${(o.wait || 0) + 420}ms"` : ""}>${BRAID.BOW.map(d => `<path d="${d}"/>`).join("")}<circle r="6.500"/></g></g>` : "";
+  return `<svg class="braid" viewBox="0 ${-BRAID.H / 2} ${W} ${BRAID.H}" ${o.tap ? "" : `aria-hidden="true"`} style="${o.style || ""}"><g transform="rotate(-90)">${g}${b}</g></svg>`;
+};
+const SEEN = "salon-braid"; let seenN; try { seenN = +localStorage.getItem(SEEN) || 0; } catch { seenN = 0; }
+// Новые пряди вплетаются при первом показе; потом просто лежат на месте
+const freshFrom = (wk, wait) => { const all = deeds().length, nw = all - seenN; if (nw === 0) return {}; seenN = all; try { localStorage.setItem(SEEN, all); } catch { } return nw > 0 && nw <= wk.a.length ? { from: wk.a.length - nw, tie: wk.bow && wk.a.length - nw < wk.goal, wait } : {}; };
+const cheer = k => { const n = k.a.length, l = k.goal - n; return places.some(p => p.status === "hired") ? "Ты нашла работу. Коса заплетена!" : !n ? "Новая неделя. Начни с любой пряди" : l > 1 ? `Ещё ${l} ${plural(l, "прядь", "пряди", "прядей")}, и завяжем бант` : l === 1 ? "Ещё одна прядь, и завяжем бант" : n === k.goal ? "Бант завязан. Неделя удалась" : `Бант завязан, и ещё ${n - k.goal} сверху`; };
+// Одно дело — одна прядь: показываем, как она вплетается, и радуемся первому разу
+const weave = (run, text) => {
+  const snap = () => { const k = weeks()[0]; return { n: deeds().length, k, f: firsts().filter(x => x[2]).map(x => x[1]) }; }, a = snap(); run(); const b = snap(); if (b.n <= a.n) return text && hud(text);
+  const nw = b.f.find(x => !a.f.includes(x)), tie = b.k.bow && !a.k.bow; hud(text || (tie ? "Бант! Неделя готова" : nw ? nw + "!" : "Прядь вплетена"), b.k, tie);
+};
+let wkPic = "";
+const weekPic = () => { // картинка для чата: без названий мест
+  const k = weeks()[0], c = document.createElement("canvas"), x = c.getContext("2d"), C = { s: "#1f766d", w: "#d8775a", t: "#d9a441" }, font = "-apple-system,system-ui,Roboto,sans-serif", n = Math.max(k.goal, k.a.length), W = BRAID.len(n, k.bow); c.width = c.height = 1080;
+  x.fillStyle = "#fff"; x.fillRect(0, 0, 1080, 1080); x.fillStyle = "#18181b"; x.font = "700 76px " + font; x.fillText("Коса недели", 90, 190); x.fillStyle = "#67676f"; x.font = "400 40px " + font; x.fillText(span(k.w), 90, 252);
+  const z = Math.min(900 / W, 4.6), fill = (d, f, w = 2.6) => { const p = new Path2D(d); x.fillStyle = f; x.fill(p); x.strokeStyle = "#fff"; x.lineWidth = w; x.stroke(p); }, hair = d => { x.strokeStyle = "#ffffff73"; x.lineWidth = 1.2; x.stroke(new Path2D(d)); };
+  x.save(); x.translate(90 + (900 - W * z) / 2, 505); x.scale(z, z); x.rotate(-Math.PI / 2); x.lineCap = x.lineJoin = "round";
+  for (let i = 0; i < n; i++) { const L = BRAID.L[i % 2], a = k.a[i]; x.save(); x.translate(0, 6 + i * BRAID.STEP); fill(L.d, a ? C[a.k] : "#ececef"); if (a) L.h.forEach(hair); x.restore(); }
+  if (k.bow) { x.translate(0, BRAID.end(n) + 2); fill(BRAID.TAIL, C[k.a.at(-1).k]); BRAID.TAILH.forEach(hair); BRAID.BOW.forEach(d => fill(d, "#18181b", 2)); x.beginPath(); x.arc(0, 0, 6.5, 0, 7); x.fillStyle = "#18181b"; x.fill(); x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke(); } x.restore();
+  x.fillStyle = "#18181b"; x.font = "700 60px " + font; x.fillText(`${k.a.length} из ${k.goal}`, 90, 770); const w = x.measureText(`${k.a.length} из ${k.goal}`).width; x.fillStyle = "#67676f"; x.font = "400 40px " + font; x.fillText(k.bow ? "бант завязан" : "до банта", 90 + w + 22, 770);
+  Object.entries(KIND).forEach(([q, [t]], i) => { const y = 850 + i * 62; x.fillStyle = C[q]; x.beginPath(); x.arc(106, y - 13, 13, 0, 7); x.fill(); x.fillStyle = "#18181b"; x.font = "400 38px " + font; x.fillText(`${t}: ${k.a.filter(a => a.k === q).length}`, 138, y); });
+  return c.toDataURL("image/png");
+};
 const weekText = () => {
-  const w = weekStart(), inWeek = re => places.filter(p => (p.log || []).some(l => l.d >= w && re.test(l.t))), names = a => a.length ? ": " + a.map(p => p.name).join(", ") : "";
-  const sent = places.filter(p => p.sent && p.sent >= w), rep = inWeek(/^Ответили/), meet = places.filter(p => p.meet && p.meet.slice(0, 10) >= today()).sort((a, b) => a.meet < b.meet ? -1 : 1), hired = places.filter(p => p.status === "hired");
-  return ["Мой поиск работы, неделя с " + nice(w), "", `Отклики: ${sent.length} из ${me.goal || 10}${names(sent)}`, `Ответили: ${rep.length}${names(rep)}`, meet.length ? "Встречи впереди: " + meet.map(p => `${p.name}, ${nice(p.meet)} ${p.meet.slice(11)}`).join("; ") : "Встреч пока не назначено", ...(hired.length ? ["Взяли: " + hired.map(p => p.name).join(", ")] : []), `Осталось откликнуться: ${places.filter(p => p.status === "new" && !gone(p)).length}`].join("\n");
+  const k = weeks()[0], by = f => [...new Set(k.a.filter(x => f.includes(x.f)).map(x => x.n))], line = (t, a) => `${t}: ${a.length}${a.length ? ": " + a.join(", ") : ""}`.replace(/: (\d+): /, ": $1 – "), meet = places.filter(p => p.meet && p.meet.slice(0, 10) >= today()).sort((a, b) => a.meet < b.meet ? -1 : 1), hired = places.filter(p => p.status === "hired");
+  return [`Моя коса за ${span(k.w)}: ${k.a.length} из ${k.goal}${k.bow ? ", бант завязан" : ""}`, "", line("Отклики", by(["sent"])), line("Салоны", by(["walk"])), line("Ответили", by(["reply"])), meet.length ? "Встречи впереди: " + meet.map(p => `${p.name}, ${nice(p.meet)} ${p.meet.slice(11)}`).join("; ") : "Встреч пока не назначено", ...(hired.length ? ["Взяли: " + hired.map(p => p.name).join(", ")] : [])].join("\n");
 };
 const edOpen = c => { S.ced = { headline: c.headline, profile: bare(c.profile.join("\n\n")), skills: bare(c.skills.join("\n")), exp: bare(c.exp.join("\n")), bold: Object.fromEntries(["profile", "skills", "exp"].map(k => [k, c[k].join("\n").match(/\*\*.+?\*\*/g)?.map(bare) || []])) }; };
 const edRead = () => { // в полях текст без звёздочек, жирное возвращается само, если фраза осталась
@@ -333,20 +382,34 @@ ${left.length ? `<section class="sect"><h2>Зайти</h2><div class="list">${le
 ${done.length ? `<section class="sect"><h2>Уже была</h2><div class="list">${done.map(line).join("")}</div></section>` : ""}
 <small style="padding-inline:4px">Лучше заходить во вторник–четверг с утра. Адреса из Booksy и Fresha: перед выходом проверь на карте, открыт ли салон.</small></div>`;
 };
+const visits = m => m ? [...(m.v || []), m.d] : [];
 const fold = v => { const d = app.querySelector(`[data-k="w-${v}"]`); if (d) { d.open = false; d.removeAttribute("data-o"); } S.open["w-" + v] = false; };
 const setWalk = (id, x) => { if (x) walk[id] = x; else delete walk[id]; write("walk/" + id, () => x ? db.doc("walk/" + id).set(x) : db.doc("walk/" + id).delete()); };
 const V = {
   today() {
-    const n = k => places.filter(p => p.status === k).length, goal = me.goal || 10, w = weekStart(), done = places.filter(p => p.sent && p.sent >= w).length;
+    const n = k => places.filter(p => p.status === k).length, wk = weeks()[0];
     const ts = tasks(), fr = fresh().filter(p => !gone(p)), now = ts.find(t => t.near), h = now ? now.p : fr[0];
     const next = [...ts.filter(t => t !== now).map(t => item(t.p)), ...fr.filter(p => p !== h).map(p => item(p))].slice(0, 3);
     const hero = !h ? `<div class="card hero stack"><div><h2>Новых мест пока нет</h2><p class="mut">Вакансии приходят сами раз в день. Пока их нет, лучше всего обойти салоны рядом.</p></div><button class="btn main full" data-a="walkto">Салоны рядом</button></div>`
       : `<div class="card hero stack"><div class="hh">${tile(h, "big")}<div><p class="mut ${!now && urgent(h) ? "warn" : ""}">${now ? esc(now.say) : urgent(h) ? (daysLeft(h) ? "Успей " + dueText(h) : "Закрывается сегодня") : "Следующий отклик"}</p><h2>${esc(title(h))}</h2><p class="mut">${esc(now ? now.hint : [role(h), area(h)].filter(Boolean).join(" · "))}</p>${!now && h.pay ? `<p class="mut">${esc(payShort(h))}</p>` : ""}</div></div><div class="wrap"><button class="btn main" data-a="${now ? now.btn[0] : "gosend"}" data-v="${esc(h.id)}">${now ? now.btn[1] : "Откликнуться"}</button><button class="btn" style="flex:0 1 auto" data-a="open" data-v="${esc(h.id)}">Подробнее</button></div></div>`;
     return `${mini("Сегодня")}<div class="in"><div class="top"><div><h1>${hello()}</h1><p class="mut">${cap(new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" }))}</p></div><button class="btn round" data-a="add" aria-label="Добавить место">${ic("plus")}</button></div>
 ${hero}
+<button class="card brd" data-a="way" aria-label="Твоя коса: ${wk.a.length} из ${wk.goal}"><span class="bh"><b>Твоя коса</b><span>${wk.a.length} из ${wk.goal}${ic("ch", "ch")}</span></span>${braidSvg(wk.a, wk.goal, { bow: wk.bow, ...freshFrom(wk, 700) })}<small>${cheer(wk)}</small></button>
 ${tip()}
 ${next.length ? `<section class="sect"><h2>Дальше</h2><div class="list">${next.join("")}${n("new") > 3 ? row("", "Все новые", "", `data-a="lock" data-v="new"`, "act") : ""}</div></section>` : ""}
-<div class="list">${det("week", `Эта неделя<small style="display:block;font-weight:400">${done} из ${goal} откликов${done >= goal ? ", цель выполнена" : ""}</small><span class="bar" style="display:block;margin-top:10px"><i style="width:${Math.min(100, done / goal * 100)}%"></i></span>`, `${S.wk == null ? `<button class="btn full" data-a="week">${ic("share")}Отправить Руслану 🙂</button>` : `<label><span>Можно изменить или стереть лишнее. Заметки сюда не попадают</span><textarea id="wk" rows="4" data-f="wk">${esc(S.wk)}</textarea></label><div class="wrap"><button class="btn main" data-a="weeksend">Выбрать, куда отправить</button><button class="btn" data-a="weekoff">Закрыть</button></div>`}`)}</div></div>`;
+</div>`;
+  },
+
+  way() {
+    const W = weeks(), k = W[0], old = W.slice(1).filter(x => x.a.length), all = deeds(), sel = S.lobe != null && k.a[S.lobe], n = (f, a = all) => a.filter(x => [].concat(f).includes(x.f)).length, sent = new Set(all.filter(x => /sent|walk/.test(x.f)).map(x => x.n)).size, F = firsts();
+    const cap2 = sel ? `<button class="r lobe" ${sel.id && places.some(p => p.id === sel.id) ? `data-a="open" data-v="${esc(sel.id)}"` : `data-a="lobe" data-v="${S.lobe}"`}><i class="dot k${sel.k}"></i><span><b>${esc(sel.n)}</b><small>${esc(sel.t)}, ${niceDay(sel.d)}</small></span>${sel.id ? ic("ch", "ch") : "<i></i>"}</button>` : `<p class="mut" style="text-align:center">${k.a.length ? "Нажми на прядь, и увидишь, что это было" : "Отклик, поход в салон, ответ или встреча: каждое дело вплетает прядь"}</p>`;
+    return `${back("Сегодня", "Твоя коса")}<div class="in"><div class="stack tight"><h1>Твоя коса</h1><p class="mut">${cheer(k)}</p></div>
+<div class="card big3"><div class="bn"><b>${k.a.length}</b><span>из ${k.goal}<br>${span(k.w)}</span></div>${braidSvg(k.a, k.goal, { bow: k.bow, tap: 1, pick: S.lobe, ...freshFrom(k, 500) })}<div class="cp" data-swap>${cap2}</div><div class="lg">${Object.entries(KIND).map(([q, [t]]) => `<span><i class="dot k${q}"></i>${t}<b>${k.a.filter(a => a.k === q).length}</b></span>`).join("")}</div></div>
+${S.wk == null ? `<button class="btn full" data-a="week">${ic("share")}Отправить Руслану 🙂</button>` : `<div class="card stack"><img class="wp" src="${wkPic}" alt="Картинка с косой этой недели"><button class="btn main full" data-a="weeksend">Отправить</button>${det("wkt", "Текст к картинке", `<textarea id="wk" rows="5" data-f="wk" aria-label="Текст">${esc(S.wk)}</textarea><small>Можно изменить или стереть лишнее. Заметки сюда не попадают.</small>`)}<button class="lnk" style="justify-content:center" data-a="weekoff">Закрыть</button></div>`}
+<section class="sect"><h2>Впервые</h2><div class="card fs">${F.map(([i, t, d]) => `<div class="${d ? "on " + ({ out: "ks", mail: "ks", pin: "kw", cut: "kw", map: "kw", bow: "kb" }[i] || "kt") : ""}"><i>${ic(i)}</i><b>${t}</b><small>${d ? short(d) : "впереди"}</small></div>`).join("")}</div></section>
+${sent ? `<section class="sect"><h2>Дорога к работе</h2><div class="card rd"><div><b>${sent}</b><small>${plural(sent, "салон знает", "салона знают", "салонов знают")}<br>о тебе</small></div>${ic("ch")}<div><b>${n("reply")}</b><small>${plural(n("reply"), "ответ", "ответа", "ответов")}</small></div>${ic("ch")}<div><b>${n("meet")}</b><small>${plural(n("meet"), "встреча", "встречи", "встреч")}</small></div></div>${sent > 4 && !n("reply") ? `<small style="padding-inline:4px">Тишина после отклика бывает у всех, дело не в тебе. Каждая прядь всё равно считается.</small>` : ""}</section>` : ""}
+${old.length ? `<section class="sect"><h2>Прошлые недели</h2><div class="list">${old.slice(0, S.wall ? 99 : 6).map(x => `<div class="pw"><span><b>${span(x.w)}</b><small>${x.a.length} ${plural(x.a.length, "прядь", "пряди", "прядей")}${x.bow ? ", с бантом" : ""}</small></span>${braidSvg(x.a, x.a.length, { bow: x.bow })}</div>`).join("")}${old.length > 6 && !S.wall ? row("", `Показать ещё ${old.length - 6}`, "", `data-a="wall"`, "act", "") : ""}</div></section>` : ""}
+<section class="sect"><h2>Прядей в неделю</h2>${seg("goal", "goal", String(k.goal), [["5", "5"], ["7", "7"], ["10", "10"], ["15", "15"]])}<small style="padding-inline:4px">Праздники или мало сил? Поставь меньше: маленькая коса тоже коса.</small></section></div>`;
   },
 
   places() {
@@ -361,7 +424,7 @@ ${next.length ? `<section class="sect"><h2>Дальше</h2><div class="list">${
 ${seg("pl", "pl", S.pl || "ads", [["ads", "Вакансии"], ["walk", "Салоны рядом"]])}
 ${S.pl === "walk" ? walkHtml() + "</div>" : `${fnd ? `<label class="find">${ic("find")}<input id="q" data-f="q" value="${esc(S.q)}" type="search" placeholder="Название, район, должность" aria-label="Поиск"></label>` : ""}${F.length < 3 ? "" : `<div class="chips">${F.map(f => `<button class="chip" data-a="filter" data-v="${f[0]}" aria-pressed="${S.filter === f[0]}">${f[1]}<i>${cnt(f[0])}</i></button>`).join("")}</div>`}
 <div id="list" data-swap style="display:grid;gap:24px">${groups.map(([k, a]) => k === "new" ? `<section class="sect"><div class="ohd"><h2>${G[k]}</h2>${a.length > 2 ? `<label class="ord"><b>${ORD[sortBy]}</b>${ic("dn")}<select data-c="order" id="order" aria-label="Порядок">${Object.entries(ORDER).map(([v, t]) => `<option value="${v}" ${v === sortBy ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}</div>${newHtml(a, S.more || q)}</section>` : `<section class="sect"><h2>${G[k]}</h2><div class="list">${a.map(item).join("")}</div></section>`).join("") || `<p class="mut">${q ? "Ничего не нашлось. Попробуй другое слово." : "Здесь пока пусто."}</p>`}</div>
-<section class="sect"><div class="list">${det("data", "Копия списка", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 22</small></section></div>`}`;
+<section class="sect"><div class="list">${det("data", "Копия списка", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 23</small></section></div>`}`;
   },
 
   detail() {
@@ -464,10 +527,10 @@ let lastKey = "", lastDepth = 0; const pos = {};
 // Поле растёт вместе с текстом, чтобы внутри не было второй прокрутки
 const grow = root => { const top = app.scrollTop; for (const t of root.matches?.("textarea") ? [root] : root.querySelectorAll("textarea")) if (t.offsetParent) { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; } app.scrollTop = top; };
 // Жест «назад» на iPhone и кнопка «назад» на Android работают внутри приложения
-const SID = Math.random().toString(36).slice(2), depth = () => S.step ? (S.id ? 2 : 1) : S.id ? 1 : 0; let hd = 0, skip = 0;
+const SID = Math.random().toString(36).slice(2), depth = () => (S.way ? 1 : 0) + (S.step ? (S.id ? 2 : 1) : S.id ? 1 : 0); let hd = 0, skip = 0;
 history.replaceState({ s: SID, d: 0 }, "");
 const track = () => { const d = depth(); if (d > hd) while (hd < d) history.pushState({ s: SID, d: ++hd }, ""); else if (d < hd) { skip++; history.go(d - hd); hd = d; } };
-const up = () => { if (S.step) S.step === "send" ? A.unsend() : A.unadd(); else if (S.id) A.back(); };
+const up = () => { if (S.step) S.step === "send" ? A.unsend() : A.unadd(); else if (S.id) A.back(); else if (S.way) { S.way = false; S.wk = null; } };
 addEventListener("popstate", e => {
   if (skip) return skip--; const d = e.state?.s === SID ? e.state.d : 0;
   if (d >= hd) { if (d > hd) { skip++; history.go(hd - d); } return; }
@@ -477,16 +540,17 @@ addEventListener("popstate", e => {
 const still = matchMedia("(prefers-reduced-motion:reduce)"), EASE = "cubic-bezier(.32,.72,0,1)";
 let hold = 0; const calm = ms => hold = Math.max(hold, performance.now() + ms); // пока идёт движение, фоновые обновления ждут
 const fx = (el, frames, o = {}) => !still.matches && el?.animate ? el.animate(frames, { duration: 420, easing: EASE, ...o }) : null;
-const viewOf = () => S.step === "add" ? "add" : S.id ? (S.step === "send" ? "send" : "detail") : S.tab;
-const keyOf = () => viewOf() + S.id + S.tab, subOf = () => [S.filter, S.talk, S.cv, S.pl, S.wa, S.fnd, sortBy, S.num ? S.nq : -1].join();
+const viewOf = () => S.step === "add" ? "add" : S.id ? (S.step === "send" ? "send" : "detail") : S.way ? "way" : S.tab;
+const keyOf = () => viewOf() + S.id + S.tab + !!S.way, subOf = () => [S.filter, S.talk, S.cv, S.pl, S.wa, S.fnd, sortBy, S.num ? S.nq : -1].join();
 let lastSub = "", lastBar = 0, ghost; const TH = {};
 const scrolled = () => app.classList.toggle("sc", app.scrollTop > 44);
 app.addEventListener("scroll", scrolled, { passive: true });
-const hud = text => {
+const hud = (text, wk, tie) => {
   document.getElementById("hud")?.remove(); const h = document.createElement("div"); h.id = "hud"; h.setAttribute("aria-hidden", "true");
-  h.innerHTML = `<svg viewBox="0 0 66 66"><circle pathLength="1" cx="33" cy="33" r="29"/><path pathLength="1" d="M21 34l8.500 8.500L46 25"/></svg>${esc(text)}`; document.body.append(h); navigator.vibrate?.(12);
+  if (wk) { const n = wk.a.length, m = Math.min(n, tie ? 4 : 5), off = (n - m) % 2, a = [...(off ? [wk.a[n - m - 1]] : []), ...wk.a.slice(n - m)]; h.className = "wv"; h.innerHTML = braidSvg(a, tie ? a.length : Math.max(5, a.length + 1), { bow: tie, tie, from: a.length - 1, wait: 160 }) + `<span>${esc(text)}</span>`; }
+  else h.innerHTML = `<svg viewBox="0 0 66 66"><circle pathLength="1" cx="33" cy="33" r="29"/><path pathLength="1" d="M21 34l8.500 8.500L46 25"/></svg>${esc(text)}`; document.body.append(h); navigator.vibrate?.(12);
   fx(h, [{ opacity: 0, transform: "scale(.86)" }, { opacity: 1, transform: "none" }], { duration: 320 });
-  setTimeout(() => { const a = fx(h, [{ opacity: 1 }, { opacity: 0, transform: "scale(.94)" }], { duration: 240, fill: "forwards" }); a ? a.onfinish = () => h.remove() : h.remove(); }, 1250);
+  setTimeout(() => { const a = fx(h, [{ opacity: 1 }, { opacity: 0, transform: "scale(.94)" }], { duration: 240, fill: "forwards" }); a ? a.onfinish = () => h.remove() : h.remove(); }, tie ? 2300 : wk ? 1700 : 1250);
 };
 // Переход между экранами: копия старого уходит, новый приходит. Внутрь — справа, форма — снизу, раздел — мягкой сменой
 const go = () => {
@@ -555,15 +619,22 @@ const numPut = () => {
   me.num = q; write("settings/me", () => db.doc("settings/me").update({ num: q })); return err;
 };
 // Отклик отмечен: возвращаемся к списку, там уже следующее дело
-const mark = id => { hud("Готово"); pend(null); S.step = S.id = null; S.d = {}; setStatus(id, "sent"); };
+const mark = id => { pend(null); S.step = S.id = null; S.d = {}; setStatus(id, "sent"); };
 const A = {
-  week() { S.wk = weekText(); },
+  way() { S.way = true; S.lobe = null; },
+  lobe(v) { S.lobe = S.lobe === +v ? null : +v; },
+  wall() { S.wall = true; },
+  goal(v) { const g = { ...(me.gw || {}), [weekStart()]: +v }; me.gw = g; write("settings/me", () => db.doc("settings/me").update({ gw: g })); },
+  week() { S.wk = weekText(); wkPic = weekPic(); },
   weekoff() { S.wk = null; },
-  weeksend() { const t = S.wk; if (navigator.share) navigator.share({ text: t }).catch(e => { if (e?.name !== "AbortError") copy(t, "Скопировано, вставь в чат."); }); else copy(t, "Скопировано, вставь в чат."); return true; },
+  weeksend() {
+    const text = S.wk, b = Uint8Array.from(atob(wkPic.split(",")[1]), c => c.charCodeAt(0)), files = [new File([b], "Kosa.png", { type: "image/png" })], fail = e => { if (e?.name !== "AbortError") copy(text, "Скопировано, вставь в чат."); };
+    navigator.canShare?.({ files }) ? navigator.share({ files, text }).catch(fail) : navigator.share ? navigator.share({ text }).catch(fail) : copy(text, "Скопировано, вставь в чат."); return true;
+  },
   delph(v) { const p = photos.find(x => x.id === v), { id, ...x } = p; photos = photos.filter(y => y !== p); write("photo/" + id, () => db.doc("photo/" + id).delete()); toast("Фото удалено.", () => { photos.push(p); write("photo/" + id, () => db.doc("photo/" + id).set(x)); }); },
   pop() { up(); },
   peek() { S.peek = !S.peek; },
-  tab(v) { S.num = null; if (S.tab === v && !depth()) { S.filter = "active"; S.q = ""; S.fnd = false; render(); app.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" }); return true; } S.ced = null; S.tab = v; S.wk = null; S.id = S.step = null; S.edit = false; S.d = {}; },
+  tab(v) { S.num = null; if (S.tab === v && !depth()) { S.filter = "active"; S.q = ""; S.fnd = false; render(); app.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" }); return true; } S.ced = null; S.tab = v; S.wk = null; S.way = false; S.id = S.step = null; S.edit = false; S.d = {}; },
   lock(v) { A.tab("places"); S.pl = "ads"; pos.places = 0; S.filter = v; S.q = ""; },
   filter(v) { S.filter = v; },
   find() { const on = S.fnd || S.q; S.fnd = !on; S.q = ""; render(); if (!on) document.getElementById("q")?.focus(); return true; },
@@ -594,12 +665,12 @@ const A = {
   walkto() { const a = again()[0]; A.tab("places"); S.pl = "walk"; if (a) S.wa = a.area; },
   wpdf() { savePdf(cvOf("salon"), "CV сохранено. Распечатай несколько штук."); return true; },
   wcv(v) {
-    const w = W0.find(x => x.id === v), id = "w-" + v, was = walk[v], old = places.find(p => p.id === id); S.wa = w.area; fold(v); hud("Готово"); setWalk(v, { st: "cv", d: today() });
-    if (!old) { const x = { name: w.name, role: "asystentka fryzjera", group: "salon", cv: "salon", tpl: "zapytanie", area: w.area === "Север" ? "" : w.area === "Центр" ? "Stare Miasto" : w.area, address: w.addr + ", Poznań", phone: "", email: "", web: "", insta: "", pay: "", contract: "", until: "", about: w.note || "", notes: "", prio: 3, status: "sent", sent: today(), next: remindDay(today()), created: today(), log: [{ d: today(), t: "Оставила CV в салоне" }] }; places.push({ id, ...x }); write("places/" + id, () => db.doc("places/" + id).set(x)); }
+    const w = W0.find(x => x.id === v), id = "w-" + v, was = walk[v], old = places.find(p => p.id === id); S.wa = w.area; fold(v); weave(() => { setWalk(v, { st: "cv", d: today(), v: visits(was) });
+    if (!old) { const x = { name: w.name, role: "asystentka fryzjera", group: "salon", cv: "salon", tpl: "zapytanie", area: w.area === "Север" ? "" : w.area === "Центр" ? "Stare Miasto" : w.area, address: w.addr + ", Poznań", phone: "", email: "", web: "", insta: "", pay: "", contract: "", until: "", about: w.note || "", notes: "", prio: 3, status: "sent", sent: today(), next: remindDay(today()), created: today(), log: [{ d: today(), t: "Оставила CV в салоне" }] }; places.push({ id, ...x }); write("places/" + id, () => db.doc("places/" + id).set(x)); } });
     toast(`Отмечено. Напомню ${nice(remindDay(today()))}.`, () => { setWalk(v, was); if (!old) { places = places.filter(p => p.id !== id); write("places/" + id, () => db.doc("places/" + id).delete()); } });
   },
-  wlater(v) { const was = walk[v], n = remindDay(today(), 3); S.wa = W0.find(x => x.id === v).area; fold(v); setWalk(v, { st: "later", d: today(), next: n }); toast("Напомню " + nice(n) + ".", () => setWalk(v, was)); },
-  wno(v) { const was = walk[v]; S.wa = W0.find(x => x.id === v).area; fold(v); setWalk(v, { st: "no", d: today() }); toast("Отмечено.", () => setWalk(v, was)); },
+  wlater(v) { const was = walk[v], n = remindDay(today(), 3); S.wa = W0.find(x => x.id === v).area; fold(v); weave(() => setWalk(v, { st: "later", d: today(), next: n, v: visits(was) })); toast("Напомню " + nice(n) + ".", () => setWalk(v, was)); },
+  wno(v) { const was = walk[v]; S.wa = W0.find(x => x.id === v).area; fold(v); weave(() => setWalk(v, { st: "no", d: today(), v: visits(was) })); toast("Отмечено.", () => setWalk(v, was)); },
   wundo(v) { fold(v); setWalk(v, null); },
   readmore(v) { S.open[v] = true; },
   man() { S.d.man = true; },
@@ -646,7 +717,7 @@ const A = {
   backup() { saveFile("Копия_трекера_" + today() + ".json", HOST.backup(), "Копия сохранена.").then(r => { if (r) { me.bk = today(); write("settings/me", () => db.doc("settings/me").update({ bk: me.bk })); soft(); } }); return true; },
   copy(v, b) { copy(v); const old = b.innerHTML; b.innerHTML = TICK; b.classList.add("tick"); setTimeout(() => { b.innerHTML = old; b.classList.remove("tick"); }, 1500); return true; },
   copymsg() { copy(S.d.pl, "Сообщение скопировано."); return true; },
-  marksent() { const p = P(), rem = S.d.key === "przypomnienie"; if (p.status === "new") return mark(p.id); hud("Готово"); S.step = null; S.d = {}; { save(p.id, p.status === "sent" ? { next: remindDay(today(), 7) } : {}, rem ? "Напомнила о себе" : "Написала ещё раз"); toast("Записано."); } },
+  marksent() { const p = P(), rem = S.d.key === "przypomnienie"; if (p.status === "new") return mark(p.id); S.step = null; S.d = {}; weave(() => save(p.id, p.status === "sent" ? { next: remindDay(today(), 7) } : {}, rem ? "Напомнила о себе" : "Написала ещё раз")); toast("Записано."); },
   ics() { saveIcs(P()); return true; },
   add() { S.step = "add"; S.d = blank(); },
   editp() { S.step = "add"; S.d = { ...blank(), ...P(), ad: P().ad || "" }; },
@@ -692,7 +763,7 @@ app.addEventListener("change", e => {
   if (/^num\./.test(t.dataset.f || "")) { const e = numPut(); if (e) toast(e); }
   if (t.id === "a-ad" && !S.d.id && t.value.trim().length > 40) { const g = fillAd(S.d, t.value, true); if (g.length) { t.blur(); render(); toast("Заполнил: " + g.join(", ") + ". Проверь."); } }
   if (k === "notes" && P()) save(S.id, { notes: t.value });
-  if (k === "meet" && P()) { const p = P(), v = t.value; save(p.id, v ? { meet: v, status: ["hired", "no"].includes(p.status) ? p.status : "trial", next: "" } : { meet: "" }, v ? "Встреча " + nice(v) + " " + v.slice(11) : "Встреча отменена"); stale = true; document.getElementById("meetb").innerHTML = meetBtns(p); }
+  if (k === "meet" && P()) { const p = P(), v = t.value; weave(() => save(p.id, v ? { meet: v, status: ["hired", "no"].includes(p.status) ? p.status : "trial", next: "" } : { meet: "" }, v ? "Встреча " + nice(v) + " " + v.slice(11) : "Встреча отменена")); stale = true; document.getElementById("meetb").innerHTML = meetBtns(p); }
 });
 app.addEventListener("focusout", () => setTimeout(() => stale && !typing() && soft(), 0));
 app.addEventListener("toggle", e => { const k = e.target.dataset?.k; if (k) S.open[k] = e.target.open; if (e.target.open) grow(e.target); }, true);

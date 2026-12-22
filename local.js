@@ -34,7 +34,7 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
     document.getElementById("app").append(box);
     const msg = t => box.querySelector("#cmsg").textContent = t;
     const go = x => { document.activeElement?.blur(); D = x; keep(); navigator.storage?.persist?.(); document.querySelector("nav").hidden = false; done(); };
-    box.querySelector("form").onsubmit = async e => { e.preventDefault(); msg("Открываю…"); try { go(await unlock(box.querySelector("#code").value)); } catch (x) { msg(x?.name === "OperationError" ? "Код не подошёл. Проверь буквы и цифры." : "Не получилось загрузить данные. Проверь интернет."); } };
+    box.querySelector("form").onsubmit = async e => { e.preventDefault(); msg("Открываю…"); try { go(await unlock(box.querySelector("#code").value)); } catch (x) { matchMedia("(prefers-reduced-motion:reduce)").matches || box.querySelector("form").animate(["0", "-9px", "8px", "-6px", "4px", "0"].map(v => ({ transform: `translateX(${v})` })), { duration: 420, easing: "ease-out" }); msg(x?.name === "OperationError" ? "Код не подошёл. Проверь буквы и цифры." : "Не получилось загрузить данные. Проверь интернет."); } };
     box.querySelector("#gfile").onchange = async e => { try { const x = JSON.parse(await e.target.files[0].text()); if (!valid(x)) throw 0; go(x); } catch { msg("Это не похоже на копию трекера."); } };
   });
   const opened = D && valid(D) ? Promise.resolve() : new Promise(r => addEventListener("DOMContentLoaded", () => gate().then(r)));

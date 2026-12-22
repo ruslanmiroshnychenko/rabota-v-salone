@@ -1,6 +1,7 @@
 // Генератор CV под вакансию. Содержание собирается только из этих проверенных фактов.
 // Личные данные (имя, телефон, салон практики, школа) берутся из зашифрованной базы, здесь их нет.
 const CVGEN = (() => {
+  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
   // id: [заголовок, текст, слова в вакансии, которые поднимают блок выше]
   const SKILLS = {
     uslugi: ["Usługi fryzjerskie", "mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie, przygotowanie stanowiska", /myci|styliz|modelow|uslug|мыть|уклад|ассист/],
@@ -47,7 +48,12 @@ const CVGEN = (() => {
   ];
   // Вакансии из первого списка: слова из их объявлений. Если объявления нет — частые требования такого места
   const JLD = ["asystowanie fryzjerom", "przygotowanie stanowiska", "porządek w salonie", "obsługa klienta", "praca w zespole", "chęć do nauki"];
-  const KWP = { "jld-posnania": JLD, "jld-solidarnosci": JLD,
+  // Объявления на русском и украинском: переводим требования в польские слова словаря
+  const RU = [[/окраши|фарбув|колорист/, "koloryzacja"], [/осветл|балаяж|блонд|мелиров/, "blond"], [/мужск\w* стриж|мужск\w* стриж|чоловіч|стриж[а-я]* мужск|барбер/, "strzyżenie męskie"], [/женск[а-я]* стриж/, "strzyżenie damskie"], [/стриж/, "strzyżenie"], [/бород/, "broda"], [/укладк|стайлинг/, "stylizacja włosów"], [/мыть[её]? (волос|голов)|мытье|миття/, "mycie włosów"], [/кератин|ботокс/, "keratyna"], [/уход[а-я]* за волос|догляд/, "pielęgnacja włosów"], [/клиент|клієнт/, "obsługa klienta"], [/консульт|совет/, "doradztwo"], [/продаж/, "sprzedaż"], [/касс[аыу]|касов/, "kasa"], [/терминал/, "terminal"], [/запись клиент|запис[а-я]* клієнт/, "umawianie"], [/телефон/, "telefon"], [/ресепш|администратор/, "recepcja"], [/команд|колектив|коллектив/, "zespół"], [/обуч|доучи|научи|навча|развити|розвит/, "chęć do nauki"], [/общител|коммуник|комунік/, "komunikatywność"], [/ответствен|відповідал/, "odpowiedzialność"], [/пунктуал/, "punktualność"], [/аккурат|охаин|внимател/, "dokładność"], [/чистот|порядок/, "porządek"], [/польск/, "język polski"], [/англи/, "angielski"], [/украинск[а-я]* язык|українськ/, "ukraiński"], [/опыт|досвід|досвид/, "doświadczenie"], [/диплом|образовани|освіт/, "dyplom"], [/выходн|вихідн/, "weekend"], [/смен[аыуе]|змін/, "praca zmianowa"], [/гибк/, "elastyczny"], [/полн[а-я]* (ставк|занят|рабоч)/, "pełny etat"], [/санэпид|санепід/, "sanepid"], [/портфолио|фото работ/, "portfolio"]];
+  const ruPl = t => { const x = norm(t).replace(/\u0456/g, "и"), y = String(t).toLowerCase(); return /[а-яіїє]/.test(y) ? RU.filter(r => r[0].test(x) || r[0].test(y)).map(r => r[1]).join(" , ") : ""; };
+  const CITY = [["Вроцлав", /wroc[lł]aw|вроцлав/], ["Варшава", /warszaw|варшав/], ["Краков", /krak[oó]w|краков|краків/], ["Гданьск", /gda[nń]sk|гданьск/], ["Лодзь", /[lł][oó]d[zź]\b|лодз/], ["Щецин", /szczecin|щецин/], ["Катовице", /katowic|катовиц/], ["Лодзь", /лодзь/]];
+  const city = t => { const x = String(t || "").toLowerCase(), h = CITY.filter(c => c[1].test(x)); return h.length ? h[0][0] : ""; };
+  const KWP = { "olx-nachinayushchiy": ["fryzjer początkujący, doświadczenie", "podstawy koloryzacji", "obsługa klienta", "język polski", "język angielski", "praca w zespole", "chęć do nauki", "elastyczna dyspozycyjność", "praca w weekendy", "pełny etat"],"jld-posnania": JLD, "jld-solidarnosci": JLD,
     "taczaka-20": ["doświadczenie", "koloryzacja", "strzyżenie", "zaangażowanie", "dokładność", "podejście do klienta", "chęć nauki i rozwoju", "zdjęcia prac", "elastyczna dyspozycyjność", "praca zmianowa", "praca w weekendy", "pielęgnacja włosów", "blondy"],
     "fale-loki-koki": ["obsługa klienta", "doradztwo w doborze produktów", "realizacja celów sprzedażowych", "poszerzanie wiedzy produktowej", "wygląd sklepu", "merchandising", "kasa fiskalna", "praca w zespole", "komunikatywność", "zaangażowanie", "samodzielność"],
     "drop-hair": ["doświadczenie zawodowe", "książeczka sanepidowska", "precyzja", "kultura osobista", "zaangażowanie", "odpowiedzialność", "relacje z klientami", "gotowość do nauki", "praca zmianowa", "portfolio", "strzyżenie damskie", "strzyżenie męskie", "koloryzacja", "refleksy, balejaż, airtouch", "modelowanie", "stylizacja włosów", "dobór pielęgnacji", "jakość usług"] };
@@ -79,7 +85,6 @@ const CVGEN = (() => {
       skills: ["sprzedaz", "styl", "towar", "jezyki", "cechy"], exp: ["kontakt", "prezentacja", "dobor", "zapas", "higiena", "mycie"], file: "doradca_moda"
     }
   };
-  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1), cyr = s => /[а-яёіїєґ]/i.test(s);
   const plain = s => String(s || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
   const build = (id, p, over, num, ats) => {
@@ -90,8 +95,8 @@ const CVGEN = (() => {
     let sk = t.skills, ex = t.exp;
     const extra = ["Mieszkam w Poznaniu, mogę rozpocząć pracę od zaraz."];
     if (p && p.group !== "pup") {
-      const raw = [p.name, p.role, p.about, p.contract, p.ad, ...(p.kw || KWP[p.id] || [])].join(" , "), x = norm(raw), roleX = norm(p.role + " " + p.name), f = p.fit || {}, has = r => r.test(x);
-      const role = cyr(p.role || "") ? "" : plain(p.role), barber = c.id === "salon" && /barber|mesk/.test(roleX);
+      const raw = [p.name, p.role, p.about, p.contract, p.ad, ruPl(p.ad), ...(p.kw || KWP[p.id] || [])].join(" , "), x = norm(raw), roleX = norm(p.role + " " + p.name), f = p.fit || {}, has = r => r.test(x);
+      const role = cyr(p.role || "") ? "" : plain(p.role).replace(/\bfryzjer początkujący/i, "fryzjerka początkująca").replace(/\bfryzjer(?=$|[ /])(?! męsk)/i, "fryzjerka").replace(/\bsprzedawca\b/i, "sprzedawczyni").replace(/\brecepcjonista\b/i, "recepcjonistka"), barber = c.id === "salon" && /barber|mesk/.test(roleX);
       let target = t.target, goal = c.id === "recepcja" && tools.includes("booksy") ? "Znajomość usług i systemu Booksy ułatwi mi rozmowę z klientami i umawianie wizyt." : t.goal;
       if (c.id === "salon") {
         if (barber) { c.headline = "Młodsza fryzjerka / Asystentka w barber shopie"; c.sub = "Barber shopy i salony fryzjerskie w Poznaniu · gotowa do nauki pod okiem zespołu"; c.file = "barber"; target = (ats && /barberk/.test(roleX) ? "barberka" : "młodsza fryzjerka") + " / asystentka w barber shopie"; goal = own.includes("meskie") ? "Chcę rozwijać się w strzyżeniu męskim i pielęgnacji brody pod okiem doświadczonego zespołu." : "Chcę nauczyć się strzyżenia męskiego i pielęgnacji brody pod okiem doświadczonego zespołu."; c.why.push("цель: учиться мужским стрижкам"); }
@@ -142,7 +147,7 @@ const CVGEN = (() => {
       if (o.skills) c.skills = o.skills; if (o.exp) c.exp = o.exp;
     }
     if (ats && p && p.group !== "pup") {
-      const kw = p.kw?.length ? p.kw : KWP[p.id] || [], ad = String(p.ad || ""), src = ad.trim() ? "ad" : kw.length ? "kw" : "typ", ask = [...(ad.trim() ? [ad] : []), ...(kw.length ? kw : []), ...(src === "typ" ? KWT[c.id] : [])], txt = norm(ask.join(" ; "));
+      const kw = p.kw?.length ? p.kw : KWP[p.id] || [], ad = p.ad ? String(p.ad) + " ; " + ruPl(p.ad) : "", src = ad.trim() ? "ad" : kw.length ? "kw" : "typ", ask = [...(ad.trim() ? [ad] : []), ...(kw.length ? kw : []), ...(src === "typ" ? KWT[c.id] : [])], txt = norm(ask.join(" ; "));
       const okd = k => [].concat(k).some(k => k === 0 || (k === "sanepid" ? n.sanepid : k === "insta" ? n.insta : typeof k === "string" && (n[k.split(".")[0]] || []).includes(k.split(".")[1])));
       const hit = KW.filter(k => k[0].test(txt)), all = () => norm([...c.skills, ...c.exp].join(" ; ")), add = ask.length < 6 && src === "kw" ? [...hit, ...KW.filter(k => k[3] === 0 && !hit.includes(k) && k[0].test(norm(KWT[c.id].join(" ; "))))] : hit;
       if (!p.cvEd) { // ручную правку для этого места не трогаем
@@ -168,6 +173,6 @@ const CVGEN = (() => {
     }
     return c;
   };
-  return { build, SKILLS, EXP, SVC, TOOLS, KW };
+  return { city, build, SKILLS, EXP, SVC, TOOLS, KW };
 })();
 if (typeof module !== "undefined") module.exports = CVGEN;

@@ -11,7 +11,7 @@
 - Подходят смены, выходные, полная или часть ставки.
 
 ## Где
-Только город Познань. Не подходят Komorniki, Luboń, Swadzim, Suchy Las, Swarzędz, Tarnowo Podgórne, Plewiska, Skórzewo, Gądki, Kórnik, Mosina, Puszczykowo и другие места за городом. Если место неясно, не включай.
+Только город Познань. Не подходят Komorniki, Luboń, Swadzim, Suchy Las, Swarzędz, Tarnowo Podgórne, Plewiska, Skórzewo, Gądki, Kórnik, Mosina, Puszczykowo и другие места за городом. Если место неясно, не включай. Сверяй город не только в шапке, но и в самом тексте и на карте: бывает, что указана Познань, а салон во Вроцлаве. Такое не включай.
 
 ## Что искать, по приоритету
 1. Asystentka fryzjera, pomoc fryzjerska, młodsza fryzjerka, fryzjer początkujący, po szkole, staż, praktyka, «przyuczymy», «bez doświadczenia» в салонах и barber shop.

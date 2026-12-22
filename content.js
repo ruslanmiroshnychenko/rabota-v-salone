@@ -1,3 +1,4 @@
+// {umiem}, {chce}, {kasa} собирает cvgen.js под вакансию.
 // Тексты трекера. {imie}, {tel}, {email}, {rola}, {miejsce} подставляются из базы.
 // ru — перевод, чтобы было понятно, что именно отправляется.
 const TPL = {
@@ -6,9 +7,9 @@ const TPL = {
 
 piszę w sprawie ogłoszenia na stanowisko: {rola}.
 
-Mam dyplom zawodowy fryzjera i trzy lata praktyki w salonie we Wronkach. Myję, pielęgnuję i stylizuję włosy, przygotowuję stanowisko pracy, dobieram kosmetyki do rodzaju włosów i dbam o porządek w salonie.
+Mam dyplom zawodowy fryzjera i trzy lata praktyki w salonie we Wronkach. {umiem}
 
-Szukam miejsca, w którym będę pomagać na co dzień i dalej uczyć się zawodu. Mieszkam w Poznaniu, mogę zacząć od zaraz i pracować także w weekendy. Chętnie przyjdę na rozmowę albo na dzień próbny.
+{chce} Mieszkam w Poznaniu, mogę zacząć od zaraz i pracować także w weekendy. Chętnie przyjdę na rozmowę albo na dzień próbny.
 
 W załączniku przesyłam CV.
 
@@ -16,8 +17,8 @@ Pozdrawiam serdecznie
 {imie}
 tel. {tel}`,
     ru: `Добрый день! Пишу по объявлению на должность: {rola}.
-У меня диплом парикмахера и три года практики в салоне во Вронках. Мою, ухаживаю за волосами и делаю укладки, готовлю рабочее место, подбираю косметику под тип волос, слежу за порядком.
-Ищу место, где буду помогать каждый день и дальше учиться профессии. Живу в Познани, могу начать сразу и работать в выходные. С радостью приду на собеседование или пробный день. CV во вложении.` },
+У меня диплом парикмахера и три года практики в салоне во Вронках. {umiemRu}
+{chceRu} Живу в Познани, могу начать сразу и работать в выходные. С радостью приду на собеседование или пробный день. CV во вложении.` },
   zapytanie: { name: "Салон без объявления", subj: "Asystentka fryzjera – pytanie o pracę, {imie}",
     pl: `Dzień dobry,
 
@@ -57,7 +58,7 @@ tel. {tel}`,
 
 piszę w sprawie ogłoszenia na stanowisko: {rola}.
 
-Jestem fryzjerką z dyplomem zawodowym i trzyletnią praktyką w salonie, dlatego znam jego codzienną pracę. Na co dzień rozmawiałam z klientami, doradzałam kosmetyki i dbałam o porządek. Mówię po polsku, ukraińsku i rosyjsku. Obsługi systemu rezerwacji i kasy szybko się nauczę.
+Jestem fryzjerką z dyplomem zawodowym i trzyletnią praktyką w salonie, dlatego znam jego codzienną pracę. Na co dzień rozmawiałam z klientami, doradzałam kosmetyki i dbałam o porządek. Mówię po polsku, ukraińsku i rosyjsku. {kasa}
 
 Mieszkam w Poznaniu, mogę zacząć od zaraz, pracować na zmiany i w weekendy. Chętnie przyjdę na rozmowę albo na dzień próbny.
 
@@ -67,7 +68,7 @@ Pozdrawiam serdecznie
 {imie}
 tel. {tel}`,
     ru: `Добрый день! Пишу по объявлению на должность: {rola}.
-Я парикмахер с дипломом и тремя годами практики в салоне, поэтому знаю его ежедневную работу. Каждый день общалась с клиентами, советовала косметику и следила за порядком. Говорю по-польски, по-украински и по-русски. Системе записи и кассе быстро научусь.
+Я парикмахер с дипломом и тремя годами практики в салоне, поэтому знаю его ежедневную работу. Каждый день общалась с клиентами, советовала косметику и следила за порядком. Говорю по-польски, по-украински и по-русски. {kasaRu}
 Живу в Познани, могу начать сразу, работать по сменам и в выходные. С радостью приду на собеседование или пробный день. CV во вложении.` },
   krotka: { name: "Коротко: WhatsApp, SMS, Instagram, OLX", subj: "Praca w salonie – {imie}",
     pl: `Dzień dobry! Nazywam się {imie}, jestem fryzjerką po szkole, z trzyletnią praktyką w salonie. Szukam pracy jako asystentka fryzjera w Poznaniu, mogę zacząć od zaraz, także w weekendy. Czy mogę wysłać CV albo przyjść na krótką rozmowę? Pozdrawiam, tel. {tel}`,

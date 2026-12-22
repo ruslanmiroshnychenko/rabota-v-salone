@@ -28,9 +28,9 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
   const gate = () => new Promise(done => {
     document.querySelector("nav").hidden = true;
     document.getElementById("boot").textContent = "Твой список салонов и готовые резюме.";
-    const box = document.createElement("div"); box.className = "in sec stack";
-    box.innerHTML = (standalone ? "" : `<div class="note stack"><h2>Сначала поставь на экран</h2><p>iPhone: открой в Safari, нажми «Поделиться», потом «На экран Домой».</p><p>Android: в Chrome нажми меню с тремя точками, потом «Установить приложение» или «Добавить на главный экран».</p><p>Дальше открывай с иконки и вводи код уже там.</p></div>`) +
-      `<form class="stack"><label><span>Код доступа</span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label><button class="btn main full">Открыть</button><p id="cmsg" role="status" class="mut"></p></form><label class="lnk" style="display:block">Загрузить из сохранённой копии<input type="file" id="gfile" accept=".json,application/json" style="margin-top:8px"></label>`;
+    const box = document.createElement("div"); box.className = "in";
+    box.innerHTML = (standalone ? "" : `<div class="card stack"><h2>Сначала поставь на экран</h2><p><b>iPhone:</b> открой в Safari, нажми «Поделиться», потом «На экран Домой».</p><p><b>Android:</b> в Chrome открой меню с тремя точками, потом «Установить приложение».</p><p class="mut">Дальше открывай с иконки и вводи код уже там.</p></div>`) +
+      `<form class="card stack"><label><span>Код доступа</span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label><button class="btn main full">Открыть</button><p id="cmsg" role="status" class="mut"></p></form><label class="lnk pick" style="justify-content:center">Загрузить из сохранённой копии<input type="file" id="gfile" accept=".json,application/json"></label>`;
     document.getElementById("app").append(box);
     const msg = t => box.querySelector("#cmsg").textContent = t;
     const go = x => { document.activeElement?.blur(); D = x; keep(); navigator.storage?.persist?.(); document.querySelector("nav").hidden = false; done(); };
@@ -75,6 +75,8 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
     u.onend = ok; u.onerror = e => ["interrupted", "canceled"].includes(e.error) ? ok() : no({ code: e.error }); speechSynthesis.speak(u);
   });
   window.HOST = {
+    ios: "standalone" in navigator && navigator.maxTouchPoints > 0,
+    saveIos: (name, data) => navigator.share({ files: [file(name, data)] }),
     canShare: () => { try { return !!navigator.canShare?.({ files: [file("a.pdf", "x")] }); } catch { return false; } },
     share: (name, blob, title, text, extra = []) => { const files = [file(name, blob), ...extra]; return navigator.share({ files: extra.length && !navigator.canShare({ files }) ? files.slice(0, 1) : files, title, text }); },
     updated: () => D?.["settings/feed"]?.updated || "",

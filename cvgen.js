@@ -168,7 +168,7 @@ const CVGEN = (() => {
       if (ln(k => k[4] === "k")) c.extra.push("Szybko opanuję w pracy: " + ln(k => k[4] === "k") + ".");
       const own2 = kw.filter(w => !KW.some(k => k[0].test(norm(w)))), low = all() + norm(c.headline + c.profile.join(" ") + c.extra.join(" ") + c.avail), un = own2.filter(w => !norm(w).split(/[^a-z0-9]+/).filter(x => x.length > 3).every(x => low.includes(x.slice(0, 5))));
       const have = hit.length - learn.length - rest.length + own2.length - un.length;
-      c.ats = { src, have, total: hit.length + own2.length, learn: learn.map(k => k[2]), miss: [...rest.map(k => k[2]), ...un], tick: [...learn, ...rest].some(k => k[3] !== 1) };
+      c.ats = { src, have, total: hit.length + own2.length, learn: learn.map(k => k[2]), miss: [...rest.map(k => k[2]), ...un], ask: [...new Set([...learn, ...rest].flatMap(k => typeof k[3] === "number" ? [] : k[3]))].slice(0, 6).map(k => { const [g, i] = k.split("."); return [k, (g === "svc" ? SVC : TOOLS)[i]?.[0]]; }).filter(x => x[1]) };
       c.miss = c.miss.filter(x => !/санэпид|Booksy/.test(x));
     }
     return c;

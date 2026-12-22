@@ -126,7 +126,7 @@ const photoFiles = () => photos.map((p, i) => new File([Uint8Array.from(atob(p.i
 // ---------- письма ----------
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (_, k) => ({ imie: me.name, tel: me.tel, email: me.email, rola: p?.role || "asystentka fryzjera", miejsce: p?.name || "" }[k] ?? ""));
 const msgFor = (p, key) => key === "ai" && p.msg ? p.msg : { subj: fill(TPL[key].subj, p), pl: fill(TPL[key].pl, p), ru: fill(TPL[key].ru, p) };
-const openSend = (p, key) => { for (const k of ["pv", "msg", "opt", "oth"]) delete S.open[k]; key ||= p.msg ? "ai" : p.tpl === "ogloszenie" && p.cv === "recepcja" ? "recepcja" : p.tpl || "zapytanie"; S.step = "send"; S.d = { key, cv: p.cv || "salon", ...msgFor(p, key), did: {}, shared: false, ph: photos.length > 0 && key !== "przypomnienie" && key !== "dziekuje" && p.group !== "pup" }; };
+const openSend = (p, key) => { S.adt = false; for (const k of ["pv", "msg", "opt", "oth"]) delete S.open[k]; key ||= p.msg ? "ai" : p.tpl === "ogloszenie" && p.cv === "recepcja" ? "recepcja" : p.tpl || "zapytanie"; S.step = "send"; S.d = { key, cv: p.cv || "salon", ...msgFor(p, key), did: {}, shared: false, ph: photos.length > 0 && key !== "przypomnienie" && key !== "dziekuje" && p.group !== "pup" }; };
 const fullBody = () => S.d.pl;
 
 const copy = async (t, what = "Скопировано.") => {
@@ -208,7 +208,7 @@ const seg = (g, a, cur, items) => { const i = Math.max(0, items.findIndex(x => x
 // Можно ли отправить CV прямо из приложения, или отклик идёт через сайт с объявлением
 const direct = p => HOST.canShare() && !!(p.email || isMobile(p.phone));
 
-const atsCard = (c, p) => { const a = c.ats; return a.learn.length || a.miss.length || p.cvEd || a.src === "typ" ? `<div class="stack ats">${a.learn.length ? `<small><b>В CV написано, что быстро научишься:</b> ${esc(a.learn.join(", "))}.</small>` : ""}${a.miss.length ? `<small><b>Просят, но в CV этого нет:</b> ${esc(a.miss.join(", "))}.</small>` : ""}${p.cvEd ? `<small>Текст этого CV изменён вручную, поэтому сам он не подстраивается. Вернуть можно ниже.</small>` : ""}${a.tick ? `<button class="btn full" data-a="facts">Отметить, что я это умею</button>` : ""}</div>` : ""; };
+const atsCard = c => c.ats?.ask.length ? `<div class="stack tight ats"><p>${c.ats.src === "typ" ? "Такое часто просят" : "Здесь это просят"}. Нажми, что умеешь:</p><div class="wrap many">${c.ats.ask.map(([k, t]) => `<button class="btn pill" data-a="can" data-v="${k}">${ic("plus")}${esc(t)}</button>`).join("")}</div></div>` : "";
 // Разбор объявления: телефон, почта, зарплата, договор, должность, район
 const AREAS = ["Jeżyce", "Wilda", "Grunwald", "Stare Miasto", "Nowe Miasto", "Łazarz", "Winogrady", "Piątkowo", "Rataje", "Naramowice", "Łacina", "Górczyn", "Sołacz", "Ogrody", "Podolany", "Malta"];
 const ROLES = [[/recepcj|ресепш|администратор/, "recepcjonistka", "salon", "recepcja"], [/barber|барбер/, "barberka", "salon", "salon"], [/asystent\w* fryz|asystent|ассистент|помощни/, "asystentka fryzjera", "salon", "salon"], [/pomoc fryz/, "pomoc fryzjerska", "salon", "salon"], [/konsultant/, "konsultantka", "retail", "kosmetyki"], [/doradc/, "doradczyni klienta", "retail", "kosmetyki"], [/odziez|obuwi/, "sprzedawczyni", "retail", "odziez"], [/sprzedaw|продав/, "sprzedawczyni", "retail", "kosmetyki"], [/fryzjer|парикмахер|перукар/, "fryzjerka", "salon", "salon"]];
@@ -226,7 +226,7 @@ const fillAd = (d, ad, isNew) => {
 };
 const pasteText = async () => { try { return (await navigator.clipboard.readText()).trim(); } catch { return null; } };
 const setAd = (p, ad) => { // объявление вставлено на экране отклика
-  ad = ad.slice(0, 8000); const x = { ad }, got = {}; Object.assign(got, { phone: p.phone, email: p.email, pay: p.pay, contract: p.contract, until: p.until, web: p.web }); const n = ad ? fillAd(got, ad) : []; for (const k in got) if (got[k] !== p[k]) x[k] = got[k] || "";
+  S.adt = false; ad = ad.slice(0, 8000); const x = { ad }, got = {}; Object.assign(got, { phone: p.phone, email: p.email, pay: p.pay, contract: p.contract, until: p.until, web: p.web }); const n = ad ? fillAd(got, ad) : []; for (const k in got) if (got[k] !== p[k]) x[k] = got[k] || "";
   const std = S.d.pl === msgFor(p, S.d.key).pl; if (cyr(ad) && !/[a-ząćęłńóśźż]{4}.*[a-ząćęłńóśźż]{4}.*[a-ząćęłńóśźż]{4}/i.test(ad.slice(0, 200)) && p.tpl === "ogloszenie") x.tpl = "rosyjski";
   save(p.id, x); if (std && x.tpl) Object.assign(S.d, { key: x.tpl }, msgFor(p, x.tpl)); toast(ad ? "CV перестроено под объявление." + (n.length ? " Нашёл: " + n.join(", ") + "." : "") : "Текст убран.");
 };
@@ -311,7 +311,7 @@ ${next.length ? `<section class="sect"><h2>Дальше</h2><div class="list">${
 ${seg("pl", "pl", S.pl || "ads", [["ads", "Вакансии"], ["walk", "Салоны рядом"]])}
 ${S.pl === "walk" ? walkHtml() + "</div>" : `<div class="stack"><label class="find">${ic("find")}<input id="q" data-f="q" value="${esc(S.q)}" type="search" placeholder="Название, район, должность" aria-label="Поиск"></label>${F.length < 3 ? "" : `<div class="chips">${F.map(f => `<button class="chip" data-a="filter" data-v="${f[0]}" aria-pressed="${S.filter === f[0]}">${f[1]}<i>${cnt(f[0])}</i></button>`).join("")}</div>`}</div>
 <div id="list" data-swap style="display:grid;gap:24px">${groups.map(([k, a]) => `<section class="sect"><h2>${G[k]}</h2><div class="list">${(k === "new" && !q && !S.more && a.length > 8 ? a.slice(0, 6) : a).map(item).join("")}${k === "new" && !q && !S.more && a.length > 8 ? row("", `Показать ещё ${a.length - 6}`, "", `data-a="more"`, "act", "") : ""}</div></section>`).join("") || `<p class="mut">${q ? "Ничего не нашлось. Попробуй другое слово." : "Здесь пока пусто."}</p>`}</div>
-<section class="sect"><div class="list">${det("data", "Копия списка", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 17</small></section></div>`}`;
+<section class="sect"><div class="list">${det("data", "Копия списка", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 18</small></section></div>`}`;
   },
 
   detail() {
@@ -349,19 +349,17 @@ ${det("etc" + p.id, "Ещё", `${s === "new" || s === "no" ? `<div>${stepsRow(x 
     const other = [p.email && (dir || web) ? row("mail", "Письмо без файла", esc(p.email), `data-mail href="${esc(mail)}"`) : "", m && (dir || web || p.email) ? row("chat", "WhatsApp без файла", esc(p.phone), `data-wa ${out(wa)}`) : "", p.phone ? row("tel", "Позвонить", esc(p.phone), `href="tel:+48${telDigits(p.phone)}"`) : "",
       dir && web ? row("link", isAd(web) ? "Открыть объявление" : "Открыть сайт", esc(new URL(web).hostname.replace("www.", "")), out(web)) : "", insta ? row("cam", "Открыть Instagram", "", out(insta)) : "", !dir && HOST.canShare() ? row("share", "Поделиться CV с текстом", "Gmail, WhatsApp, Messenger", `data-a="share"`, "", "") : "", dir ? row("copy", "Скопировать сообщение", "", `data-a="copymsg"`, "", "") + row("save", "Сохранить PDF", "", `data-a="pdf"`, "", "") : ""].join("");
     const base = cvs.find(x => x.id === d.cv) || cvs[0];
-    const hasAd = p.ad || c.ats?.src === "kw", pup = p.group === "pup", a = c.ats, bad = a ? a.miss : c.miss;
+    const hasAd = p.ad || c.ats?.src === "kw", pup = p.group === "pup", a = c.ats;
     return `${back("Назад", title(p))}<div class="in"><div class="stack tight"><h1>${first ? (pup ? "Письмо" : "Отклик") : { przypomnienie: "Напоминание", dziekuje: "Спасибо" }[d.key] || "Сообщение"}</h1><p class="mut">${esc(title(p))}${role(p) ? " · " + esc(role(p)) : ""}</p></div>
 ${warnOf(p) && first ? `<div class="card"><p><b class="warn">Проверь:</b> ${esc(warnOf(p))}</p></div>` : ""}
 <div class="list">
 ${det("pv", `CV готово<small style="display:block;font-weight:400">${pup ? esc(c.headline) : a?.src === "typ" ? "Под такие места" : "Под эту вакансию"}</small>`, cvHtml(c))}
 ${det("msg", `Сообщение готово<small style="display:block;font-weight:400">${esc(d.key === "ai" ? "Под это место" : TPL[d.key].name)}</small>`, `<label><span>Шаблон</span><select id="key" data-c="key">${p.msg ? `<option value="ai" ${d.key === "ai" ? "selected" : ""}>Под это место</option>` : ""}${Object.entries(TPL).map(([k, t]) => `<option value="${k}" ${d.key === k ? "selected" : ""}>${t.name}</option>`).join("")}</select></label><label><span>Тема письма</span><input id="subj" data-f="d.subj" value="${esc(d.subj)}"></label><label><span>Текст, можно менять</span><textarea id="pl" rows="4" lang="pl" data-f="d.pl">${esc(d.pl)}</textarea></label>${d.ru ? `<div class="stack tight"><small><b>По-русски</b></small><small class="pre">${esc(d.ru)}</small></div>` : ""}`)}
-${!hasAd && !pup && first ? row("copy", "Вставить текст объявления", "Скопируй его на сайте, и CV станет точнее", `data-a="pastead"`, "", "") : ""}
-${det("opt", `Настроить${bad.length && !pup ? `<small style="display:block;font-weight:400">Можно усилить: ${esc(bad.map(x => x.split(":")[0]).join(", "))}</small>` : ""}`, `<div class="flush">${sw("ph", "photo", c.photo, "Моё фото в CV")}${HOST.canShare() && photos.length ? sw("phc", "ph", d.ph, `Приложить фото работ (${photos.length})`) : ""}</div>
-${a ? atsCard(c, p) : ""}${c.miss.length && !pup ? `<small>На что обратить внимание: ${esc(c.miss.join("; "))}.</small>` : ""}
-${pup ? "" : `<label><span>Текст объявления${p.ad ? "" : hasAd ? ": слова из него уже есть, но полный текст точнее" : ""}</span><textarea id="adt" rows="2" data-p="ad">${esc(p.ad)}</textarea></label>`}
-<div><small>Вид CV</small><div style="margin-top:6px">${seg("dcv", "dcv", base.id, cvs.map(x => [x.id, x.label]))}</div></div>
-${S.ced ? edForm("edplace") : `<div class="wrap"><button class="btn" data-a="edit1">Изменить текст CV</button>${p.cvEd ? `<button class="btn" data-a="edundo">Вернуть автоматическое</button>` : ""}</div>`}
-${pup ? "" : `<small>Подстроено: ${esc(c.why.join("; "))}.</small>`}`)}</div>
+${!hasAd && !pup && first ? (S.adt ? `<div class="pad"><label><span>Удерживай палец на поле и выбери «Вставить»</span><textarea id="adt" rows="3" data-p="ad" placeholder="Сюда текст вакансии с сайта"></textarea></label></div>` : row("copy", "Вставить текст объявления", "Скопируй его на сайте, и CV станет точнее", `data-a="pastead"`, "", "")) : ""}
+${det("opt", `Настроить<small style="display:block;font-weight:400">${a?.ask.length && !pup ? "Отметь, что ещё умеешь" : "Необязательно"}</small>`, `<div class="flush">${sw("ph", "photo", c.photo, "Моё фото в CV")}${HOST.canShare() && photos.length ? sw("phc", "ph", d.ph, `Приложить фото работ (${photos.length})`) : ""}</div>
+${pup ? "" : atsCard(c)}
+${S.ced ? `<div><small>Для какой работы CV</small><div style="margin-top:6px">${seg("dcv", "dcv", base.id, cvs.map(x => [x.id, x.label]))}</div></div>` : ""}
+${S.ced ? edForm("edplace") : `<div class="wrap"><button class="btn" data-a="edit1">Изменить CV вручную</button>${p.cvEd ? `<button class="btn" data-a="edundo">Вернуть автоматическое</button>` : ""}${p.ad ? `<button class="btn" data-a="noad">Убрать вставленное объявление</button>` : ""}</div>`}`)}</div>
 ${dir ? "" : `<div class="card way">${step(1, "Сохранить CV", "CV сохранено", `data-a="did" data-v="1"`)}${step(2, "Скопировать текст", "Текст скопирован", `data-a="did" data-v="2"`)}${L.href ? step(3, L.t, L.done || L.t, `data-a="did" data-v="3" ${L.href}`, "a") : `<div class="stp"><b>3</b><span>${L.t}</span></div>`}</div>`}
 ${other ? `<div class="list">${det("oth", "Другие способы", `<div class="flush">${other}</div>`)}</div>` : ""}</div>`;
   },
@@ -555,7 +553,7 @@ const A = {
   man() { S.d.man = true; },
   skip() { const id = S.id; S.id = null; setStatus(id, "no"); },
   waitmeet() { save(S.id, { status: "sent", meet: "", next: remindDay(today(), 4) }, "Встреча была, жду ответа"); toast("Напомню " + nice(P().next) + "."); },
-  async pastead() { const t = await pasteText(); if (!t || t.length < 40) { S.open.opt = true; go(); setTimeout(() => { const e = document.getElementById("adt"); e?.scrollIntoView({ block: "center" }); e?.focus(); }, 80); return toast(t ? "Это не похоже на объявление. Скопируй его текст целиком." : "Вставь текст объявления в это поле."); } setAd(P(), t); go(); },
+  async pastead() { const t = await pasteText(); if (!t || t.length < 40) { S.adt = true; go(); setTimeout(() => { const e = document.getElementById("adt"); e?.scrollIntoView({ block: "center" }); e?.focus(); }, 80); return toast(t ? "Это не похоже на объявление. Скопируй его текст целиком." : "Вставь текст вакансии в это поле."); } setAd(P(), t); go(); },
   async pasteadd() {
     const t = await pasteText(); if (!t) { document.getElementById("a-ad")?.focus(); return toast("Вставь текст пальцем в поле «Текст объявления»."); }
     const d = S.d, link = /^https?:\/\/\S+$/.test(t); if (link) d.web = t.replace(/^http:/, "https:"); else d.ad = t.slice(0, 8000);
@@ -565,7 +563,12 @@ const A = {
   thanks() { openSend(P(), "dziekuje"); },
   unsend() { S.ced = null; S.step = null; S.d = {}; },
   later() { const n = P().next, d = remindDay(n > today() ? n : today(), 3); save(S.id, { next: d }); toast("Напомню " + nice(d) + "."); },
-  dcv(v) { S.d.cv = v; S.ced = null; const p = P(), was = p.cvEd; save(p.id, { cv: v, cvEd: null }); if (was) toast("CV собрано заново.", () => save(p.id, { cvEd: was })); },
+  can(v) {
+    const [g, i] = v.split("."), was = me.num || null, put = n => { me.num = n; write("settings/me", () => db.doc("settings/me").update({ num: n })); };
+    put({ ...was, [g]: [...new Set([...(was?.[g] || []), i])] }); toast("Добавлено в CV.", () => put(was));
+  },
+  noad() { const p = P(), was = p.ad; save(p.id, { ad: "" }); toast("Объявление убрано.", () => save(p.id, { ad: was })); },
+  dcv(v) { S.d.cv = v; S.ced = null; const p = P(), was = p.cvEd; save(p.id, { cv: v, cvEd: null }); if (was) toast("CV собрано заново.", () => save(p.id, { cvEd: was })); edOpen(cvOf(v, P())); },
   edit1() { edOpen(cvOf(S.d.cv, P())); },
   edoff() { S.ced = null; },
   edplace() { save(S.id, { cvEd: edRead() }); S.ced = null; toast("Сохранено только для этого места."); },
@@ -574,7 +577,6 @@ const A = {
   cvpdf() { savePdf(cvOf(S.cv)); return true; },
   cvtab(v) { S.cv = v; S.ced = null; },
   num() { S.num = { ...me.num }; },
-  facts() { A.tab("cv"); A.num(); setTimeout(() => app.querySelector(".many")?.closest(".card").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" }), 560); },
   numoff() { const e = numPut(); if (e) { toast(e); return true; } S.num = null; toast("CV обновлено."); },
   numtog(v) { const [k, i] = v.split("."); if (k === "sanepid") S.num.sanepid = !S.num.sanepid; else { const a = S.num[k] || []; S.num[k] = a.includes(i) ? a.filter(x => x !== i) : [...a, i]; } numPut(); },
   cvedit() { edOpen(cvOf(S.cv)); },

@@ -3,28 +3,28 @@
 const CVGEN = (() => {
   // id: [заголовок, текст, слова в вакансии, которые поднимают блок выше]
   const SKILLS = {
-    uslugi: ["Usługi fryzjerskie", "mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie, pomoc przy usługach (przygotowanie stanowiska, narzędzi i kosmetyków)", /myci|styliz|modelow|uslug|мыть|уклад|ассист/],
-    kosmetyki: ["Kosmetyki i pielęgnacja", "dobór kosmetyków do rodzaju włosów, doradzanie klientom, prezentowanie produktów salonu i ich zastosowania", /kosmety|pielegnac|produkt|космет|уход/],
-    higiena: ["Organizacja pracy, higiena i BHP", "dezynfekcja narzędzi, porządek i estetyka salonu, kontrola zużycia i uzupełnianie kosmetyków, zasady higieny i BHP", /higien|porzad|czysto|bhp|dezynf|чистот|порядок/],
-    klient: ["Obsługa klienta", "uprzejma obsługa, rozpoznawanie potrzeb klienta, łatwość nawiązywania kontaktu, gotowość do obsługi kasy fiskalnej i terminala", /klient|kas[aey]|terminal|клиент|касс|оплат/],
-    recepcja: ["Obsługa klienta i recepcja", "uprzejme przyjęcie klienta, rozpoznawanie potrzeb, rozmowa i doradztwo, gotowość do obsługi kasy, terminala i systemu rezerwacji", /recepc|booksy|telefon|rezerw|umawia|запис|звонк|ресеп/],
-    oferta: ["Znajomość usług salonu", "wiem, na czym polegają usługi fryzjerskie i pielęgnacja włosów, potrafię wyjaśnić klientowi zastosowanie produktów", /uslug|zabieg|produkt|услуг/],
+    uslugi: ["Usługi fryzjerskie", "mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie, przygotowanie stanowiska", /myci|styliz|modelow|uslug|мыть|уклад|ассист/],
+    kosmetyki: ["Kosmetyki i pielęgnacja", "dobór kosmetyków do rodzaju włosów, doradztwo, prezentacja produktów salonu", /kosmety|pielegnac|produkt|космет|уход/],
+    higiena: ["Organizacja pracy, higiena i BHP", "dezynfekcja narzędzi, zasady higieny i BHP, kontrola zużycia i uzupełnianie kosmetyków", /higien|porzad|czysto|bhp|dezynf|чистот|порядок/],
+    klient: ["Obsługa klienta", "rozpoznawanie potrzeb, rozmowa z klientem, doradztwo", /klient|kas[aey]|terminal|клиент|касс|оплат/],
+    recepcja: ["Recepcja i obsługa klienta", "przyjęcie klienta, rozpoznawanie potrzeb, rozmowa i doradztwo", /recepc|booksy|telefon|rezerw|umawia|запис|звонк|ресеп/],
+    oferta: ["Znajomość usług salonu", "usługi fryzjerskie, pielęgnacja włosów, wyjaśnianie zastosowania produktów", /uslug|zabieg|produkt|услуг/],
     jezyki: ["Kontakt w trzech językach", "obsługa klientów po polsku, ukraińsku i rosyjsku, wysoka kultura osobista", /jezyk|ukrain|язык/],
-    doradztwo: ["Doradztwo kosmetyczne", "dobór kosmetyków do rodzaju włosów i potrzeb klienta, prezentowanie produktów i ich zastosowania, proponowanie produktów uzupełniających", /doradz|kosmety|perfum|zapach|совет|дух[ио]|аромат/],
-    sprzedaz: ["Obsługa klienta i sprzedaż", "rozpoznawanie potrzeb klienta, doradztwo w wyborze, prezentacja produktów, proponowanie produktów uzupełniających, gotowość do obsługi kasy i terminala", /sprzeda|kas[aey]|klient|план|продаж/],
-    towar: ["Produkty i porządek", "uzupełnianie produktów, kontrola ich dostępności, przechowywanie, dbanie o estetykę miejsca sprzedaży", /towar|ekspozyc|witryn|uzupeln|magazyn|витрин|товар/],
-    styl: ["Styl i estetyka", "doświadczenie w stylizacji włosów, wyczucie stylu, dbałość o szczegóły", /styl|mod[ay]|trend|odziez|стил/],
+    doradztwo: ["Doradztwo kosmetyczne", "dobór produktów do rodzaju włosów i potrzeb klienta, prezentacja, proponowanie produktów uzupełniających", /doradz|kosmety|perfum|zapach|совет|дух[ио]|аромат/],
+    sprzedaz: ["Obsługa klienta i sprzedaż", "rozpoznawanie potrzeb, doradztwo w wyborze, prezentacja produktów, proponowanie produktów uzupełniających", /sprzeda|kas[aey]|klient|план|продаж/],
+    towar: ["Produkty i porządek", "uzupełnianie i przechowywanie produktów, kontrola dostępności, estetyka miejsca sprzedaży", /towar|ekspozyc|witryn|uzupeln|magazyn|витрин|товар/],
+    styl: ["Styl i estetyka", "stylizacja włosów, dobór do potrzeb klienta, estetyka prezentacji", /styl|mod[ay]|trend|odziez|стил/],
     cechy: ["Cechy osobiste", "komunikatywność, praca w zespole, punktualność, odpowiedzialność, chęć do nauki", null]
   };
   const EXP = {
-    mycie: ["Mycie, pielęgnacja i stylizacja włosów klientów salonu.", /myci|styliz|modelow|мыть|уклад/],
-    uslugi: ["Wykonywanie podstawowych usług fryzjerskich.", /uslug|strzyz|стриж/],
-    stanowisko: ["Przygotowanie stanowiska pracy, narzędzi i kosmetyków do usługi.", /stanowisk|asyst|pomoc|narzedz|рабоч|ассист/],
-    dobor: ["Dobór kosmetyków do rodzaju włosów i doradzanie klientom.", /doradz|kosmety|совет|космет/],
-    prezentacja: ["Prezentowanie produktów salonu, wyjaśnianie ich zastosowania i proponowanie produktów dodatkowych.", /sprzeda|produkt|perfum|продаж|дух[ио]/],
-    kontakt: ["Bezpośrednia obsługa klientów: rozmowa, rozpoznawanie potrzeb i dopasowanie oferty.", /klient|recepc|клиент|звонк/],
-    zapas: ["Kontrola zużycia i dostępności kosmetyków, uzupełnianie i przechowywanie produktów.", /towar|uzupeln|magazyn|товар/],
-    higiena: ["Dezynfekcja narzędzi, dbanie o porządek i estetykę salonu zgodnie z zasadami higieny i BHP.", /higien|czysto|porzad|bhp|чистот|порядок/]
+    mycie: [n => n.clients ? `Myłam, pielęgnowałam i stylizowałam włosy – średnio ${n.clients} klientów dziennie.` : "Myłam, pielęgnowałam i stylizowałam włosy klientów salonu.", /myci|styliz|modelow|мыть|уклад/],
+    uslugi: ["Wykonywałam podstawowe usługi fryzjerskie i pomagałam przy pozostałych.", /uslug|strzyz|стриж/],
+    stanowisko: [n => `Przygotowywałam stanowiska, narzędzia i kosmetyki do usług${n.team ? ` dla ${n.team}-osobowego zespołu` : ""}.`, /stanowisk|asyst|pomoc|narzedz|рабоч|ассист/],
+    dobor: ["Dobierałam kosmetyki do rodzaju włosów i doradzałam klientom w pielęgnacji.", /doradz|kosmety|совет|космет/],
+    prezentacja: ["Prezentowałam produkty salonu, wyjaśniałam ich zastosowanie i proponowałam produkty uzupełniające.", /sprzeda|produkt|perfum|продаж|дух[ио]/],
+    kontakt: [n => n.clients ? `Obsługiwałam średnio ${n.clients} klientów dziennie: rozpoznawałam potrzeby i dopasowywałam ofertę.` : "Obsługiwałam klientów salonu: rozpoznawałam potrzeby i dopasowywałam ofertę.", /klient|recepc|клиент|звонк/],
+    zapas: ["Kontrolowałam zużycie i dostępność kosmetyków, uzupełniałam i przechowywałam produkty.", /towar|uzupeln|magazyn|товар/],
+    higiena: ["Dezynfekowałam narzędzia i dbałam o porządek w salonie zgodnie z zasadami higieny i BHP.", /higien|czysto|porzad|bhp|чистот|порядок/]
   };
   const TYPE = {
     salon: {
@@ -55,8 +55,9 @@ const CVGEN = (() => {
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1), cyr = s => /[а-яёіїєґ]/i.test(s);
   const plain = s => String(s || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
-  const build = (id, p, over) => {
-    const t = TYPE[id] || TYPE.salon, c = { id: TYPE[id] ? id : "salon", headline: t.headline, sub: t.sub, profile: [t.intro, `Szukam pracy jako **${t.target}** w Poznaniu. ${t.goal} Mówię po polsku, ukraińsku i rosyjsku.`], chips: ["Dostępna od zaraz", "Pełny lub część etatu", "Praca na zmiany", "Praca w weekendy"], file: t.file, why: [], miss: [] };
+  const build = (id, p, over, num) => {
+    const n = num || {}; // цифры, которые Катя вписала сама
+    const t = TYPE[id] || TYPE.salon, c = { id: TYPE[id] ? id : "salon", headline: t.headline, sub: t.sub, profile: [t.intro, `Szukam pracy jako **${t.target}** w Poznaniu. ${t.goal}`], chips: ["Dostępna od zaraz", "Pełny lub część etatu", "Praca na zmiany", "Praca w weekendy"], file: t.file, why: [], miss: [] };
     let sk = t.skills, ex = t.exp;
     const extra = ["Mieszkam w Poznaniu, mogę rozpocząć pracę od zaraz."];
     if (p && p.group !== "pup") {
@@ -76,7 +77,7 @@ const CVGEN = (() => {
       }
       if (f.headline) c.headline = f.headline; if (f.goal) goal = f.goal;
       c.why.unshift(`заголовок: ${c.headline}`);
-      c.profile[1] = `Szukam pracy jako **${target}** w Poznaniu. ${goal} Mówię po polsku, ukraińsku i rosyjsku.`;
+      c.profile[1] = `Szukam pracy jako **${target}** w Poznaniu. ${goal}`;
       const pick = (ids, all) => Array.isArray(ids) ? [...new Set(ids)].filter(i => all[i]) : [];
       const rank = (ids, all, k) => ids.map((i, n) => [i, all[i][k] && all[i][k].test(x) ? 1 : 0, n]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(a => a[0]);
       const fs = pick(f.skills, SKILLS), fe = pick(f.exp, EXP);
@@ -90,8 +91,12 @@ const CVGEN = (() => {
       if (barber) c.miss.push("опыт мужских стрижек и бороды: скажи честно, что хочешь научиться");
       if (has(/zdjec|portfolio|фото работ/)) c.miss.push("фото работ: приложи их из раздела «Резюме»");
     }
-    c.skills = sk.map(i => SKILLS[i][0] + ": " + SKILLS[i][1] + "."); c.exp = ex.map(i => EXP[i][0]);
-    c.extra = [...extra, "Zarejestrowana w Powiatowym Urzędzie Pracy w Poznaniu."];
+    // Эталонный формат: конкретные навыки без личных качеств, 5 пунктов опыта, цифра один раз
+    { const m = ex.find(i => i === "mycie" || i === "kontakt"); if (m) ex = [m, ...ex.filter(i => i !== m)]; } ex = ex.slice(0, 5); let used = false;
+    c.skills = sk.filter(i => i !== "cechy" && i !== "jezyki").slice(0, 4).map(i => SKILLS[i][0] + ": " + SKILLS[i][1] + ".");
+    if (n.brands) c.skills.push("Marki kosmetyków: " + n.brands.replace(/\.$/, "") + ".");
+    c.exp = ex.map(i => { const f = EXP[i][0]; if (typeof f === "string") return f; const cl = i === "mycie" || i === "kontakt", r = f(cl && used ? {} : n); if (cl) { if (used) return i === "mycie" ? "Myłam, pielęgnowałam i stylizowałam włosy klientów salonu." : "Rozpoznawałam potrzeby klientów i dopasowywałam ofertę."; used = true; } return r; });
+    c.extra = [`Dostępność: od zaraz, ${c.chips[1].toLowerCase()}, praca na zmiany i w weekendy.`, ...extra.slice(1), ...(p?.group === "pup" ? ["Zarejestrowana w Powiatowym Urzędzie Pracy w Poznaniu."] : [])];
     for (const o of [].concat(over || [])) if (o) {
       if (o.headline) c.headline = o.headline;
       if (o.profile) c.profile = o.keepGoal && p ? [o.profile[0], c.profile[1]] : o.profile;

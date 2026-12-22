@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Работа в салоне</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101012" media="(prefers-color-scheme:dark)"><meta name="apple-mobile-web-app-title" content="Работа">
-<link rel="manifest" href="manifest.webmanifest?v=19"><link rel="apple-touch-icon" href="icon-180.png?v=10"><link rel="icon" href="icon-192.png?v=10">
+<link rel="manifest" href="manifest.webmanifest?v=20"><link rel="apple-touch-icon" href="icon-180.png?v=10"><link rel="icon" href="icon-192.png?v=10">
 <style>
 /* Нейтральный фон, белые карточки, один акцент: бирюза из CV. Три размера текста: 30, 17, 14. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f5,#101012);--card:light-dark(#fff,#1b1b1e);--ink:light-dark(#18181b,#f2f2f3);--mut:light-dark(#67676f,#a0a0a8);--line:light-dark(#e6e6e9,#2c2c31);--fill:light-dark(#ececef,#29292e);--acc:light-dark(#1f766d,#5cc4b6);--btn:light-dark(#1f766d,#277f73);--onacc:#fff;--tint:light-dark(#e6f1ef,#1b302d);--warn:light-dark(#a34a08,#f0a862);--bad:light-dark(#b3261e,#ff8a80);--dock:64px;--ease:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.4,.64,1);--sh:light-dark(0 1px 2px #1212170a,0 0 0 #0000)}
@@ -106,6 +106,11 @@ ul.pl{margin:0;padding-inline-start:20px;display:grid;gap:4px}ul.pl li::marker{c
 
 .paper.hv .hl{color:#111;font-weight:400}.paper.hv{border-top:1px solid var(--line);color:#111;font-family:Roboto,Arial,sans-serif}.hv .hd{justify-content:center;text-align:center}.hv.ph .hd{justify-content:space-between;text-align:start}.hv h3{color:#111;font-weight:700;border-color:#111;padding-bottom:2px}.hv p+p{margin-top:3px}.hv li::marker{color:#111}.hv .dt{display:flex;justify-content:space-between;gap:12px}.hv .dt span{white-space:nowrap}.hv ul{margin-top:4px}
 @media(max-width:350px){.det .seg button,details .seg button{font-size:12px;padding-inline:0;letter-spacing:-.02em}}
+.acts{display:flex;gap:8px}.ohd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;padding-inline:4px;min-height:44px}.ohd h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.015em}.ohd .ord{display:flex;flex:none;margin:0 0 0 auto}
+.ord{position:relative;display:flex;align-items:center;gap:2px;min-height:44px;color:var(--acc);font-weight:500;font-size:15px}.ord b{font-weight:500;white-space:nowrap}.ord svg.i{width:18px;height:18px}.ord select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;min-height:0;padding:0}.ord:focus-within{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.part{display:grid;gap:7px}.part+.part{margin-top:8px}.ph{padding-inline:4px;font-size:14px;font-weight:500;color:var(--mut)}.r .t1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.t1 h3{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.t1 time{flex:none;font-size:14px;color:var(--mut)}
+.r .tl{position:relative;display:block}.r .tl .new{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:6px;box-shadow:0 0 0 2px var(--card)}.find input::-webkit-search-cancel-button{display:none}.stack>.qa button,.stack>.qa a{min-width:0}
+.qa button{display:grid;justify-items:center;gap:7px;font-size:12.500px;color:var(--mut);white-space:nowrap;background:none;border:0;padding:0}.qa button:active i{transform:scale(.92)}.qa i.on{background:var(--btn);color:var(--onacc)}.qa button svg,.qa a svg{color:inherit}
 .many{gap:8px}.ats .btn{flex:0 1 auto;font-weight:500}.ats .btn svg.i{width:18px;height:18px;color:var(--acc)}
 .wr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}.wr small{font-weight:400}.wr .tile svg.i{color:var(--mut)}.wr .tile.on svg.i{color:var(--acc)}.lnk svg.i{width:19px;height:19px}
 .tile{width:40px;height:40px;border-radius:12px;background:var(--fill);color:var(--mut);display:grid;place-items:center;flex:none;font-style:normal}.tile svg.i{width:21px;height:21px;color:inherit;stroke-width:1.6}.tile.on{background:var(--tint)}
@@ -143,10 +148,10 @@ nav button{background:none;border:0;min-height:58px;font-size:12px;font-weight:5
   <button data-a="tab" data-v="talk"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 5h13A1.5 1.5 0 0120 6.500V15a1.500 1.500 0 01-1.500 1.500H11L6.500 20v-3.500h-1A1.500 1.500 0 014 15V6.500A1.500 1.500 0 015.500 5z"/></svg>Разговор</button>
 </div></nav></div>
 <div id="toast" role="status" hidden></div>
-<script src="local.js?v=19"></script>
-<script src="content.js?v=19"></script>
-<script src="cvgen.js?v=19"></script>
-<script src="salons.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="local.js?v=20"></script>
+<script src="content.js?v=20"></script>
+<script src="cvgen.js?v=20"></script>
+<script src="salons.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

@@ -144,7 +144,7 @@ const str = (x, n = 3000) => typeof x === "string" ? x.slice(0, n) : "";
 
 // ---------- экраны ----------
 const IC = {
-  plus: "M12 5v14M5 12h14", back: "M15 5l-7 7 7 7", ch: "M9 5l7 7-7 7", cut: "M8.500 15.600L17.500 4M15.500 15.600L6.500 4M6.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400zM17.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400z", bell: "M4 18h16M6 18v-1.500a6 6 0 0112 0V18M12 10.500V7.500M10 7.500h4", bag: "M5.500 8.500h13l-1 11.500h-11zM9 8.500V7a3 3 0 016 0v1.500", doc: "M7 3.500h7l4 4v13H6v-16zM9.500 12h5M9.500 15.500h5", undo: "M8 5L4 9l4 4M4 9h9.500a5.500 5.500 0 010 11H8", out: "M6.500 17.500l11-11M8.500 6.500h9v9", ok: "M5 12.500l4.500 4.500L19 7.500", x: "M6 6l12 12M18 6L6 18", find: "M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4.500 4.500",
+  plus: "M12 5v14M5 12h14", dn: "M7 10l5 5 5-5", back: "M15 5l-7 7 7 7", ch: "M9 5l7 7-7 7", cut: "M8.500 15.600L17.500 4M15.500 15.600L6.500 4M6.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400zM17.500 20.500a2.700 2.700 0 100-5.400 2.700 2.700 0 000 5.400z", bell: "M4 18h16M6 18v-1.500a6 6 0 0112 0V18M12 10.500V7.500M10 7.500h4", bag: "M5.500 8.500h13l-1 11.500h-11zM9 8.500V7a3 3 0 016 0v1.500", doc: "M7 3.500h7l4 4v13H6v-16zM9.500 12h5M9.500 15.500h5", undo: "M8 5L4 9l4 4M4 9h9.500a5.500 5.500 0 010 11H8", out: "M6.500 17.500l11-11M8.500 6.500h9v9", ok: "M5 12.500l4.500 4.500L19 7.500", x: "M6 6l12 12M18 6L6 18", find: "M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l4.500 4.500",
   mail: "M4 6h16v12H4zM4 7l8 6 8-6", tel: "M6 4h3.500l1.500 4-2 1.500a11 11 0 005.500 5.500l1.500-2 4 1.500V18a2 2 0 01-2 2A15 15 0 014 6a2 2 0 012-2z", chat: "M4 5h16v11H11l-4.500 4v-4H4z", link: "M10 14a4 4 0 005.700 0l3-3A4 4 0 0013 5.300l-1 1M14 10a4 4 0 00-5.700 0l-3 3A4 4 0 0011 18.700l1-1",
   pin: "M12 21s7-6.200 7-11.500a7 7 0 10-14 0C5 14.800 12 21 12 21zM12 7a2.500 2.500 0 100 5 2.500 2.500 0 000-5z", copy: "M9 9h11v11H9zM15 9V4H4v11h5", save: "M12 4v11M7.500 11l4.500 4.500 4.500-4.500M5 20h14", share: "M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9.500h14V11h-1", cam: "M4 7.500h4L9.500 5h5L16 7.500h4V19H4zM12 10a3 3 0 100 6 3 3 0 000-6z",
   play: "M5 9.500v5h3.500L13 18V6L8.500 9.500zM16.500 9a4 4 0 010 6M18.800 6.500a7.500 7.500 0 010 11", pen: "M5 19l1-4L16 5l3 3L9 18zM14 7l3 3", cal: "M4.500 6h15v13.500h-15zM4.500 10.500h15M8.500 3.500v4M15.500 3.500v4", cash: "M3.500 7h17v10h-17zM12 9.500a2.500 2.500 0 100 5 2.500 2.500 0 000-5z", clock: "M12 3.500a8.500 8.500 0 100 17 8.500 8.500 0 000-17zM12 7.500V12l3 2"
@@ -166,16 +166,36 @@ const tile = (p, big = "") => `<i class="tile ${big} ${p.status === "new" || p.s
 // Вторая строка говорит, что происходит с этим местом сейчас
 const about = p => p.status === "trial" && p.meet ? (p.meet.slice(0, 10) < today() ? ["Как прошла встреча?", 1] : [cap(niceDay(p.meet)) + ", " + p.meet.slice(11), 1]) : p.status === "reply" ? ["Нужно ответить", 1] : p.status === "sent" ? (p.next && p.next <= today() ? ["Пора напомнить о себе", 1] : ["Отклик " + short(p.sent) + (p.next ? " · напомню " + short(p.next) : "")]) : [[area(p), role(p)].filter(Boolean).join(" · ")];
 const short = d => d ? parse(d).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "";
-// Когда выставлена: дата из объявления, а если сайт её не пишет, день, когда вакансию нашёл поиск
-const shown = p => p.posted || (isAd(p.web) ? p.checked || p.created || "" : "");
-let sortBy = "fit"; try { sortBy = localStorage.getItem("salon-sort") || "fit"; } catch { }
-const SORT = { new: (a, b) => !!warnOf(a) - !!warnOf(b) || shown(b).localeCompare(shown(a)) || !!b.posted - !!a.posted, soon: (a, b) => !!warnOf(a) - !!warnOf(b) || (a.until || "9").localeCompare(b.until || "9") || shown(b).localeCompare(shown(a)) };
-const item = (p, by) => { let [t, go] = about(p), due = p.status === "new" && p.until; if (p.status === "new" && by === "new") { due = ""; t = (p.posted ? "Выставлена " + short(p.posted) : shown(p) ? "Найдена " + short(shown(p)) : "Без даты") + " · " + t; } if (p.status === "new" && by === "soon" && !due) t = "Срок не указан · " + t; return `<button class="r" data-a="open" data-v="${esc(p.id)}">${tile(p)}<span><h3>${esc(title(p))}</h3><small class="one ${go ? "go" : ""}">${due ? `<span class="${urgent(p) ? "warn" : ""}">${cap(dueText(p))}</span> · ` : ""}${esc(t)}</small></span><span class="d">${p.fresh && p.status === "new" ? `<i class="new" role="img" aria-label="новое"></i>` : ""}${ic("ch", "ch")}</span></button>`; };
+// Порядок вакансий: главное, когда объявление выставлено; без даты всегда в конце
+let sortBy = "new"; try { sortBy = localStorage.getItem("salon-order") || "new"; } catch { }
+const ORDER = { new: "Сначала новые", soon: "Скоро закроются", fit: "Лучше подходят" };
+const ORD = { new: "Новые", soon: "По сроку", fit: "Подходящие" };
+const SORT = { new: (a, b) => (b.posted || "").localeCompare(a.posted || "") || (a.until || "9").localeCompare(b.until || "9") || !!warnOf(a) - !!warnOf(b), soon: (a, b) => (a.until || "9").localeCompare(b.until || "9") || (b.posted || "").localeCompare(a.posted || "") };
+const ago = d => Math.round((parse(today()) - parse(d)) / 864e5);
+const dayText = d => { const n = ago(d); return n <= 0 ? "сегодня" : n === 1 ? "вчера" : short(d); };
+const PART = {
+  new: p => { if (!p.posted) return "Дата не указана"; const n = ago(p.posted); return n <= 0 ? "Сегодня" : n === 1 ? "Вчера" : n < 7 ? "На этой неделе" : n < 14 ? "На прошлой неделе" : "Раньше"; },
+  soon: p => p.until ? "Есть срок" : "Срок не указан", fit: () => ""
+};
+const HINT = { "olx-nachinayushchiy": "Возможно, Вроцлав", bauhaus: "Объявление закрыто" };
+const item = p => {
+  const [t, go] = about(p), nw = p.status === "new", x = [];
+  if (nw && warnOf(p)) x.push(`<span class="warn">${HINT[p.id] || "Проверь адрес"}</span>`);
+  if (nw && p.until) x.push(`<span class="${urgent(p) ? "warn" : ""}">${cap(dueText(p))}</span>`);
+  if (nw && p.pay) x.push(esc(payShort(p)));
+  return `<button class="r" data-a="open" data-v="${esc(p.id)}"><span class="tl">${tile(p)}${p.fresh && nw ? `<i class="new" role="img" aria-label="новое"></i>` : ""}</span><span><span class="t1"><h3>${esc(title(p))}</h3>${nw && p.posted ? `<time>${dayText(p.posted)}</time>` : ""}</span><small class="one ${go ? "go" : ""}">${esc(t)}</small>${x.length ? `<small class="one">${x.join(" · ")}</small>` : ""}</span><span class="d">${ic("ch", "ch")}</span></button>`;
+};
+// Вакансии частями по дате; длинный хвост без дат свёрнут
+const newHtml = (a, all) => {
+  const parts = []; for (const p of a) { const n = PART[sortBy](p); parts.at(-1)?.[0] === n ? parts.at(-1)[1].push(p) : parts.push([n, [p]]); }
+  const last = parts.at(-1), hide = all || a.length < 10 ? 0 : Math.max(0, last[1].length - Math.max(3, 10 - (a.length - last[1].length)));
+  return parts.map(([n, x], i) => { const cut = hide > 1 && x === last[1]; return `<div class="part">${n ? `<h3 class="ph">${n}</h3>` : ""}<div class="list">${(cut ? x.slice(0, -hide) : x).map(item).join("")}${cut ? row("", `Показать ещё ${hide}`, "", `data-a="more"`, "act", "") : ""}</div></div>`; }).join("");
+};
 // end: стрелка у перехода внутри, «наружу» у внешней ссылки, ничего у действия
 const row = (icon, title, sub, attrs, cls = "", end = /_blank/.test(attrs) ? "out" : /href=/.test(attrs) ? "" : "ch") => { const t = /href=/.test(attrs) ? "a" : "button"; return `<${t} class="r ${icon ? "" : "nl"} ${cls}" ${attrs}>${icon ? ic(icon) : ""}<span>${title}${sub ? `<small>${sub}</small>` : ""}</span>${end ? ic(end, "ch") : "<i></i>"}</${t}>`; };
 const det = (k, title, body, open) => `<details data-k="${k}" ${S.open[k] ?? open ? "open data-o" : ""}><summary><span>${title}</span>${ic("ch")}</summary><div class="stack">${body}</div></details>`;
 const sw = (id, c, on, text) => `<label class="sw"><span>${text}</span><input type="checkbox" role="switch" id="${id}" data-c="${c}" ${on ? "checked" : ""}></label>`;
-const isAd = u => /(^|\.)(olx|pracuj|jooble|praca|indeed|gowork|jobs)\.(pl|org|com)$/.test(new URL(u).hostname);
+const isAd = u => { try { return /(^|\.)(olx|pracuj|jooble|praca|indeed|gowork|jobs)\.(pl|org|com)$/.test(new URL(u).hostname); } catch { return false; } };
 const back = (t, title, cancel) => `<div class="navb"><div><span><button class="lnk" data-a="pop">${cancel ? "" : ic("back")}<span>${esc(t)}</span></button></span><b class="nt" aria-hidden="true">${esc(title)}</b></div></div>`;
 const mini = t => `<div class="navb mini" aria-hidden="true"><div><b class="nt">${t}</b></div></div>`;
 const wbr = e => esc(e).replace(/([@.])/g, "$1<wbr>");
@@ -283,7 +303,7 @@ const walkHtml = () => {
   const say = "Dzień dobry, nazywam się " + me.name + ". Jestem fryzjerką po szkole i szukam pracy jako asystentka. Czy mogę zostawić CV?";
   const line = w => { const m = walk[w.id], sub = m?.st === "later" ? (m.next <= today() ? "Пора зайти снова" : "Зайти " + niceDay(m.next)) : m?.st === "cv" ? "CV оставлено " + short(m.d) : m?.st === "no" ? "Не нужны" : ""; return det("w-" + w.id, `<span class="wr"><i class="tile ${m && m.st !== "no" ? "on" : ""}">${m?.st === "cv" ? TICK : ic("cut")}</i><span><h3>${esc(w.name)}</h3><small class="one ${m?.st === "later" ? "go" : ""}">${esc([sub, w.addr].filter(Boolean).join(" · "))}</small></span></span>`, `${w.note ? `<small>${esc(w.note)}</small>` : ""}${m && m.st !== "later" ? `<button class="btn full" data-a="wundo" data-v="${w.id}">Вернуть в обход</button>` : `<button class="btn main full" data-a="wcv" data-v="${w.id}">Оставила CV</button><div class="wrap"><button class="btn" data-a="wlater" data-v="${w.id}">Зайти позже</button><button class="btn" data-a="wno" data-v="${w.id}">Не нужны</button></div>`}<a class="lnk" style="justify-content:center;text-decoration:none" ${out("https://www.google.com/maps/search/?api=1&query=" + mapQ(w.name + ", " + w.addr))}>${ic("pin")}Открыть на карте</a>`); };
   return `<div class="chips">${WALK.map(([n, a]) => `<button class="chip" data-a="warea" data-v="${n}" aria-pressed="${n === area}">${n}<i>${a.filter(x => !walk[x[0]] || walk[x[0]].st === "later").length}</i></button>`).join("")}</div>
-<div data-swap style="display:grid;gap:26px"><div class="card stack"><div class="line" style="padding:0"><div><small>Что сказать</small><p lang="pl">${esc(say)}</p></div>${tts ? `<button class="say" data-a="say" data-v="${esc(say)}" aria-label="Послушать">${ic("play")}</button>` : ""}</div><div class="wrap">${route ? `<a class="btn main" ${out(route)}>${ic("pin")}Маршрут</a>` : ""}<button class="btn" data-a="wpdf">CV для печати</button></div></div>
+<div data-swap style="display:grid;gap:26px"><div class="stack"><div class="qa" style="grid-auto-columns:minmax(0,92px)">${route ? `<a ${out(route)}><i>${ic("pin")}</i>Маршрут</a>` : ""}<button data-a="wsay" aria-expanded="${!!S.wsay}"><i class="${S.wsay ? "on" : ""}">${ic("chat")}</i>Что сказать</button><button data-a="wpdf"><i>${ic("save")}</i>Скачать CV</button></div>${S.wsay ? `<div class="card"><div class="line" style="padding:0"><p lang="pl">${esc(say)}</p>${tts ? `<button class="say" data-a="say" data-v="${esc(say)}" aria-label="Послушать">${ic("play")}</button>` : ""}</div></div>` : ""}</div>
 ${left.length ? `<section class="sect"><h2>Зайти</h2><div class="list">${left.map(line).join("")}</div></section>` : `<p class="mut" style="text-align:center">${area}: все салоны пройдены.</p>`}
 ${done.length ? `<section class="sect"><h2>Уже была</h2><div class="list">${done.map(line).join("")}</div></section>` : ""}
 <small style="padding-inline:4px">Лучше заходить во вторник–четверг с утра. Адреса из Booksy и Fresha: перед выходом проверь на карте, открыт ли салон.</small></div>`;
@@ -305,18 +325,18 @@ ${next.length ? `<section class="sect"><h2>Дальше</h2><div class="list">${
   },
 
   places() {
-    const q = norm(S.q.trim()), cnt = k => places.filter(p => k === "active" ? p.status !== "no" : p.status === k).length;
+    const fnd = S.fnd || !!S.q, q = norm(S.q.trim()), cnt = k => places.filter(p => k === "active" ? p.status !== "no" : p.status === k).length;
     const F = [["active", "Все"], ...ST, ["no", "Не подошло"]].filter(f => f[0] === "active" || cnt(f[0]) || S.filter === f[0]);
     const list = places.filter(p => (S.filter === "active" ? p.status !== "no" : p.status === S.filter) && (!q || norm([p.name, p.role, p.area, p.address].join(" ")).includes(q)));
     list.sort((a, b) => byDue(a, b) || !!b.fresh - !!a.fresh || (a.prio || 9) - (b.prio || 9));
-    if (SORT[sortBy]) list.sort((a, b) => a.status === "new" && b.status === "new" ? SORT[sortBy](a, b) : 0);
+    const nw = list.filter(p => p.status === "new"); if (SORT[sortBy]) nw.sort(SORT[sortBy]);
     const G = { hired: "Взяли", trial: "Встреча", reply: "Ответили", sent: "Отклик отправлен", new: "Можно откликнуться", no: "Не подошло" };
-    const groups = Object.keys(G).map(k => [k, list.filter(p => p.status === k)]).filter(g => g[1].length);
-    return `${mini("Места")}<div class="in"><div class="top"><h1>Места</h1><button class="btn round" data-a="add" aria-label="Добавить место">${ic("plus")}</button></div>
+    const groups = Object.keys(G).map(k => [k, k === "new" ? nw : list.filter(p => p.status === k)]).filter(g => g[1].length);
+    return `${mini("Места")}<div class="in"><div class="top"><h1>Места</h1><div class="acts">${S.pl === "walk" ? "" : `<button class="btn round" data-a="find" aria-label="Поиск" aria-pressed="${fnd}">${ic(fnd ? "x" : "find")}</button>`}<button class="btn round" data-a="add" aria-label="Добавить место">${ic("plus")}</button></div></div>
 ${seg("pl", "pl", S.pl || "ads", [["ads", "Вакансии"], ["walk", "Салоны рядом"]])}
-${S.pl === "walk" ? walkHtml() + "</div>" : `<div class="stack"><label class="find">${ic("find")}<input id="q" data-f="q" value="${esc(S.q)}" type="search" placeholder="Название, район, должность" aria-label="Поиск"></label>${F.length < 3 ? "" : `<div class="chips">${F.map(f => `<button class="chip" data-a="filter" data-v="${f[0]}" aria-pressed="${S.filter === f[0]}">${f[1]}<i>${cnt(f[0])}</i></button>`).join("")}</div>`}</div>
-<div id="list" data-swap style="display:grid;gap:24px">${groups.map(([k, a]) => `<section class="sect"><h2>${G[k]}</h2>${k === "new" && a.length > 2 ? seg("sort", "sort", sortBy, [["fit", "Подходящие"], ["new", "Новые"], ["soon", "По сроку"]]) : ""}<div class="list">${(k === "new" && !q && !S.more && a.length > 8 ? a.slice(0, 6) : a).map(p => item(p, sortBy)).join("")}${k === "new" && !q && !S.more && a.length > 8 ? row("", `Показать ещё ${a.length - 6}`, "", `data-a="more"`, "act", "") : ""}</div></section>`).join("") || `<p class="mut">${q ? "Ничего не нашлось. Попробуй другое слово." : "Здесь пока пусто."}</p>`}</div>
-<section class="sect"><div class="list">${det("data", "Копия списка", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 19</small></section></div>`}`;
+${S.pl === "walk" ? walkHtml() + "</div>" : `${fnd ? `<label class="find">${ic("find")}<input id="q" data-f="q" value="${esc(S.q)}" type="search" placeholder="Название, район, должность" aria-label="Поиск"></label>` : ""}${F.length < 3 ? "" : `<div class="chips">${F.map(f => `<button class="chip" data-a="filter" data-v="${f[0]}" aria-pressed="${S.filter === f[0]}">${f[1]}<i>${cnt(f[0])}</i></button>`).join("")}</div>`}
+<div id="list" data-swap style="display:grid;gap:24px">${groups.map(([k, a]) => k === "new" ? `<section class="sect"><div class="ohd"><h2>${G[k]}</h2>${a.length > 2 ? `<label class="ord"><b>${ORD[sortBy]}</b>${ic("dn")}<select data-c="order" id="order" aria-label="Порядок">${Object.entries(ORDER).map(([v, t]) => `<option value="${v}" ${v === sortBy ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}</div>${newHtml(a, S.more || q)}</section>` : `<section class="sect"><h2>${G[k]}</h2><div class="list">${a.map(item).join("")}</div></section>`).join("") || `<p class="mut">${q ? "Ничего не нашлось. Попробуй другое слово." : "Здесь пока пусто."}</p>`}</div>
+<section class="sect"><div class="list">${det("data", "Копия списка", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 20</small></section></div>`}`;
   },
 
   detail() {
@@ -326,7 +346,7 @@ ${S.pl === "walk" ? walkHtml() + "</div>" : `<div class="stack"><label class="fi
     const more = s === "sent" ? (due ? "" : `<button class="btn" data-a="remind">Напомнить о себе</button>`) + `<button class="btn" data-a="send">Написать ещё</button>` : s === "trial" ? `<button class="btn" data-a="send">Написать</button>` : s === "hired" ? `<button class="btn" data-a="send">Написать</button>` : "";
     const web = url(p.web), insta = url(p.insta), host = web && new URL(web).hostname.replace("www.", "");
     const cp = (icon, t, l, href, v) => t ? `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center"><a class="r" style="grid-template-columns:auto minmax(0,1fr);padding-inline-end:4px" href="${esc(href)}">${ic(icon)}<span style="overflow-wrap:break-word">${wbr(t)}<small>${l}</small></span></a><button class="lnk" style="padding:12px 16px" data-a="copy" data-v="${esc(v)}" aria-label="Скопировать: ${esc(v)}">${ic("copy")}</button></div>` : "";
-    const meta = [["Выставлена", p.posted ? nice(p.posted) : ""], ["Зарплата", p.pay], ["Договор", cap(p.contract)], ["Срок", p.until ? "До " + parse(p.until).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : ""]].filter(x => x[1]);
+    const meta = [["Выставлена", p.posted ? cap(ago(p.posted) < 2 ? dayText(p.posted) + ", " : "") + nice(p.posted) : p.status === "new" && isAd(p.web) ? "Дата не указана" : ""], ["Зарплата", p.pay], ["Договор", cap(p.contract)], ["Срок", p.until ? "До " + parse(p.until).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : ""]].filter(x => x[1]);
     const rows = [p.address ? row("pin", esc(p.address), "Открыть на карте", out("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.address + (/Pozna/.test(p.address) ? "" : ", Poznań")))) : "",
       cp("tel", p.phone, "Позвонить", "tel:+48" + telDigits(p.phone), p.phone), cp("mail", p.email, "Написать", "mailto:" + p.email, p.email),
       web ? row("link", isAd(web) ? "Объявление" : "Сайт", esc(host), out(web)) : "", insta ? row("cam", "Instagram", esc(insta.replace(/https:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "")), out(insta)) : ""].join("");
@@ -433,7 +453,7 @@ const still = matchMedia("(prefers-reduced-motion:reduce)"), EASE = "cubic-bezie
 let hold = 0; const calm = ms => hold = Math.max(hold, performance.now() + ms); // пока идёт движение, фоновые обновления ждут
 const fx = (el, frames, o = {}) => !still.matches && el?.animate ? el.animate(frames, { duration: 420, easing: EASE, ...o }) : null;
 const viewOf = () => S.step === "add" ? "add" : S.id ? (S.step === "send" ? "send" : "detail") : S.tab;
-const keyOf = () => viewOf() + S.id + S.tab, subOf = () => [S.filter, S.talk, S.cv, S.pl, S.wa, sortBy].join();
+const keyOf = () => viewOf() + S.id + S.tab, subOf = () => [S.filter, S.talk, S.cv, S.pl, S.wa, S.fnd, sortBy].join();
 let lastSub = "", lastBar = 0, ghost; const TH = {};
 const scrolled = () => app.classList.toggle("sc", app.scrollTop > 44);
 app.addEventListener("scroll", scrolled, { passive: true });
@@ -518,10 +538,10 @@ const A = {
   delph(v) { const p = photos.find(x => x.id === v), { id, ...x } = p; photos = photos.filter(y => y !== p); write("photo/" + id, () => db.doc("photo/" + id).delete()); toast("Фото удалено.", () => { photos.push(p); write("photo/" + id, () => db.doc("photo/" + id).set(x)); }); },
   pop() { up(); },
   peek() { S.peek = !S.peek; },
-  tab(v) { S.num = null; if (S.tab === v && !depth()) { S.filter = "active"; S.q = ""; render(); app.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" }); return true; } S.ced = null; S.tab = v; S.wk = null; S.id = S.step = null; S.edit = false; S.d = {}; },
+  tab(v) { S.num = null; if (S.tab === v && !depth()) { S.filter = "active"; S.q = ""; S.fnd = false; render(); app.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" }); return true; } S.ced = null; S.tab = v; S.wk = null; S.id = S.step = null; S.edit = false; S.d = {}; },
   lock(v) { A.tab("places"); S.pl = "ads"; pos.places = 0; S.filter = v; S.q = ""; },
   filter(v) { S.filter = v; },
-  sort(v) { sortBy = v; try { localStorage.setItem("salon-sort", v); } catch { } },
+  find() { const on = S.fnd || S.q; S.fnd = !on; S.q = ""; render(); if (!on) document.getElementById("q")?.focus(); return true; },
   open(v) { setTimeout(() => pdfLibs().catch(() => { }), 700); S.ced = null; S.id = v; S.step = null; S.d = {}; if (P()?.fresh) save(v, { fresh: false }); },
   back() { S.ced = null; S.id = null; S.d = {}; },
   status(v) { if (P().status !== v) setStatus(S.id, v); },
@@ -545,6 +565,7 @@ const A = {
   more() { S.more = true; },
   pl(v) { S.pl = v; },
   warea(v) { S.wa = v; },
+  wsay() { S.wsay = !S.wsay; },
   walkto() { const a = again()[0]; A.tab("places"); S.pl = "walk"; if (a) S.wa = a.area; },
   wpdf() { savePdf(cvOf("salon"), "CV сохранено. Распечатай несколько штук."); return true; },
   wcv(v) {
@@ -633,6 +654,7 @@ app.addEventListener("input", e => {
 const links = () => { const p = P(), m = app.querySelector("[data-mail]"), w = app.querySelector("[data-wa]"); if (m) m.href = `mailto:${p.email}?subject=${encodeURIComponent(S.d.subj)}&body=${encodeURIComponent(fullBody())}`; if (w) w.href = `https://wa.me/48${telDigits(p.phone)}?text=${encodeURIComponent(S.d.pl)}`; };
 app.addEventListener("change", e => {
   const t = e.target, c = t.dataset.c, k = t.dataset.p;
+  if (c === "order") { sortBy = t.value; try { localStorage.setItem("salon-order", sortBy); } catch { } t.blur(); render(); }
   if (c === "key") { S.d.key = t.value; Object.assign(S.d, msgFor(P(), t.value)); t.blur(); render(); }
   if (t.id === "addph" && t.files.length) addPhotos(t.files).then(() => { t.blur(); render(); });
   if (c === "ph") S.d.ph = t.checked;

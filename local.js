@@ -28,6 +28,7 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
   const gate = () => new Promise(done => {
     document.querySelector("nav").hidden = true;
     document.getElementById("boot").textContent = "Твой список салонов и готовые резюме.";
+    document.getElementById("boot").parentElement.insertAdjacentHTML("afterbegin", `<img class="logo" src="icon-192.png?v=10" alt="">`);
     const box = document.createElement("div"); box.className = "in";
     box.innerHTML = (standalone ? "" : `<div class="card stack"><h2>Сначала поставь на экран</h2><p><b>iPhone:</b> открой в Safari, нажми «Поделиться», потом «На экран Домой».</p><p><b>Android:</b> в Chrome открой меню с тремя точками, потом «Установить приложение».</p><p class="mut">Дальше открывай с иконки и вводи код уже там.</p></div>`) +
       `<form class="card stack"><label><span>Код доступа</span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label><button class="btn main full">Открыть</button><p id="cmsg" role="status" class="mut"></p></form><label class="lnk pick" style="justify-content:center">Загрузить из сохранённой копии<input type="file" id="gfile" accept=".json,application/json"></label>`;

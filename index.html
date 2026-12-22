@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Работа в салоне</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101012" media="(prefers-color-scheme:dark)"><meta name="apple-mobile-web-app-title" content="Работа">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest?v=10"><link rel="apple-touch-icon" href="icon-180.png?v=10"><link rel="icon" href="icon-192.png?v=10">
 <style>
 /* Нейтральный фон, белые карточки, один акцент: бирюза из CV. Три размера текста: 30, 17, 14. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f5,#101012);--card:light-dark(#fff,#1b1b1e);--ink:light-dark(#18181b,#f2f2f3);--mut:light-dark(#67676f,#a0a0a8);--line:light-dark(#e6e6e9,#2c2c31);--fill:light-dark(#ececef,#29292e);--acc:light-dark(#1f766d,#5cc4b6);--btn:light-dark(#1f766d,#277f73);--onacc:#fff;--tint:light-dark(#e6f1ef,#1b302d);--warn:light-dark(#a34a08,#f0a862);--bad:light-dark(#b3261e,#ff8a80);--dock:64px;--ease:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.4,.64,1);--sh:light-dark(0 1px 2px #1212170a,0 0 0 #0000)}
@@ -108,6 +108,7 @@ ul.pl{margin:0;padding-inline-start:20px;display:grid;gap:4px}ul.pl li::marker{c
 #bar>div{max-width:620px;margin:auto;padding:12px 16px;display:grid;gap:4px}#bar.in2>div,nav.in2>div{animation:rise .42s var(--ease)}body:has(#code) #dock{display:none}#bar .lnk{justify-self:center;font-size:15px}
 nav>div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);padding-inline:6px}
 nav button{background:none;border:0;min-height:58px;font-size:12px;font-weight:500;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:3px}nav button{transition:color .25s}nav button svg{transition:transform .4s var(--pop)}nav button:active svg{transform:scale(.86)}nav button[aria-current=page]{color:var(--acc)}nav svg.i{width:25px;height:25px}
+.in:has(.logo){padding-bottom:6px}.logo{width:84px;height:84px;border-radius:19px;display:block;margin:18px 0 6px;box-shadow:0 14px 30px -14px #155a5299}
 #toast{position:fixed;inset-inline:16px;bottom:calc(var(--dock) + 12px);transition:opacity .22s,transform .45s var(--ease);max-width:480px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;display:flex;gap:12px;justify-content:space-between;align-items:center;z-index:5;font-size:15px;box-shadow:0 6px 24px #0003}
 #toast:not(.on){opacity:0;transform:translateY(18px) scale(.95);pointer-events:none}#toast button{background:none;border:0;color:inherit;font-weight:600;min-height:32px;flex:none;text-decoration:underline;text-underline-offset:3px}
 #hud{position:fixed;inset:0;margin:auto;width:156px;height:156px;border-radius:30px;display:grid;place-items:center;align-content:center;gap:12px;z-index:6;pointer-events:none;font-weight:600;font-size:16px;text-align:center;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 20px 60px -12px #0000003d}
@@ -125,9 +126,9 @@ nav button{background:none;border:0;min-height:58px;font-size:12px;font-weight:5
   <button data-a="tab" data-v="talk"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 5h13A1.5 1.5 0 0120 6.500V15a1.500 1.500 0 01-1.500 1.500H11L6.500 20v-3.500h-1A1.500 1.500 0 014 15V6.500A1.500 1.500 0 015.500 5z"/></svg>Разговор</button>
 </div></nav></div>
 <div id="toast" role="status" hidden></div>
-<script src="local.js?v=9"></script>
-<script src="content.js?v=9"></script>
-<script src="cvgen.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="local.js?v=10"></script>
+<script src="content.js?v=10"></script>
+<script src="cvgen.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

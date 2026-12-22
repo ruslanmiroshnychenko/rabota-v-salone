@@ -82,5 +82,10 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
     restore: async f => { const x = JSON.parse(await f.text()); if (!valid(x)) throw 0; D = x; keep(); fire(); }
   };
   window.claude = { use: async k => k === "db" ? opened.then(() => ({ doc, collection })) : k === "downloads" ? { save } : k === "tts" && "speechSynthesis" in window ? { speak } : null };
-  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
+  if ("serviceWorker" in navigator) addEventListener("load", () => {
+    // Новая версия: перезагрузиться сразу после запуска, если Катя ещё ничего не печатает
+    const had = !!navigator.serviceWorker.controller, t0 = Date.now(); let done = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done && Date.now() - t0 < 15000 && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) { done = true; location.reload(); } });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { r.update().catch(() => { }); document.addEventListener("visibilitychange", () => document.hidden || r.update().catch(() => { })); }).catch(() => { });
+  });
 }

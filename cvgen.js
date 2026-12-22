@@ -2,32 +2,51 @@
 // Личные данные (имя, телефон, салон практики, школа) берутся из зашифрованной базы, здесь их нет.
 const CVGEN = (() => {
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
-  // Умения: строки CV по видам работы. [заголовок, раздел словаря, что есть всегда]
-  // Слова из объявления встают в строку первыми и в том же порядке, остальное добирается отсюда
-  const LINES = {
-    salon: [["Usługi fryzjerskie", "u", ["mycie włosów", "pielęgnacja włosów", "stylizacja włosów", "podstawowe usługi salonu", "asystowanie fryzjerom"]],
-      ["Obsługa klienta", "k", ["rozpoznawanie potrzeb klienta", "doradztwo w pielęgnacji włosów", "dobór kosmetyków do rodzaju włosów", "prezentacja produktów"]],
-      ["Stanowisko i higiena", "h", ["przygotowanie stanowiska i narzędzi", "dezynfekcja narzędzi", "zasady higieny i BHP", "kontrola i uzupełnianie kosmetyków"]]],
-    recepcja: [["Recepcja i obsługa klienta", "k", ["przyjęcie klienta", "rozpoznawanie potrzeb klienta", "doradztwo", "prezentacja produktów"]],
-      ["Znajomość pracy salonu", "u", ["usługi fryzjerskie", "pielęgnacja włosów", "dobór kosmetyków do rodzaju włosów"]],
-      ["Porządek i organizacja", "h", ["dbanie o czystość i porządek", "zasady higieny i BHP", "kontrola i uzupełnianie produktów"]]],
-    kosmetyki: [["Obsługa klienta i sprzedaż", "k", ["rozpoznawanie potrzeb klienta", "doradztwo w wyborze produktów", "prezentacja produktów", "proponowanie produktów uzupełniających"]],
-      ["Znajomość kosmetyków", "u", ["dobór kosmetyków do rodzaju włosów", "produkty do pielęgnacji i stylizacji włosów"]],
-      ["Towar i porządek", "h", ["uzupełnianie produktów", "kontrola dostępności", "porządek i estetyka stanowiska"]]],
-    odziez: [["Obsługa klienta i sprzedaż", "k", ["rozpoznawanie potrzeb klienta", "doradztwo w wyborze", "prezentacja produktów", "proponowanie produktów uzupełniających"]],
-      ["Towar i porządek", "h", ["uzupełnianie produktów", "kontrola dostępności", "porządek i estetyka stanowiska"]],
-      ["Styl", "u", ["stylizacja włosów", "wyczucie estetyki", "dobór do potrzeb klienta"]]]
-  };
-  // Опыт: [текст для салона, слова вакансии, которые поднимают пункт, {другой текст для ресепшна (r) и магазина (s)}, для письма по-польски, по-русски]
+  // Что было в практике: [слова вакансии, которые поднимают пункт, для письма по-польски, по-русски]
   const EXP = {
-    mycie: [n => n.clients ? `Myłam, pielęgnowałam i stylizowałam włosy – średnio ${n.clients} klientów dziennie.` : "Myłam, pielęgnowałam i stylizowałam włosy klientów salonu.", /myci|styliz|modelow|мыть|уклад/, {}],
-    uslugi: ["Wykonywałam podstawowe usługi fryzjerskie i asystowałam przy pozostałych.", /uslug|strzyz|koloryz|asyst|стриж|окраш/, {}],
-    stanowisko: [n => `Przygotowywałam stanowiska, narzędzia i kosmetyki do usług${n.team ? ` dla ${n.team}-osobowego zespołu` : ""}.`, /stanowisk|asyst|pomoc|narzedz|organizac|рабоч|ассист/, {}, "przygotowuję stanowiska i narzędzia", "готовлю рабочие места и инструменты"],
-    dobor: ["Dobierałam kosmetyki do rodzaju włosów i doradzałam klientom w pielęgnacji.", /doradz|dobor|kosmety|perfum|совет|космет/, {}, "dobieram kosmetyki do rodzaju włosów", "подбираю косметику под тип волос"],
-    prezentacja: ["Prezentowałam produkty salonu, wyjaśniałam ich zastosowanie i proponowałam produkty uzupełniające.", /sprzeda|produkt|prezent|perfum|zapach|продаж|дух[ио]/, {}, "polecam klientom produkty", "советую клиентам средства"],
-    kontakt: ["Rozmawiałam z klientami, rozpoznawałam ich potrzeby i pomagałam wybrać usługę lub produkt.", /klient|recepc|relacj|komunikat|клиент|звонк/, { n: n => `Obsługiwałam średnio ${n.clients} klientów dziennie: rozpoznawałam potrzeby i pomagałam wybrać usługę lub produkt.` }, "rozmawiam z klientami o ich potrzebach", "узнаю у клиентов, что им нужно"],
-    zapas: ["Kontrolowałam zużycie i dostępność kosmetyków, uzupełniałam i przechowywałam produkty.", /towar|zatowar|uzupeln|magazyn|товар/, { s: "Pilnowałam dostępności produktów: kontrolowałam zużycie, uzupełniałam braki i dbałam o przechowywanie." }, "pilnuję dostępności kosmetyków", "слежу за наличием косметики"],
-    higiena: ["Dezynfekowałam narzędzia i dbałam o porządek w salonie zgodnie z zasadami higieny i BHP.", /higien|czysto|porzad|estety|bhp|чистот|порядок/, { r: "Dbałam o porządek i estetykę stanowisk oraz całego salonu.", s: "Dbałam o porządek i estetykę stanowisk oraz całego salonu." }, "dbam o czystość i higienę", "слежу за чистотой и гигиеной"]
+    mycie: [/myci|styliz|modelow|мыть|уклад/], uslugi: [/uslug|strzyz|koloryz|asyst|стриж|окраш/],
+    stanowisko: [/stanowisk|asyst|pomoc|narzedz|organizac|рабоч|ассист/, "przygotowuję stanowiska i narzędzia", "готовлю рабочие места и инструменты"],
+    dobor: [/doradz|dobor|kosmety|perfum|совет|космет/, "dobieram kosmetyki do rodzaju włosów", "подбираю косметику под тип волос"],
+    prezentacja: [/sprzeda|produkt|prezent|perfum|zapach|продаж|дух[ио]/, "polecam klientom produkty", "советую клиентам средства"],
+    kontakt: [/klient|recepc|relacj|komunikat|клиент|звонк/, "rozmawiam z klientami o ich potrzebach", "узнаю у клиентов, что им нужно"],
+    zapas: [/towar|zatowar|uzupeln|magazyn|товар/, "pilnuję dostępności kosmetyków", "слежу за наличием косметики"],
+    higiena: [/higien|czysto|porzad|estety|bhp|чистот|порядок/, "dbam o czystość i higienę", "слежу за чистотой и гигиеной"]
+  };
+  // Десять разных CV из одних и тех же фактов: другое начало, другие слова, другой порядок разделов.
+  // first — что идёт сразу после профиля; exp — [факт, текст]; lines — [заголовок, раздел словаря, что есть всегда]
+  // {n} — сколько клиентов в день, {z} — для какого коллектива; подставляются, если Катя это указала
+  const WL = ["mycie włosów", "pielęgnacja włosów", "stylizacja włosów"], SPRZ = ["rozpoznawanie potrzeb klienta", "doradztwo w wyborze produktów", "prezentacja produktów", "proponowanie produktów uzupełniających"];
+  const FOC = {
+    salon: { first: "exp", soft: "Kompetencje", intro: "Absolwentka szkoły branżowej w zawodzie fryzjer, z **dyplomem zawodowym** i **3-letnią praktyką w salonie fryzjerskim**.", goal: "Chcę rozwijać umiejętności pod okiem doświadczonych fryzjerów i na co dzień wspierać zespół.",
+      exp: [["mycie", "Myłam, pielęgnowałam i stylizowałam włosy klientów{n}."], ["uslugi", "Wykonywałam podstawowe usługi fryzjerskie i asystowałam przy pozostałych."], ["stanowisko", "Przygotowywałam stanowiska, narzędzia i kosmetyki do usług{z}."], ["dobor", "Dobierałam kosmetyki do rodzaju włosów i doradzałam klientom w pielęgnacji."], ["higiena", "Dezynfekowałam narzędzia i dbałam o porządek w salonie zgodnie z zasadami higieny i BHP."], ["kontakt", "Rozmawiałam z klientami i pomagałam wybrać usługę lub produkt."]],
+      lines: [["Usługi fryzjerskie", "u", [...WL, "podstawowe usługi salonu", "asystowanie fryzjerom"]], ["Obsługa klienta", "k", ["rozpoznawanie potrzeb klienta", "doradztwo w pielęgnacji włosów", "dobór kosmetyków do rodzaju włosów"]], ["Stanowisko i higiena", "h", ["przygotowanie stanowiska i narzędzi", "dezynfekcja narzędzi", "zasady higieny i BHP", "kontrola i uzupełnianie kosmetyków"]]] },
+    pomoc: { first: "exp", soft: "W zespole", intro: "Pracę asystentki znam z **3-letniej praktyki w salonie**: pomagałam fryzjerom, przygotowywałam stanowiska i dbałam o porządek. Mam **dyplom zawodowy** w zawodzie fryzjer.", goal: "Chcę odciążać zespół na co dzień i dalej uczyć się zawodu.",
+      exp: [["stanowisko", "Przygotowywałam stanowiska, narzędzia i kosmetyki{z}."], ["uslugi", "Asystowałam fryzjerom podczas usług i wykonywałam podstawowe usługi fryzjerskie."], ["mycie", "Myłam włosy klientom, pielęgnowałam je i stylizowałam{n}."], ["higiena", "Dbałam o porządek w salonie i dezynfekowałam narzędzia zgodnie z zasadami higieny i BHP."], ["zapas", "Kontrolowałam zużycie kosmetyków i uzupełniałam produkty."], ["kontakt", "Obsługiwałam klientów i wyjaśniałam zastosowanie kosmetyków."]],
+      lines: [["Wsparcie zespołu i porządek", "h", ["asystowanie fryzjerom", "przygotowanie stanowiska i narzędzi", "dezynfekcja narzędzi", "uzupełnianie kosmetyków"]], ["Włosy", "u", [...WL, "podstawowe usługi fryzjerskie"]], ["Klienci", "k", ["uprzejma obsługa", "rozpoznawanie potrzeb klienta", "pomoc w wyborze kosmetyków"]]] },
+    kolor: { first: "skills", soft: "W pracy", intro: "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Mogę zacząć jako asystentka i krok po kroku przejmować kolejne usługi.", goal: "Chcę dalej uczyć się techniki pod okiem doświadczonych fryzjerów.",
+      exp: [["uslugi", "Asystowałam fryzjerom podczas usług i wykonywałam podstawowe usługi fryzjerskie."], ["mycie", "Pielęgnowałam włosy klientów: myłam je, dobierałam kosmetyki i stylizowałam{n}."], ["stanowisko", "Przygotowywałam stanowiska, narzędzia i produkty potrzebne do usług{z}."], ["dobor", "Wyjaśniałam klientom, jak dbać o włosy i stosować polecane kosmetyki."], ["higiena", "Pilnowałam higieny narzędzi i porządku na stanowisku."], ["zapas", "Kontrolowałam zużycie i dostępność kosmetyków."]],
+      lines: [["Włosy i pielęgnacja", "u", [...WL, "podstawowe usługi fryzjerskie"]], ["Dobór produktów i doradztwo", "k", ["dobór kosmetyków do rodzaju włosów", "rozpoznawanie potrzeb klienta"]], ["Przygotowanie do usług", "h", ["stanowisko, narzędzia i produkty", "dezynfekcja narzędzi", "zasady higieny i BHP"]]] },
+    relacje: { first: "exp", soft: "Mocne strony", intro: "Fryzjerka z **dyplomem zawodowym**, która przez **3 lata praktyki w salonie** na co dzień pracowała z klientami. Dbam o jakość usług, estetykę stanowiska i dobrą atmosferę.", goal: "Chcę rozwijać się zawodowo u boku doświadczonego zespołu.",
+      exp: [["kontakt", "Budowałam dobry kontakt z klientami: słuchałam, rozpoznawałam potrzeby i proponowałam usługę lub produkt{n}."], ["mycie", "Myłam, pielęgnowałam i stylizowałam włosy."], ["dobor", "Dobierałam kosmetyki do rodzaju włosów i wyjaśniałam, jak ich używać."], ["higiena", "Dbałam o estetykę stanowiska, czystość narzędzi i porządek w salonie."], ["uslugi", "Wykonywałam podstawowe usługi fryzjerskie i wspierałam fryzjerów przy pozostałych."], ["stanowisko", "Przygotowywałam stanowiska i narzędzia{z}."]],
+      lines: [["Praca z klientem", "k", ["rozpoznawanie potrzeb klienta", "doradztwo w pielęgnacji włosów", "uprzejma obsługa"]], ["Umiejętności fryzjerskie", "u", [...WL, "asystowanie fryzjerom"]], ["Jakość i estetyka", "h", ["porządek na stanowisku", "dezynfekcja narzędzi", "zasady BHP"]]] },
+    szkola: { first: "edu", soft: "Podejście do pracy", intro: "Ukończyłam szkołę branżową, mam **dyplom zawodowy** w zawodzie fryzjer i **3 lata praktyki w salonie**.", goal: "Mogę zacząć od zaraz i dopasować godziny do potrzeb salonu.",
+      exp: [["mycie", "Obsługiwałam klientów salonu: myłam, pielęgnowałam i stylizowałam włosy{n}."], ["uslugi", "Wykonywałam podstawowe usługi fryzjerskie."], ["higiena", "Utrzymywałam czystość stanowiska pracy i dezynfekowałam narzędzia zgodnie z zasadami higieny i BHP."], ["stanowisko", "Asystowałam fryzjerom i przygotowywałam stanowiska{z}."], ["dobor", "Doradzałam klientom w doborze kosmetyków do rodzaju włosów."], ["zapas", "Uzupełniałam kosmetyki i pilnowałam ich właściwego przechowywania."]],
+      lines: [["Zawód", "u", ["podstawowe usługi fryzjerskie", ...WL]], ["Higiena i BHP", "h", ["czystość stanowiska", "dezynfekcja narzędzi", "właściwe przechowywanie produktów"]], ["Klienci salonu", "k", ["rozmowa i rozpoznawanie potrzeb", "doradztwo"]]] },
+    barber: { first: "exp", soft: "Charakter", team: "doświadczonego zespołu", intro: "Fryzjerka po szkole branżowej, z **dyplomem zawodowym** i **3-letnią praktyką w salonie**, gotowa do pracy w barber shopie.", goal: "Chcę dalej rozwijać się w męskim fryzjerstwie.",
+      exp: [["mycie", "Pracowałam z różnymi rodzajami włosów: myłam je, pielęgnowałam i stylizowałam{n}."], ["uslugi", "Wykonywałam podstawowe usługi fryzjerskie i asystowałam fryzjerom przy pozostałych."], ["stanowisko", "Przygotowywałam stanowiska i narzędzia{z}, dbałam o ich dezynfekcję."], ["kontakt", "Rozmawiałam z klientami o tym, czego potrzebują."], ["prezentacja", "Pokazywałam klientom produkty salonu i wyjaśniałam, jak ich używać."], ["zapas", "Kontrolowałam zużycie kosmetyków i uzupełniałam braki."]],
+      lines: [["Włosy i stylizacja", "u", [...WL, "dobór kosmetyków do rodzaju włosów"]], ["Narzędzia i stanowisko", "h", ["przygotowanie stanowiska", "dezynfekcja narzędzi", "zasady higieny i BHP"]], ["Kontakt z klientem", "k", ["swobodna rozmowa", "rozpoznawanie potrzeb klienta", "prezentacja produktów"]]] },
+    recepcja: { first: "skills", soft: "Mocne strony", intro: "Znam salon od środka: mam **dyplom zawodowy fryzjera** i **3 lata praktyki**, podczas których na co dzień obsługiwałam klientów. Mówię po polsku, ukraińsku i rosyjsku.", goal: "Obsługi systemu rezerwacji i kasy szybko się nauczę.",
+      exp: [["kontakt", "Bezpośrednio obsługiwałam klientów salonu{n}: rozmawiałam z nimi i rozpoznawałam ich potrzeby."], ["prezentacja", "Pomagałam wybrać usługę lub produkt i wyjaśniałam ich zastosowanie."], ["higiena", "Dbałam o porządek i estetykę stanowisk oraz całego salonu."], ["zapas", "Kontrolowałam dostępność kosmetyków i uzupełniałam produkty."], ["stanowisko", "Współpracowałam z fryzjerami: przygotowywałam stanowiska i narzędzia do usług."], ["dobor", "Dobierałam kosmetyki do rodzaju włosów i doradzałam w pielęgnacji."]],
+      lines: [["Recepcja i obsługa klienta", "k", ["przyjęcie klienta", "rozpoznawanie potrzeb klienta", "doradztwo", "prezentacja produktów"]], ["Znajomość pracy salonu", "u", ["usługi fryzjerskie", "pielęgnacja włosów", "kosmetyki"]], ["Porządek i organizacja", "h", ["dbanie o czystość i porządek", "kontrola i uzupełnianie produktów"]]] },
+    kosmetyki: { first: "skills", soft: "Mocne strony", intro: "Jestem fryzjerką z **dyplomem zawodowym**, więc kosmetyki do włosów znam z codziennej pracy. Przez **3 lata praktyki w salonie** doradzałam klientom w ich doborze. Mówię po polsku, ukraińsku i rosyjsku.", goal: "Chcę połączyć wiedzę o włosach ze sprzedażą.",
+      exp: [["dobor", "Doradzałam klientom w doborze produktów do rodzaju włosów{n}."], ["prezentacja", "Prezentowałam kosmetyki, wyjaśniałam ich zastosowanie i proponowałam produkty uzupełniające."], ["mycie", "Pracowałam na kosmetykach do pielęgnacji i stylizacji, dlatego wiem, jak je stosować."], ["zapas", "Kontrolowałam dostępność produktów, uzupełniałam je i właściwie przechowywałam."], ["higiena", "Dbałam o estetyczny wygląd salonu i stanowisk."], ["kontakt", "Rozmawiałam z klientami i rozpoznawałam ich potrzeby."]],
+      lines: [["Obsługa klienta i sprzedaż", "k", SPRZ], ["Wiedza o włosach i kosmetykach", "u", ["dobór kosmetyków do rodzaju włosów", "produkty do pielęgnacji i stylizacji"]], ["Towar i porządek", "h", ["uzupełnianie produktów", "kontrola dostępności", "porządek i estetyka stanowiska"]]] },
+    perfumy: { first: "skills", soft: "Mocne strony", intro: "Dobrze czuję się w rozmowie z klientem. Podczas **3-letniej praktyki w salonie** doradzałam w wyborze kosmetyków i prezentowałam produkty. Mówię po polsku, ukraińsku i rosyjsku.", goal: "Chcę tak samo pomagać w wyborze zapachu i uczyć się sprzedaży.",
+      exp: [["dobor", "Doradzałam klientom w wyborze kosmetyków po rozmowie o ich potrzebach{n}."], ["prezentacja", "Prezentowałam produkty, wyjaśniałam ich zastosowanie i proponowałam uzupełniające."], ["higiena", "Dbałam o estetykę miejsca pracy i porządek."], ["zapas", "Uzupełniałam produkty i kontrolowałam ich dostępność."], ["kontakt", "Budowałam dobre relacje z klientami salonu."]],
+      lines: [["Doradztwo i sprzedaż", "k", SPRZ], ["Stoisko", "h", ["dbanie o estetykę ekspozycji", "uzupełnianie towaru", "porządek"]]] },
+    odziez: { first: "skills", soft: "Mocne strony", intro: "Przez **3 lata praktyki w salonie fryzjerskim** na co dzień pracowałam z klientami: słuchałam, rozpoznawałam potrzeby i doradzałam. Stylizacja włosów nauczyła mnie **wyczucia stylu** i dbałości o szczegóły. Mówię po polsku, ukraińsku i rosyjsku.", goal: "Szybko się uczę i dobrze czuję się w ruchu, wśród ludzi.",
+      exp: [["kontakt", "Rozmawiałam z klientami, rozpoznawałam ich potrzeby i dopasowywałam do nich ofertę{n}."], ["prezentacja", "Prezentowałam produkty i proponowałam uzupełniające."], ["mycie", "Stylizowałam włosy zgodnie z potrzebami klienta, dbając o efekt i szczegóły."], ["zapas", "Uzupełniałam produkty, kontrolowałam ich dostępność i przechowywanie."], ["higiena", "Dbałam o porządek i estetykę przestrzeni salonu."]],
+      lines: [["Obsługa klienta i sprzedaż", "k", SPRZ], ["Towar i porządek na sali", "h", ["uzupełnianie towaru", "kontrola dostępności", "estetyka miejsca pracy"]], ["Styl", "u", ["wyczucie estetyki", "stylizacja włosów"]]] }
   };
   // То, что Катя отмечает сама: [по-русски для кнопки, по-польски для CV]
   const SVC = { modelowanie: ["Укладка на щётку", "modelowanie na szczotkę"], loki: ["Локоны, выпрямление", "loki i prostowanie"], damskie: ["Женская стрижка", "strzyżenie damskie"], meskie: ["Мужская стрижка", "strzyżenie męskie"], dzieci: ["Детская стрижка", "strzyżenie dziecięce"], odrosty: ["Окрашивание корней", "farbowanie odrostów"], kolor: ["Окрашивание", "koloryzacja"], tonowanie: ["Тонирование", "tonowanie"], upiecia: ["Причёски, косы", "upięcia i warkocze"], zabiegi: ["Уходовые процедуры", "zabiegi pielęgnacyjne"], masaz: ["Массаж головы", "masaż skóry głowy"], blond: ["Осветление, балаяж", "rozjaśnianie i baleyage"], keratyna: ["Кератин", "zabiegi keratynowe"], broda: ["Борода", "strzyżenie i pielęgnacja brody"], przedl: ["Наращивание", "przedłużanie włosów"] };
@@ -64,30 +83,10 @@ const CVGEN = (() => {
   const KWT = { salon: ["usługi fryzjerskie", "mycie włosów", "stylizacja włosów", "obsługa klienta", "czystość i porządek", "praca w zespole", "komunikatywność", "zaangażowanie", "chęć do nauki", "praca w weekendy", "strzyżenie", "koloryzacja"], recepcja: ["obsługa klienta", "recepcja", "telefon", "booksy", "kasa fiskalna", "terminal", "porządek", "kultura osobista", "komunikatywność", "praca zmianowa"],
     kosmetyki: ["obsługa klienta", "doradztwo", "sprzedaż", "prezentacja produktów", "towar", "ekspozycja", "kasa fiskalna", "praca w zespole", "komunikatywność", "praca zmianowa"], odziez: ["obsługa klienta", "doradztwo", "sprzedaż", "towar", "ekspozycja", "kasa fiskalna", "praca w zespole", "komunikatywność", "zaangażowanie", "praca w weekendy"] };
   const TYPE = {
-    salon: {
-      headline: "Asystentka fryzjera / Młodsza fryzjerka", target: "asystentka fryzjera / młodsza fryzjerka",
-      intro: "Absolwentka szkoły branżowej w zawodzie fryzjer, z **dyplomem zawodowym** i **3-letnią praktyką w salonie fryzjerskim**.",
-      goal: "Chcę rozwijać umiejętności pod okiem doświadczonych fryzjerów i na co dzień wspierać zespół.",
-      exp: ["mycie", "uslugi", "stanowisko", "dobor", "kontakt", "higiena", "prezentacja", "zapas"], file: "fryzjerka"
-    },
-    recepcja: {
-      headline: "Recepcjonistka / Obsługa klienta w salonie", target: "recepcjonistka / osoba do obsługi klienta",
-      intro: "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Znam jego codzienną pracę i usługi.",
-      goal: "Obsługi systemu rezerwacji i kasy szybko się nauczę.",
-      exp: ["kontakt", "prezentacja", "dobor", "higiena", "zapas", "mycie"], file: "recepcja"
-    },
-    kosmetyki: {
-      headline: "Doradczyni klienta / Konsultantka w drogerii", target: "doradczyni klienta / konsultantka",
-      intro: "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką w salonie**, gdzie dobierałam kosmetyki do rodzaju włosów, doradzałam klientom i prezentowałam produkty.",
-      goal: "Chętnie doradzę w wyborze produktów, zadbam o ich uzupełnienie i porządek na półkach.",
-      exp: ["kontakt", "dobor", "prezentacja", "zapas", "higiena", "mycie"], file: "doradca_kosmetyki"
-    },
-    odziez: {
-      headline: "Doradczyni klienta / Sprzedawczyni w sklepie odzieżowym", target: "sprzedawczyni / doradczyni klienta",
-      intro: "Podczas **3-letniej praktyki w salonie fryzjerskim** na co dzień obsługiwałam klientów: rozmawiałam, rozpoznawałam potrzeby i doradzałam. Stylizacja włosów nauczyła mnie **wyczucia stylu** i dbałości o szczegóły.",
-      goal: "Szybko się uczę i dobrze czuję się w rozmowie z klientem.",
-      exp: ["kontakt", "prezentacja", "dobor", "zapas", "higiena", "mycie"], file: "doradca_moda"
-    }
+    salon: { headline: "Asystentka fryzjera / Młodsza fryzjerka", target: "asystentka fryzjera / młodsza fryzjerka", file: "fryzjerka" },
+    recepcja: { headline: "Recepcjonistka / Obsługa klienta w salonie", target: "recepcjonistka / osoba do obsługi klienta", file: "recepcja" },
+    kosmetyki: { headline: "Doradczyni klienta / Konsultantka w drogerii", target: "doradczyni klienta / konsultantka", file: "doradca_kosmetyki" },
+    odziez: { headline: "Doradczyni klienta / Sprzedawczyni w sklepie odzieżowym", target: "sprzedawczyni / doradczyni klienta", file: "doradca_moda" }
   };
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1), cyr = s => /[а-яёіїєґ]/i.test(s);
   const plain = s => String(s || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
@@ -95,7 +94,7 @@ const CVGEN = (() => {
   const build = (id, p, over, num, ats) => {
     const n = num || {}, svc = [...(n.svc || [])].filter(i => SVC[i]), tools = (n.tools || []).filter(i => TOOLS[i] && (TYPE[id] && !/salon|recepcja/.test(id) ? !/booksy|trendy/.test(i) : true)); // факты, которые Катя отметила сама
     const T = TYPE[id] ? id : "salon", t = TYPE[T], hair = T === "salon", front = hair || T === "recepcja", job = !!p && p.group !== "pup";
-    const c = { id: T, headline: t.headline, file: t.file, profile: [], skills: [], exp: [], extra: [], ats: null, marks: [] };
+    const c = { id: T, headline: t.headline, file: t.file, profile: [], skills: [], exp: [], extra: [], ats: null, marks: [], first: "exp" };
     const okd = k => [].concat(k).some(k => k === 0 || (k === "sanepid" ? n.sanepid : k === "insta" ? n.insta : typeof k === "string" && (n[k.split(".")[0]] || []).includes(k.split(".")[1])));
 
     // 1. Что просят: объявление, слова из ежедневного поиска или частые требования такого места. Порядок как в объявлении
@@ -109,14 +108,18 @@ const CVGEN = (() => {
     const wish = learn.filter(k => k[4] === "u" && LOC[k[1]]);
 
     // 2. Заголовок и должность
-    let target = t.target, goal = t.goal, team = "doświadczonych fryzjerów", intro = t.intro;
     const f = (job && p.fit) || {}, role = !job || cyr(p.role || "") ? "" : plain(p.role).replace(/\bfryzjer początkujący/i, "fryzjerka początkująca").replace(/\bfryzjer(?=$|[ /])(?! męsk)/i, "fryzjerka").replace(/\bsprzedawca\b/i, "sprzedawczyni").replace(/\brecepcjonista\b/i, "recepcjonistka"), roleX = job ? norm(p.role + " " + p.name) : "", barber = hair && /barber|mesk/.test(roleX);
+    const sum = r => hit.filter(k => r.test(k[1])).length, helper = hair && job && /pomoc|asyst|junior|mlodsz/.test(roleX);
+    const kind = !hair ? (T === "kosmetyki" && has(/perfum|дух[иоа]|zapach|аромат/) ? "perfumy" : T) : barber ? "barber" : helper ? "pomoc" : !job || src === "typ" ? "salon"
+      : ((a) => a[0][1] > 0 ? a[0][0] : "salon")([["kolor", sum(/koloryz|baleyage|tonow|keraty|strzyż|przedł|upięc/) * 1.5], ["relacje", sum(/relacj|dokład|kultur|trend|estetyk|wyczuc|potrzeb|doradz|punktualn|odpowiedz/)], ["szkola", (/wyksztalc|dyplom/.test(txt) ? 2.5 : 0) + sum(/czystość|BHP|dezynf/)]].sort((a, b) => b[1] - a[1]));
+    const F = FOC[kind]; c.kind = kind; c.first = F.first;
+    let target = t.target, goal = F.goal, team = F.team || "doświadczonych fryzjerów", intro = F.intro;
     if (job) {
-      if (barber) { c.headline = "Młodsza fryzjerka / Asystentka w barber shopie"; c.file = "barber"; target = (ats && /barberk/.test(roleX) ? "barberka" : "młodsza fryzjerka") + " / asystentka w barber shopie"; team = "doświadczonego zespołu"; goal = svc.includes("meskie") ? "Chcę dalej rozwijać się w barber shopie." : "Chcę uczyć się strzyżenia męskiego pod okiem doświadczonego zespołu."; }
+      if (barber) { c.headline = "Młodsza fryzjerka / Asystentka w barber shopie"; c.file = "barber"; target = (ats && /barberk/.test(roleX) ? "barberka" : "młodsza fryzjerka") + " / asystentka w barber shopie"; }
       else if (hair && /pomoc|asyst|junior|mlodsz/.test(roleX) && role) { const r = role.split("/")[0].trim(); target = r + " / młodsza fryzjerka"; c.headline = cap(r) + " / Młodsza fryzjerka"; }
       else if (hair) { c.headline = "Fryzjerka po szkole / Młodsza fryzjerka"; target = "fryzjerka po szkole / młodsza fryzjerka"; }
-      else if (T === "kosmetyki" && has(/perfum|дух[иоа]|zapach|аромат/)) { c.headline = "Doradczyni klienta / Sprzedawczyni w perfumerii"; target = "sprzedawczyni / doradczyni klienta"; intro = "Przez **3 lata praktyki w salonie** doradzałam klientom w wyborze kosmetyków, prezentowałam produkty i dbałam o ich dostępność."; goal = "Chętnie pomogę klientom w wyborze zapachu i zadbam o ekspozycję."; }
-      else if (T === "kosmetyki" && p.group === "shop") { c.headline = "Doradczyni klienta – kosmetyki do włosów"; target = "doradczyni klienta w sklepie z kosmetykami do włosów"; goal = "Produkty do pielęgnacji i stylizacji włosów znam z pracy w salonie."; }
+      else if (T === "kosmetyki" && has(/perfum|дух[иоа]|zapach|аромат/)) { c.headline = "Doradczyni klienta / Sprzedawczyni w perfumerii"; target = "sprzedawczyni / doradczyni klienta"; }
+      else if (T === "kosmetyki" && p.group === "shop") { c.headline = "Doradczyni klienta – kosmetyki do włosów"; target = "doradczyni klienta w sklepie z kosmetykami do włosów"; }
       // ATS сверяет название должности: ставим его в заголовок, если оно честное
       const r0 = role.split("/")[0].trim(); if (ats && r0 && !barber && !/stylist|kolorys|kierown|manager|menedz|starsz/.test(norm(r0)) && !norm(c.headline).includes(norm(r0))) { c.headline = cap(r0) + " / " + c.headline.split(" / ")[0]; target = r0 + " / " + target.split(" / ")[0]; }
     }
@@ -127,16 +130,16 @@ const CVGEN = (() => {
 
     // 3. Профиль: кто она, что из просимого уже делает сама, языки, чего хочет
     const wants = i => hit.some(k => [].concat(k[3]).includes("svc." + i)); svc.sort((a, b) => wants(b) - wants(a)); const list = svc.slice(0, 9), top = list.filter(wants).slice(0, 3), acc = x => ({ "koloryzacja": "koloryzację", "rozjaśnianie i baleyage": "rozjaśnianie (baleyage)", "loki i prostowanie": "loki, prostowanie", "upięcia i warkocze": "upięcia, warkocze", "strzyżenie i pielęgnacja brody": "strzyżenie brody" }[x] || x);
-    c.profile = [intro + (hair && top.length ? ` Samodzielnie wykonuję **${join(top.map(i => acc(SVC[i][1])))}**.` : "") + (!hair || cyr(job ? p.ad || "" : "") || has(/ukrain|rosyjsk|jezyk\w* obc|украин|русск/) ? " Mówię po polsku, ukraińsku i rosyjsku." : ""), `Szukam pracy jako **${target}** w Poznaniu. ${goal}`];
+    c.profile = [intro + (hair && top.length ? ` Samodzielnie wykonuję **${join(top.map(i => acc(SVC[i][1])))}**.` : "") + ((hair && cyr(job ? p.ad || "" : "")) || hair && has(/ukrain|rosyjsk|jezyk\w* obc|украин|русск/) ? " Mówię po polsku, ukraińsku i rosyjsku." : ""), `Szukam pracy jako **${target}** w Poznaniu. ${goal}`];
 
     // 4. Умения: сначала слова объявления, потом постоянное, без повторов
     const names = (ids, x) => ids.map(i => x[i][1]).join(", ");
     const mine = list.length && front ? ["Samodzielnie wykonuję: " + names(list, SVC) + "."] : []; if (hair) c.skills.push(...mine);
     const t1 = tools.filter(i => !TOOLS[i][2]), t2 = tools.filter(i => TOOLS[i][2]), tail = [];
     if (t1.length) tail.push("Systemy i kasa: " + names(t1, TOOLS) + "."); if (t2.length) tail.push("Dodatkowo: " + names(t2, TOOLS) + "."); if (n.brands && T !== "odziez" && !/perfum/.test(c.headline)) tail.push("Marki kosmetyków: " + n.brands.replace(/\.$/, "") + ".");
-    const lines = LINES[T].map(([h, sec, base]) => {
+    const lines = F.lines.map(([h, sec, base]) => {
       const got = [], first = x => KW.find(k => k[1] && k[0].test(norm(x))), text = () => norm([h, ...c.skills, ...tail, ...got].join(" ; "));
-      for (const k of own) if (k[4] === sec && !(front && /svc/.test(String(k[3]))) && !text().includes(norm(k[1])) && !k[0].test(norm([...c.skills, ...tail, ...got].join(" ; ")))) got.push(k[1]);
+      for (const k of own) if (k[4] === sec && !F.lines.some(l => l[1] !== sec && l[2].includes(k[1])) && !(front && /svc/.test(String(k[3]))) && !text().includes(norm(k[1])) && !k[0].test(norm([...c.skills, ...tail, ...got].join(" ; ")))) got.push(k[1]);
       const w = got.length; for (const b of base) { const k = first(b); if (got.length < Math.max(5, w + 2) && !text().includes(norm(b)) && !got.some(g => k && first(g) === k)) got.push(b); }
       return [h, got, w];
     });
@@ -147,13 +150,13 @@ const CVGEN = (() => {
       c.skills.push(h + ": " + o.join(", ") + "."); if (T === "recepcja" && c.skills.length === 1) c.skills.push(...mine);
     }
     c.skills.push(...tail);
-    if (use) { const soft = own.filter(k => k[4] === "c").map(k => k[1]).slice(0, 6); for (const x of ["praca w zespole", "komunikatywność", "chęć do nauki i rozwoju"]) if (soft.length < 3 && !soft.includes(x)) soft.push(x); const z = all(); c.skills.push("Kompetencje: " + soft.filter(x => !z.includes(norm(x))).join(", ") + "."); }
+    if (use) { const soft = own.filter(k => k[4] === "c").map(k => k[1]).slice(0, 6); for (const x of ["praca w zespole", "komunikatywność", "chęć do nauki i rozwoju"]) if (soft.length < 3 && !soft.includes(x)) soft.push(x); const z = all(); c.skills.push(F.soft + ": " + soft.filter(x => !z.includes(norm(x))).join(", ") + "."); }
 
-    // 5. Опыт: главный пункт первым, дальше по тому, сколько раз это звучит в объявлении; пять пунктов, цифра один раз
-    const x = job ? norm([p.role, p.about, ...ask].join(" , ")) : "", mode = hair ? "" : T === "recepcja" ? "r" : "s", rate = i => { const r = EXP[i][1]; return Math.min(3, (x.match(new RegExp(r.source, "g")) || []).length); };
-    const lead = t.exp[0], fe = Array.isArray(f.exp) ? [...new Set(f.exp)].filter(i => EXP[i]) : [];
-    const ex = [lead, ...(fe.length > 3 ? fe : t.exp.map((i, j) => [i, rate(i), j]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(a => a[0])).filter(i => i !== lead)].slice(0, 5);
-    c.exp = ex.map(i => { const [base, , v] = EXP[i]; if (i === lead && v.n && n.clients) return v.n(n); const y = v[mode] || base; return typeof y === "function" ? y(i === lead ? n : { ...n, clients: 0 }) : y; });
+    // 5. Опыт: главный пункт первым, дальше по тому, сколько раз это звучит в объявлении
+    const x = job ? norm([p.role, p.about, ...ask].join(" , ")) : "", rate = i => Math.min(3, (x.match(new RegExp(EXP[i][0].source, "g")) || []).length);
+    const put = a => { let u = n.clients; return a.map(t => t.replace("{n}", () => { const v = u ? ` (średnio ${u} klientów dziennie)` : ""; u = 0; return v; }).replace("{z}", n.team ? ` dla ${n.team}-osobowego zespołu` : "")); };
+    const ex = [F.exp[0], ...F.exp.slice(1).map((e, j) => [e, rate(e[0]), j]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(a => a[0])].slice(0, 5);
+    c.exp = put(ex.map(e => e[1]));
 
     // 6. Когда может работать и дополнительное
     const some = has(/niepeln|1\/2|czesc etatu|часть ставки|неполн/), whole = has(/(^|[^e])pelny etat|полная|полную|40 godz/), etat = some && !whole ? 1 : whole && !some ? 2 : 0;
@@ -162,10 +165,19 @@ const CVGEN = (() => {
     if (!hair) for (const [i, y] of [["kasa", "kasa fiskalna"], ["terminal", "terminal płatniczy"]]) if (!tools.includes(i) && !dev.includes(y)) dev.push(y);
     c.extra = [front ? "Chętnie przyjdę na dzień próbny." : "", n.sanepid ? "Mam aktualną książeczkę sanepidowską." : "", job && has(/praktyk[ai]? ?\/ ?staz|staz\b/) && hair ? "Jestem zainteresowana także praktyką lub stażem w salonie." : "", rest.length && hair ? "Chcę się uczyć także: " + rest.join(", ") + "." : "", dev.length ? "Gotowość do obsługi: " + dev.join(", ") + "." : "", p?.group === "pup" ? "Zarejestrowana w Powiatowym Urzędzie Pracy w Poznaniu." : ""].filter(Boolean);
 
+    // Готовое CV, написанное целиком под эту вакансию (jobs.json, поле cvt). Приложение добавляет только то, что Катя отметила сама
+    const B = use && p.cvt && p.cvt.cv === T && (!p.ad || kw.length) ? p.cvt : null; // текст, который Катя вставила сама, точнее CV, написанного без объявления
+    if (B) {
+      const own1 = hair && top.length ? ` Samodzielnie wykonuję **${join(top.map(i => acc(SVC[i][1])))}**.` : "", at = B.profile.search(/[.!](?= [A-ZĄĆĘŁŃÓŚŹŻ])/);
+      c.headline = B.headline; c.profile = [own1 && at > 0 ? B.profile.slice(0, at + 1) + own1 + B.profile.slice(at + 1) : B.profile + own1];
+      c.exp = put(B.exp); c.skills = [...(hair ? mine : []), ...B.skills.map(x => x.replace(/\.?$/, ".")).map(x => { // то, что Катя уже умеет, убираем из «хочу научиться»
+        if (!/^(Kierunek|Chcę)/.test(x)) return x; const i = x.indexOf(": ") + 2, left = x.slice(i, -1).split(", ").filter(w => !KW.some(k => /svc/.test(String(k[3])) && okd(k[3]) && k[0].test(norm(w)))); return left.length ? x.slice(0, i) + left.join(", ") + "." : ""; }).filter(Boolean), ...(hair ? [] : mine), ...tail]; c.first = B.first || F.first; c.full = true;
+    }
+
     // 7. Ручные правки Кати важнее всего; к её общему тексту добавляем только недостающие слова этой вакансии
     for (const o of [].concat(over || [])) if (o) {
       if (o.headline) c.headline = o.headline;
-      if (o.profile) c.profile = o.keepGoal && p ? [o.profile[0], c.profile[1]] : o.profile;
+      if (o.profile) c.profile = o.keepGoal && p ? (c.profile[1] ? [o.profile[0], c.profile[1]] : c.profile) : o.profile;
       if (o.exp) c.exp = o.exp;
       if (o.skills) { c.skills = [...o.skills]; if (o.keepGoal && use) { const z = norm([...o.skills, ...c.exp].join(" ; ")), add = own.filter(k => k[4] !== "x" && !k[0].test(z)).map(k => k[1]); if (add.length) c.skills.push("Ponadto: " + add.join(", ") + "."); } }
     }
@@ -177,14 +189,14 @@ const CVGEN = (() => {
       if (src !== "typ") c.marks = hit.filter(k => k[3] === 0 || okd(k[3]) || learn.includes(k)).map(k => MARK[k[2]] || k[0]);
     }
     // 9. Для сопроводительного сообщения: те же факты в том же порядке
-    { const v = ex.filter(i => i !== "mycie" && EXP[i][3]).slice(0, 3), d = said.map(k => LOC[k[1]]), d2 = said.map(k => k[2]);
-      c.msg = { umiem: "Myję, pielęgnuję i stylizuję włosy. " + cap(v.map(i => EXP[i][3]).join(", ")) + "." + (top.length ? ` Samodzielnie wykonuję ${join(top.map(i => acc(SVC[i][1])))}.` : ""), umiemRu: "Мою волосы, делаю уход и укладки. " + cap(v.map(i => EXP[i][4]).join(", ")) + "." + (top.length ? ` Сама делаю: ${top.map(i => SVC[i][0].toLowerCase()).join(", ")}.` : ""),
+    { const v = ex.map(e => e[0]).filter(i => EXP[i][1]).slice(0, 3), d = said.map(k => LOC[k[1]]), d2 = said.map(k => k[2]);
+      c.msg = { umiem: "Myję, pielęgnuję i stylizuję włosy. " + cap(v.map(i => EXP[i][1]).join(", ")) + "." + (top.length ? ` Samodzielnie wykonuję ${join(top.map(i => acc(SVC[i][1])))}.` : ""), umiemRu: "Мою волосы, делаю уход и укладки. " + cap(v.map(i => EXP[i][2]).join(", ")) + "." + (top.length ? ` Сама делаю: ${top.map(i => SVC[i][0].toLowerCase()).join(", ")}.` : ""),
         chce: d.length ? `Szukam miejsca, w którym będę pomagać na co dzień i rozwijać się w ${join([...new Set(d)])}.` : "Szukam miejsca, w którym będę pomagać na co dzień i dalej uczyć się zawodu.", chceRu: d2.length ? `Ищу место, где буду помогать каждый день и учиться дальше. Особенно интересно: ${d2.join(", ")}.` : "Ищу место, где буду помогать каждый день и дальше учиться профессии.",
         kasa: t1.length ? `Znam: ${names(t1, TOOLS)}.` : "Obsługi systemu rezerwacji i kasy szybko się nauczę.", kasaRu: t1.length ? `Умею: ${t1.map(i => TOOLS[i][0].toLowerCase()).join(", ")}.` : "Системе записи и кассе быстро научусь." }; }
     return c;
   };
   // Что подсветить в CV, если само слово там звучит иначе
   const MARK = { "опыт в салоне": /3-letni\w* praktyk\w*|3 lata praktyki/, "диплом": /dyplom\w* zawodow\w*/, "гибкий график": /od zaraz|praca zmianowa i w weekendy/, "выход сразу": /od zaraz/, "ставка": /(nie)?pelny etat|pelny lub czesc etatu/, "касса": /kas\w* fiskaln\w*|obslugi kasy/, "терминал": /terminal\w* platnicz\w*/, "работа в выходные": /w weekendy/, "сменная работа": /praca zmianowa/, "уход за волосами": /pielegnacj\w*/, "мытьё волос": /mycie/, "укладка": /stylizacj\w*/, "ресепшн": /recepcj\w*/, "отношения с клиентами": /budowanie relacji z klientami/, "чистота и порядок": /dbanie o czystosc i porzadek|porzadek i estetyk\w*/ };
-  return { city, build, norm, EXP, SVC, TOOLS, KW };
+  return { city, build, norm, EXP, FOC, SVC, TOOLS, KW };
 })();
 if (typeof module !== "undefined") module.exports = CVGEN;

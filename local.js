@@ -57,6 +57,8 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js?v=1";
     let f; try { const r = await fetch("jobs.json?t=" + last, { cache: "no-store" }); if (!r.ok) return; f = await r.json(); } catch { last = 0; return; }
     if (!Array.isArray(f?.jobs)) return;
     const fitOf = f => { if (!f || typeof f !== "object") return null; const ids = a => Array.isArray(a) ? a.filter(i => /^[a-z]{3,12}$/.test(i)).slice(0, 8) : []; return { headline: T(f.headline, 80), goal: T(f.goal, 220), skills: ids(f.skills), exp: ids(f.exp) }; };
+    // CV, написанное целиком под вакансию: только польский текст, без разметки и контактов
+    const cvtOf = (c, cv) => { if (!c || typeof c !== "object") return null; const ok = (x, n) => typeof x === "string" && x.length > 5 && x.length <= n && !/[<>@{]|\d{6}/.test(x.replace(/\{[nz]\}/g, "")), arr = (a, n) => Array.isArray(a) && a.length > 2 && a.length < 8 && a.every(x => ok(x, n)); return ok(c.headline, 80) && ok(c.profile, 420) && arr(c.exp, 170) && arr(c.skills, 220) ? { headline: c.headline, profile: c.profile, exp: c.exp, skills: c.skills, first: ["exp", "skills", "edu"].includes(c.first) ? c.first : "exp", cv: cv || "salon" } : null; };
     const kwOf = a => Array.isArray(a) ? a.filter(x => typeof x === "string" && x.length > 2 && x.length <= 60).slice(0, 25) : [];
     const seen = D["settings/feed"]?.seen || {}, webs = new Set(Object.keys(D).filter(k => k.startsWith("places/")).map(k => D[k].web && olx(D[k].web))); let added = 0, closed = 0;
     for (const j of f.jobs.slice(0, 200)) {
@@ -66,16 +68,17 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js?v=1";
       if (p && until && p.until !== until && p.status === "new") D["places/" + id] = { ...p, until };
       const posted = /^\d{4}-\d\d-\d\d$/.test(j.posted) ? j.posted : "";
       if (p && posted && p.posted !== posted && p.status === "new") D["places/" + id] = { ...D["places/" + id], posted };
+      if (p && p.status === "new") { const t = cvtOf(j.cvt, D["cv/" + j.cv] ? j.cv : "salon"); if (t && JSON.stringify(t) !== JSON.stringify(p.cvt)) D["places/" + id] = { ...D["places/" + id], cvt: t }; }
       if (p && !p.fit && j.fit && p.status === "new") D["places/" + id] = { ...D["places/" + id], fit: fitOf(j.fit) };
       if (p && p.status === "new" && Array.isArray(j.kw) && JSON.stringify(kwOf(j.kw)) !== JSON.stringify(p.kw || [])) D["places/" + id] = { ...D["places/" + id], kw: kwOf(j.kw) };
       if (j.closed === true) { if (p?.status === "new") { D["places/" + id] = { ...p, status: "no", fresh: false, log: [...(p.log || []), { d: day(), t: "Объявление закрыто" }] }; closed++; } seen[id] = 1; continue; }
       const web = /^https:\/\//.test(j.web) ? T(j.web, 500) : "";
       if (seen[id] || p || (web && webs.has(olx(web)))) { seen[id] = 1; continue; }
-      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, posted, fit: fitOf(j.fit), kw: kwOf(j.kw), about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
+      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, posted, fit: fitOf(j.fit), cvt: cvtOf(j.cvt, D["cv/" + j.cv] ? j.cv : "salon"), kw: kwOf(j.kw), about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
       webs.add(olx(web)); seen[id] = 1; added++;
     }
     // Проверка мест из первого списка: закрылось объявление или появились слова из него
-    for (const [id, x] of Object.entries(f.old && typeof f.old === "object" ? f.old : {})) { const p = D["places/" + id]; if (p?.status !== "new") continue; if (/^\d{4}-\d\d-\d\d$/.test(x?.posted)) p.posted = x.posted; if (x?.closed === true) D["places/" + id] = { ...p, status: "no", fresh: false, log: [...(p.log || []), { d: day(), t: "Объявление закрыто" }] }; else if (Array.isArray(x?.kw)) D["places/" + id] = { ...p, kw: kwOf(x.kw) }; }
+    for (const [id, x] of Object.entries(f.old && typeof f.old === "object" ? f.old : {})) { const p = D["places/" + id]; if (p?.status !== "new") continue; if (/^\d{4}-\d\d-\d\d$/.test(x?.posted)) p.posted = x.posted; { const t = cvtOf(x?.cvt, p.cvt?.cv || p.cv); if (t) p.cvt = t; } if (x?.closed === true) D["places/" + id] = { ...p, status: "no", fresh: false, log: [...(p.log || []), { d: day(), t: "Объявление закрыто" }] }; else if (Array.isArray(x?.kw)) D["places/" + id] = { ...p, kw: kwOf(x.kw) }; }
     D["settings/feed"] = { seen, updated: T(f.updated, 10) }; try { keep(); } catch { } fire();
     if (added) dispatchEvent(new CustomEvent("jobs", { detail: added }));
   };

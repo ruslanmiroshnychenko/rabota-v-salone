@@ -34,7 +34,26 @@
         "praca od zaraz",
         "praca w soboty"
       ],
-      "posted": "2026-12-16"
+      "posted": "2026-12-16",
+      "cvt": {
+        "headline": "Młodsza fryzjerka / Asystentka w barber shopie",
+        "first": "exp",
+        "profile": "Fryzjerka po szkole branżowej, z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Chcę pracować jako **barberka** i rozwijać się w strzyżeniu męskim i pielęgnacji brody w zgranym zespole, od którego mogę się uczyć. Jestem komunikatywna, uśmiechnięta i dobrze czuję się w pracy z ludźmi.",
+        "exp": [
+          "Pracowałam z różnymi rodzajami włosów: myłam je, pielęgnowałam i stylizowałam{n}.",
+          "Wykonywałam podstawowe usługi fryzjerskie i asystowałam fryzjerom przy pozostałych.",
+          "Rozmawiałam z klientami o tym, czego potrzebują, i dobierałam kosmetyki do ich włosów.",
+          "Przygotowywałam stanowiska i narzędzia{z}, dbałam o ich dezynfekcję.",
+          "Pokazywałam klientom produkty salonu i wyjaśniałam, jak ich używać."
+        ],
+        "skills": [
+          "Włosy: mycie, pielęgnacja i stylizacja włosów, dobór kosmetyków do rodzaju włosów.",
+          "Kierunek rozwoju: strzyżenie męskie, pielęgnacja brody, techniki stylizacji, trendy fryzjerskie.",
+          "Kontakt z klientem: komunikatywność, rozpoznawanie potrzeb, pozytywne nastawienie.",
+          "Praca w zespole: asystowanie fryzjerom, przygotowanie stanowisk, zapał i chęć do nauki.",
+          "Higiena: dezynfekcja narzędzi, porządek na stanowisku, zasady BHP."
+        ]
+      }
     },
     {
       "added": "2026-12-22",
@@ -70,7 +89,25 @@
         "praca od zaraz",
         "praca w zespole"
       ],
-      "posted": "2026-12-19"
+      "posted": "2026-12-19",
+      "cvt": {
+        "headline": "Asystentka barbera / Młodsza fryzjerka",
+        "first": "skills",
+        "profile": "Mam **dyplom zawodowy fryzjera** i **3 lata praktyki** w salonie. Szukam pracy, w której pod okiem doświadczonych osób będę rozwijać się w strzyżeniu męskim oraz stylizacji i konturowaniu brody. W pracy stawiam na dokładność i dobre podejście do klienta.",
+        "exp": [
+          "Wykonywałam podstawowe usługi fryzjerskie, a przy pozostałych asystowałam fryzjerom.",
+          "Stylizowałam, myłam i pielęgnowałam włosy klientów{n}.",
+          "Starannie przygotowywałam stanowiska, narzędzia i kosmetyki do usług{z}.",
+          "Obsługiwałam klientów: rozpoznawałam ich potrzeby i doradzałam w pielęgnacji.",
+          "Dezynfekowałam narzędzia i utrzymywałam porządek zgodnie z zasadami higieny i BHP."
+        ],
+        "skills": [
+          "Mocne strony: dokładność, zaangażowanie, dobre podejście do klienta, komunikatywność, pozytywne nastawienie.",
+          "Fryzjerstwo: podstawowe usługi fryzjerskie, stylizacja, mycie i pielęgnacja włosów.",
+          "Chcę rozwijać: strzyżenie męskie, stylizacja i konturowanie brody.",
+          "Organizacja pracy: przygotowanie stanowiska, dezynfekcja narzędzi, higiena i BHP, praca w zespole."
+        ]
+      }
     },
     {
       "added": "2026-12-22",
@@ -109,7 +146,24 @@
         "praca w weekendy",
         "niepełny etat"
       ],
-      "posted": "2026-12-17"
+      "posted": "2026-12-17",
+      "cvt": {
+        "headline": "Recepcjonistka w salonie fryzjersko-kosmetycznym",
+        "first": "skills",
+        "profile": "Znam salon od środka: mam **dyplom zawodowy fryzjera** i **3 lata praktyki**, podczas których na co dzień obsługiwałam klientów. Chcę pracować jako **recepcjonistka**: witać gości, umawiać wizyty, przyjmować płatności i dbać o estetykę recepcji. Mówię po polsku, ukraińsku i rosyjsku.",
+        "exp": [
+          "Bezpośrednio obsługiwałam klientów salonu{n}: rozmawiałam z nimi i rozpoznawałam ich potrzeby.",
+          "Pomagałam klientom wybrać usługę lub produkt i wyjaśniałam ich zastosowanie.",
+          "Dbałam o porządek i estetykę stanowisk oraz całego salonu.",
+          "Kontrolowałam dostępność kosmetyków i uzupełniałam produkty.",
+          "Współpracowałam z fryzjerami: przygotowywałam stanowiska i narzędzia do usług."
+        ],
+        "skills": [
+          "Obsługa klienta: wysoka kultura osobista, komunikatywność, uprzejmość, pozytywne nastawienie.",
+          "Znajomość salonu: usługi fryzjerskie, pielęgnacja włosów, kosmetyki.",
+          "Organizacja pracy: dokładność, sumienność, porządek w recepcji, zaangażowanie."
+        ]
+      }
     },
     {
       "added": "2026-12-22",
@@ -134,7 +188,24 @@
         "obsługa klientów salonu",
         "czystość stanowiska pracy"
       ],
-      "posted": "2026-12-18"
+      "posted": "2026-12-18",
+      "cvt": {
+        "headline": "Fryzjerka z wykształceniem zawodowym",
+        "first": "edu",
+        "profile": "Ukończyłam szkołę branżową i mam **dyplom zawodowy** w zawodzie fryzjer. Przez **3 lata praktyki** w salonie obsługiwałam klientów i dbałam o czystość stanowiska pracy. Szukam pracy jako **fryzjerka** w Poznaniu, godziny mogę dopasować do potrzeb salonu.",
+        "exp": [
+          "Obsługiwałam klientów salonu: myłam, pielęgnowałam i stylizowałam włosy{n}.",
+          "Wykonywałam podstawowe usługi fryzjerskie.",
+          "Utrzymywałam czystość stanowiska pracy i dezynfekowałam narzędzia zgodnie z zasadami higieny i BHP.",
+          "Asystowałam fryzjerom i przygotowywałam stanowiska{z}.",
+          "Doradzałam klientom w doborze kosmetyków do rodzaju włosów."
+        ],
+        "skills": [
+          "Zawód: podstawowe usługi fryzjerskie, mycie, pielęgnacja i stylizacja włosów.",
+          "Obsługa klientów salonu: rozmowa, rozpoznawanie potrzeb, doradztwo.",
+          "Czystość stanowiska: porządek, dezynfekcja narzędzi, zasady higieny i BHP."
+        ]
+      }
     },
     {
       "added": "2026-12-22",
@@ -161,7 +232,24 @@
         "praca zmianowa",
         "pełny etat"
       ],
-      "posted": "2026-12-17"
+      "posted": "2026-12-17",
+      "cvt": {
+        "headline": "Fryzjerka po szkole branżowej",
+        "first": "edu",
+        "profile": "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką** w salonie. Szukam pracy na pełny etat w systemie zmianowym i mogę zacząć od zaraz. Jestem chętna do pracy, punktualna i gotowa dalej uczyć się zawodu.",
+        "exp": [
+          "Myłam, pielęgnowałam i stylizowałam włosy klientów{n}.",
+          "Wykonywałam podstawowe usługi fryzjerskie i pomagałam fryzjerom przy pozostałych.",
+          "Przygotowywałam do pracy stanowiska, narzędzia i kosmetyki{z}.",
+          "Dbałam o higienę: dezynfekowałam narzędzia i przestrzegałam zasad BHP.",
+          "Kontrolowałam zużycie kosmetyków i uzupełniałam zapasy."
+        ],
+        "skills": [
+          "Usługi: podstawowe usługi fryzjerskie, mycie, pielęgnacja i stylizacja włosów, dobór kosmetyków.",
+          "Higiena i BHP: dezynfekcja narzędzi, czystość stanowiska, właściwe przechowywanie produktów.",
+          "Podejście do pracy: zaangażowanie, punktualność, odpowiedzialność, praca w zespole."
+        ]
+      }
     },
     {
       "added": "2026-12-22",
@@ -195,7 +283,25 @@
         "obsługa klientów",
         "rozwój zawodowy"
       ],
-      "posted": "2026-12-15"
+      "posted": "2026-12-15",
+      "cvt": {
+        "headline": "Młodsza fryzjerka / Fryzjerka po szkole",
+        "first": "exp",
+        "profile": "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Dbam o jakość usług, estetykę stanowiska i dobre relacje z klientami, a na nowe techniki i trendy jestem otwarta. Szukam salonu, w którym zacznę u boku zespołu i będę rozwijać się zawodowo.",
+        "exp": [
+          "Budowałam dobry kontakt z klientami: słuchałam, rozpoznawałam ich potrzeby i proponowałam usługę lub produkt.",
+          "Myłam, pielęgnowałam i stylizowałam włosy{n}.",
+          "Wykonywałam podstawowe usługi fryzjerskie i wspierałam fryzjerów przy pozostałych.",
+          "Dobierałam kosmetyki do rodzaju włosów i wyjaśniałam, jak ich używać.",
+          "Dbałam o estetykę stanowiska, czystość narzędzi i porządek w salonie."
+        ],
+        "skills": [
+          "Umiejętności fryzjerskie: mycie, pielęgnacja i stylizacja włosów, podstawowe usługi, asystowanie fryzjerom.",
+          "Relacje z klientami: komunikatywność, rozpoznawanie potrzeb, doradztwo w pielęgnacji.",
+          "Jakość i estetyka: dokładność, porządek na stanowisku, higiena i BHP.",
+          "W zespole: odpowiedzialność, punktualność, zaangażowanie, chęć rozwoju."
+        ]
+      }
     },
     {
       "added": "2026-12-22",
@@ -232,21 +338,294 @@
         "praca od zaraz",
         "pełny etat"
       ],
-      "posted": "2026-12-21"
+      "posted": "2026-12-21",
+      "cvt": {
+        "headline": "Sprzedawczyni / Doradczyni klienta",
+        "first": "skills",
+        "profile": "Lubię kontakt z ludźmi i swobodnie rozmawiam z klientami. Podczas **3-letniej praktyki w salonie** doradzałam w wyborze kosmetyków i prezentowałam produkty. Chcę tak samo pomagać w wyborze perfum i uczyć się sprzedaży. Mówię po polsku, ukraińsku i rosyjsku.",
+        "exp": [
+          "Doradzałam klientom w wyborze kosmetyków po rozmowie o ich potrzebach{n}.",
+          "Prezentowałam produkty i wyjaśniałam ich zastosowanie.",
+          "Proponowałam produkty uzupełniające do tych, które wybrał klient.",
+          "Dbałam o estetykę miejsca pracy, uzupełniałam produkty i kontrolowałam ich dostępność.",
+          "Budowałam dobre relacje z klientami salonu."
+        ],
+        "skills": [
+          "Doradztwo i sprzedaż: obsługa klienta, rozpoznawanie potrzeb, prezentacja produktów, proponowanie produktów uzupełniających.",
+          "Stoisko: dbanie o ekspozycję, uzupełnianie towaru, porządek.",
+          "Mocne strony: komunikatywność, pozytywne nastawienie, odpowiedzialność, zaangażowanie, chęć do nauki."
+        ]
+      }
     }
   ],
   "old": {
     "taczaka-20": {
-      "posted": "2026-12-16"
+      "posted": "2026-12-16",
+      "cvt": {
+        "headline": "Młodsza fryzjerka / Asystentka w salonie koloryzacji",
+        "first": "skills",
+        "profile": "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Chcę rozwijać się w koloryzacji, blondach i strzyżeniu w salonie, który łączy je z profesjonalną pielęgnacją włosów. Mogę zacząć jako asystentka i krok po kroku przejmować kolejne usługi.",
+        "exp": [
+          "Pielęgnowałam włosy klientów: myłam je, dobierałam kosmetyki do ich rodzaju i stylizowałam{n}.",
+          "Asystowałam fryzjerom i wykonywałam podstawowe usługi fryzjerskie.",
+          "Przygotowywałam stanowiska, narzędzia i produkty do usług{z}.",
+          "Rozmawiałam z klientami i wyjaśniałam, jak stosować polecane kosmetyki.",
+          "Dbałam o dokładność, higienę narzędzi i porządek na stanowisku."
+        ],
+        "skills": [
+          "Pielęgnacja włosów: mycie, dobór kosmetyków do rodzaju włosów, stylizacja.",
+          "Kierunek rozwoju: koloryzacja, blondy, strzyżenie.",
+          "Podejście do klienta: życzliwość, rozpoznawanie potrzeb, doradztwo.",
+          "W pracy: zaangażowanie, dokładność, chęć nauki i rozwoju zawodowego."
+        ]
+      }
     },
     "fale-loki-koki": {
-      "posted": "2026-12-18"
+      "posted": "2026-12-18",
+      "cvt": {
+        "headline": "Konsultantka ds. sprzedaży produktów fryzjerskich",
+        "first": "skills",
+        "profile": "Jestem fryzjerką z **dyplomem zawodowym**, więc produkty fryzjerskie znam z codziennej pracy. Przez **3 lata praktyki w salonie** doradzałam klientom w doborze kosmetyków. Chcę połączyć wiedzę o włosach ze sprzedażą i stale ją poszerzać. Mówię po polsku, ukraińsku i rosyjsku.",
+        "exp": [
+          "Doradzałam klientom w doborze produktów do rodzaju włosów{n}.",
+          "Prezentowałam kosmetyki, wyjaśniałam ich zastosowanie i proponowałam produkty uzupełniające.",
+          "Pracowałam na kosmetykach do pielęgnacji i stylizacji, dlatego wiem, jak je stosować.",
+          "Kontrolowałam dostępność produktów, uzupełniałam je i właściwie przechowywałam.",
+          "Dbałam o estetyczny wygląd salonu i stanowisk."
+        ],
+        "skills": [
+          "Obsługa klienta i sprzedaż: doradztwo w doborze produktów, prezentacja, proponowanie produktów uzupełniających.",
+          "Wiedza o włosach: rodzaje włosów, pielęgnacja, stylizacja, kosmetyki fryzjerskie.",
+          "Sklep: estetyczny wygląd, ekspozycja, uzupełnianie towaru.",
+          "Mocne strony: sumienność, zaangażowanie, komunikatywność, praca w zespole, chęć zdobywania wiedzy."
+        ]
+      }
     },
     "drop-hair": {
-      "posted": "2026-12-18"
+      "posted": "2026-12-18",
+      "cvt": {
+        "headline": "Asystentka fryzjera / Młodsza fryzjerka",
+        "first": "exp",
+        "profile": "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką**, gotowa wesprzeć zespół salonu jako **asystentka**. Chcę rozwijać się w nowoczesnej koloryzacji, modelowaniu i strzyżeniu pod okiem doświadczonych specjalistów. Cenię dokładność, odpowiedzialność i wysoką kulturę osobistą.",
+        "exp": [
+          "Asystowałam fryzjerom przy usługach i wykonywałam podstawowe usługi fryzjerskie.",
+          "Myłam, pielęgnowałam i stylizowałam włosy{n}.",
+          "Dobierałam pielęgnację do rodzaju włosów i potrzeb klienta.",
+          "Przygotowywałam stanowiska, narzędzia i kosmetyki{z}.",
+          "Dezynfekowałam narzędzia i dbałam o porządek zgodnie z zasadami higieny i BHP."
+        ],
+        "skills": [
+          "Wsparcie fryzjerów: asystowanie przy usługach, przygotowanie stanowiska, narzędzi i produktów.",
+          "Włosy: mycie, pielęgnacja i stylizacja włosów, dobór pielęgnacji do potrzeb klienta.",
+          "Kierunek rozwoju: koloryzacja, refleksy, balejaż, modelowanie, strzyżenie damskie i męskie.",
+          "Relacje z klientami: wysoka kultura osobista, komunikatywność, doradztwo.",
+          "Jakość: dokładność, odpowiedzialność, higiena i BHP."
+        ]
+      }
     },
     "olx-nachinayushchiy": {
-      "posted": "2026-12-21"
+      "posted": "2026-12-21",
+      "cvt": {
+        "headline": "Fryzjerka początkująca",
+        "first": "exp",
+        "profile": "Początkująca fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Szukam miejsca ze szkoleniem i opieką mentora, w którym rozwinę się w koloryzacji i będę pracować coraz bardziej samodzielnie. Z klientami rozmawiam po polsku, ukraińsku i rosyjsku.",
+        "exp": [
+          "Wykonywałam podstawowe usługi fryzjerskie i asystowałam doświadczonym fryzjerom.",
+          "Myłam, pielęgnowałam i stylizowałam włosy klientów{n}.",
+          "Przygotowywałam stanowiska, narzędzia i kosmetyki potrzebne do usług{z}.",
+          "Obsługiwałam klientów i pomagałam dobrać kosmetyki do rodzaju włosów.",
+          "Dezynfekowałam narzędzia i dbałam o porządek w salonie."
+        ],
+        "skills": [
+          "Podstawy zawodu: mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie.",
+          "Kierunek rozwoju: koloryzacja.",
+          "Obsługa klienta: rozmowa, rozpoznawanie potrzeb, doradztwo.",
+          "Nastawienie: chęć do nauki, praca w zespole, elastyczna dyspozycyjność."
+        ]
+      }
+    },
+    "jld-posnania": {
+      "cvt": {
+        "headline": "Pomoc fryzjerska",
+        "first": "exp",
+        "profile": "Pracę pomocy fryzjerskiej znam z **3-letniej praktyki w salonie**: asystowałam fryzjerom, przygotowywałam stanowiska i dbałam o porządek. Mam **dyplom zawodowy** w zawodzie fryzjer. Chcę na co dzień wspierać zespół i uczyć się od doświadczonych fryzjerów.",
+        "exp": [
+          "Asystowałam fryzjerom podczas usług i wykonywałam podstawowe usługi fryzjerskie.",
+          "Przygotowywałam stanowiska, narzędzia i kosmetyki{z}.",
+          "Myłam włosy klientom, pielęgnowałam je i stylizowałam{n}.",
+          "Dbałam o porządek w salonie i dezynfekowałam narzędzia zgodnie z zasadami higieny i BHP.",
+          "Kontrolowałam zużycie kosmetyków i uzupełniałam produkty.",
+          "Obsługiwałam klientów i wyjaśniałam zastosowanie kosmetyków."
+        ],
+        "skills": [
+          "Wsparcie zespołu: asystowanie fryzjerom, przygotowanie stanowiska, uzupełnianie kosmetyków.",
+          "Włosy: mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie.",
+          "Porządek i higiena: czystość salonu, dezynfekcja narzędzi, zasady BHP.",
+          "Obsługa klienta: uprzejmość, rozmowa, pomoc w wyborze kosmetyków.",
+          "W zespole: chęć do nauki, punktualność, współpraca."
+        ]
+      }
+    },
+    "jld-solidarnosci": {
+      "cvt": {
+        "headline": "Pomoc fryzjerska",
+        "first": "exp",
+        "profile": "Pracę pomocy fryzjerskiej znam z **3-letniej praktyki w salonie**: asystowałam fryzjerom, przygotowywałam stanowiska i dbałam o porządek. Mam **dyplom zawodowy** w zawodzie fryzjer. Chcę na co dzień wspierać zespół i uczyć się od doświadczonych fryzjerów.",
+        "exp": [
+          "Asystowałam fryzjerom podczas usług i wykonywałam podstawowe usługi fryzjerskie.",
+          "Przygotowywałam stanowiska, narzędzia i kosmetyki{z}.",
+          "Myłam włosy klientom, pielęgnowałam je i stylizowałam{n}.",
+          "Dbałam o porządek w salonie i dezynfekowałam narzędzia zgodnie z zasadami higieny i BHP.",
+          "Kontrolowałam zużycie kosmetyków i uzupełniałam produkty.",
+          "Obsługiwałam klientów i wyjaśniałam zastosowanie kosmetyków."
+        ],
+        "skills": [
+          "Wsparcie zespołu: asystowanie fryzjerom, przygotowanie stanowiska, uzupełnianie kosmetyków.",
+          "Włosy: mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie.",
+          "Porządek i higiena: czystość salonu, dezynfekcja narzędzi, zasady BHP.",
+          "Obsługa klienta: uprzejmość, rozmowa, pomoc w wyborze kosmetyków.",
+          "W zespole: chęć do nauki, punktualność, współpraca."
+        ]
+      }
+    },
+    "le-grand-salon": {
+      "cvt": {
+        "headline": "Asystentka fryzjera / Junior w salonie",
+        "first": "exp",
+        "profile": "Fryzjerka z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Chcę dołączyć do zespołu jako **asystentka** i z czasem zostać młodszą stylistką. Mogę od razu przejąć przygotowanie stanowisk, mycie i pielęgnację włosów oraz opiekę nad klientem przed usługą.",
+        "exp": [
+          "Asystowałam fryzjerom podczas usług i wykonywałam podstawowe usługi fryzjerskie.",
+          "Myłam, pielęgnowałam i stylizowałam włosy klientów{n}.",
+          "Przygotowywałam stanowiska, narzędzia i kosmetyki{z}.",
+          "Rozmawiałam z klientami, rozpoznawałam ich potrzeby i dobierałam kosmetyki do rodzaju włosów.",
+          "Dbałam o estetykę salonu, higienę narzędzi i zasady BHP."
+        ],
+        "skills": [
+          "Asysta: przygotowanie stanowiska, narzędzi i produktów, wsparcie fryzjera podczas usługi.",
+          "Pielęgnacja: mycie i stylizacja włosów, dobór kosmetyków do rodzaju włosów.",
+          "Opieka nad klientem: uprzejmość, rozmowa, rozpoznawanie potrzeb.",
+          "Rozwój: chęć do nauki, dokładność, praca w zespole."
+        ]
+      }
+    },
+    "haircut-express": {
+      "cvt": {
+        "headline": "Młodsza fryzjerka",
+        "first": "skills",
+        "profile": "Fryzjerka po szkole branżowej, z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Odpowiada mi salon, do którego klienci przychodzą bez zapisu i w którym liczy się sprawna organizacja. Chcę rozwijać się w strzyżeniu i pracować coraz bardziej samodzielnie.",
+        "exp": [
+          "Wykonywałam podstawowe usługi fryzjerskie i asystowałam fryzjerom przy pozostałych.",
+          "Sprawnie przygotowywałam stanowiska i narzędzia do kolejnych usług{z}.",
+          "Myłam, pielęgnowałam i stylizowałam włosy klientów{n}.",
+          "Po usługach dezynfekowałam narzędzia i porządkowałam stanowisko zgodnie z zasadami higieny i BHP.",
+          "Obsługiwałam klientów i pomagałam wybrać usługę lub produkt."
+        ],
+        "skills": [
+          "Sprawna praca: przygotowanie stanowiska, porządek, dobra organizacja, punktualność.",
+          "Usługi fryzjerskie: podstawowe usługi, mycie, pielęgnacja i stylizacja włosów.",
+          "Kierunek rozwoju: strzyżenie damskie i męskie.",
+          "Kontakt z klientem: komunikatywność, uprzejmość, rozpoznawanie potrzeb."
+        ]
+      }
+    },
+    "hair-club": {
+      "cvt": {
+        "headline": "Asystentka fryzjera",
+        "first": "skills",
+        "profile": "Szukam pracy jako **asystentka fryzjera** w salonie, w którym ważna jest koloryzacja i pielęgnacja włosów. Mam **dyplom zawodowy** i **3 lata praktyki**: znam przygotowanie do usług, mycie, pielęgnację i dobór kosmetyków. Chcę uczyć się koloryzacji, pomagając doświadczonym fryzjerom.",
+        "exp": [
+          "Pielęgnowałam włosy klientów: myłam je i dobierałam kosmetyki do ich rodzaju{n}.",
+          "Asystowałam fryzjerom i przygotowywałam produkty, narzędzia i stanowiska{z}.",
+          "Stylizowałam włosy i wykonywałam podstawowe usługi fryzjerskie.",
+          "Wyjaśniałam klientom, jak stosować kosmetyki.",
+          "Pilnowałam zużycia kosmetyków, uzupełniałam je i właściwie przechowywałam."
+        ],
+        "skills": [
+          "Pielęgnacja: mycie włosów, dobór kosmetyków, doradztwo klientom.",
+          "Asysta przy usługach: stanowisko, narzędzia, produkty, dezynfekcja.",
+          "Kierunek rozwoju: koloryzacja.",
+          "W pracy: dokładność, spokój, chęć do nauki."
+        ]
+      }
+    },
+    "tirtin": {
+      "cvt": {
+        "headline": "Asystentka fryzjera w salonie damsko-męskim",
+        "first": "exp",
+        "profile": "Jestem fryzjerką z **dyplomem zawodowym** i **3-letnią praktyką w salonie**. Chętnie pomogę w salonie, do którego przychodzą kobiety, mężczyźni i dzieci: dobrze rozmawiam z klientami i dbam, żeby wszystko było gotowe na czas. Chcę rozwijać się w strzyżeniu.",
+        "exp": [
+          "Obsługiwałam klientów salonu: rozmawiałam z nimi i rozpoznawałam ich potrzeby{n}.",
+          "Myłam, pielęgnowałam i stylizowałam włosy.",
+          "Asystowałam fryzjerom i wykonywałam podstawowe usługi fryzjerskie.",
+          "Przygotowywałam stanowiska i narzędzia{z}, dbałam o ich dezynfekcję.",
+          "Utrzymywałam porządek w salonie i uzupełniałam kosmetyki."
+        ],
+        "skills": [
+          "Obsługa klienta: uprzejmość, cierpliwa rozmowa, pomoc w wyborze usługi lub produktu.",
+          "Pomoc fryzjerom: mycie i stylizacja włosów, przygotowanie stanowisk.",
+          "Porządek: higiena narzędzi, czystość salonu, zasady BHP.",
+          "Kierunek rozwoju: strzyżenie damskie, strzyżenie męskie, strzyżenie dziecięce."
+        ]
+      }
+    },
+    "bauhaus": {
+      "cvt": {
+        "headline": "Asystentka / Fryzjerka junior",
+        "first": "exp",
+        "profile": "Szukam miejsca **juniora** w salonie. Mam **dyplom zawodowy fryzjera** i **3 lata praktyki**, dlatego podstawy zawodu i rytm pracy salonu już znam. Chcę asystować doświadczonym fryzjerom, uczyć się ich technik i stopniowo obsługiwać własnych klientów.",
+        "exp": [
+          "Wykonywałam podstawowe usługi fryzjerskie, przy pozostałych asystowałam.",
+          "Myłam, pielęgnowałam i stylizowałam włosy klientów{n}.",
+          "Przygotowywałam stanowiska, narzędzia i kosmetyki{z}.",
+          "Dobierałam kosmetyki do rodzaju włosów i wyjaśniałam ich zastosowanie.",
+          "Dezynfekowałam narzędzia i dbałam o porządek zgodnie z zasadami higieny i BHP."
+        ],
+        "skills": [
+          "Podstawy zawodu: mycie, pielęgnacja i stylizacja włosów, podstawowe usługi fryzjerskie.",
+          "Asysta: przygotowanie stanowiska i narzędzi, wsparcie fryzjera.",
+          "Kierunek rozwoju: strzyżenie, koloryzacja.",
+          "Postawa: chęć do nauki, zaangażowanie, praca w zespole."
+        ]
+      }
+    },
+    "fryzomania": {
+      "cvt": {
+        "headline": "Sprzedawczyni w sklepie fryzjerskim",
+        "first": "skills",
+        "profile": "Jako fryzjerka z **dyplomem zawodowym** rozumiem, czego szukają klienci sklepu fryzjerskiego. Przez **3 lata praktyki w salonie** pracowałam na kosmetykach, dobierałam je do rodzaju włosów i pilnowałam zapasów. Mówię po polsku, ukraińsku i rosyjsku.",
+        "exp": [
+          "Dobierałam kosmetyki do rodzaju włosów i doradzałam klientom w pielęgnacji{n}.",
+          "Kontrolowałam zużycie i dostępność produktów, uzupełniałam je i przechowywałam.",
+          "Wyjaśniałam zastosowanie produktów i proponowałam uzupełniające.",
+          "Przygotowywałam narzędzia i kosmetyki do usług, dlatego znam ich przeznaczenie.",
+          "Dbałam o porządek i estetykę salonu."
+        ],
+        "skills": [
+          "Produkty fryzjerskie: kosmetyki do pielęgnacji i stylizacji, narzędzia używane w salonie.",
+          "Obsługa klienta: doradztwo, rozpoznawanie potrzeb, prezentacja produktów.",
+          "Towar: uzupełnianie, kontrola dostępności, porządek na półkach."
+        ]
+      }
+    },
+    "eurokos": {
+      "cvt": {
+        "headline": "Sprzedawczyni / Obsługa klienta",
+        "first": "exp",
+        "profile": "Mam **dyplom zawodowy fryzjera** i **3 lata praktyki w salonie**, więc znam potrzeby salonów kosmetycznych i fryzjerskich od strony klienta. Chcę pracować w **obsłudze klienta i zamówień**: doradzać, pilnować towaru i porządku. Mówię po polsku, ukraińsku i rosyjsku.",
+        "exp": [
+          "Kontrolowałam zużycie i dostępność kosmetyków w salonie i uzupełniałam produkty.",
+          "Rozmawiałam z klientami, rozpoznawałam ich potrzeby i pomagałam wybrać produkt{n}.",
+          "Prezentowałam produkty i wyjaśniałam ich zastosowanie.",
+          "Właściwie przechowywałam kosmetyki i dbałam o porządek.",
+          "Pracowałam na produktach do mycia, pielęgnacji i stylizacji włosów."
+        ],
+        "skills": [
+          "Obsługa klienta: rozmowa, doradztwo, kultura osobista, trzy języki na co dzień.",
+          "Towar: kontrola stanu, uzupełnianie, przechowywanie.",
+          "Znajomość branży: kosmetyki do włosów, potrzeby salonu fryzjerskiego.",
+          "Mocne strony: dokładność, organizacja, odpowiedzialność."
+        ]
+      }
     }
   }
 }

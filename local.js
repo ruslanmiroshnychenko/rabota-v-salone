@@ -51,10 +51,12 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
     for (const j of f.jobs.slice(0, 200)) {
       const id = T(j?.id, 80); if (!/^[a-z0-9][a-z0-9-]*$/.test(id) || !T(j.name)) continue;
       const p = D["places/" + id];
+      const until = /^\d{4}-\d\d-\d\d$/.test(j.until) ? j.until : "";
+      if (p && until && p.until !== until && p.status === "new") D["places/" + id] = { ...p, until };
       if (j.closed === true) { if (p?.status === "new") { D["places/" + id] = { ...p, status: "no", fresh: false, log: [...(p.log || []), { d: day(), t: "Объявление закрыто" }] }; closed++; } seen[id] = 1; continue; }
       const web = /^https:\/\//.test(j.web) ? T(j.web, 500) : "";
       if (seen[id] || p || (web && webs.has(olx(web)))) { seen[id] = 1; continue; }
-      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
+      D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
       webs.add(olx(web)); seen[id] = 1; added++;
     }
     D["settings/feed"] = { seen, updated: T(f.updated, 10) }; try { keep(); } catch { } fire();
@@ -72,7 +74,7 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
   });
   window.HOST = {
     canShare: () => { try { return !!navigator.canShare?.({ files: [file("a.pdf", "x")] }); } catch { return false; } },
-    share: (name, blob, title, text) => navigator.share({ files: [file(name, blob)], title, text }),
+    share: (name, blob, title, text, extra = []) => { const files = [file(name, blob), ...extra]; return navigator.share({ files: extra.length && !navigator.canShare({ files }) ? files.slice(0, 1) : files, title, text }); },
     updated: () => D?.["settings/feed"]?.updated || "",
     backup: () => JSON.stringify(D),
     restore: async f => { const x = JSON.parse(await f.text()); if (!valid(x)) throw 0; D = x; keep(); fire(); }

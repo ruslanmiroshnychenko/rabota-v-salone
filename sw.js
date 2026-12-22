@@ -1,5 +1,5 @@
 // Сначала сеть, без сети — сохранённая копия. Работает и в метро.
-const C = "salon-v2", F = ["./", "index.html", "local.js", "content.js", "app.js", "fonts.js", "pdfmake.min.js", "data.enc.json", "golos.woff2", "unbounded.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const C = "salon-v3", F = ["./", "index.html", "local.js", "content.js", "app.js", "fonts.js", "pdfmake.min.js", "data.enc.json", "golos.woff2", "unbounded.woff2", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

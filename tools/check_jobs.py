@@ -1,6 +1,6 @@
 """Проверка jobs.json перед отправкой: python3 tools/check_jobs.py"""
 import json, re, sys
-KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed"}
+KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed", "until"}
 MAX = {"name": 120, "role": 120, "area": 60, "address": 200, "phone": 40, "email": 120, "web": 500, "pay": 80, "contract": 100, "about": 700, "src": 120}
 bad = []
 f = json.load(open("jobs.json", encoding="utf-8"))
@@ -25,6 +25,7 @@ for n, j in enumerate(f.get("jobs", [])):
     if j.get("cv") not in ("salon", "recepcja", "kosmetyki", "odziez"): e("cv")
     if j.get("tpl") not in ("ogloszenie", "zapytanie", "sklep", "rosyjski"): e("tpl")
     if j.get("prio") not in (1, 2, 3): e("prio 1–3")
+    if j.get("until") and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(j["until"])): e("until: дата ГГГГ-ММ-ДД или пусто")
     if "closed" in j and not isinstance(j["closed"], bool): e("closed: true или false")
 print("\n".join(bad) if bad else f"OK, вакансий: {len(ids)}")
 sys.exit(bool(bad))

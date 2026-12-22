@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Работа в салоне</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101012" media="(prefers-color-scheme:dark)"><meta name="apple-mobile-web-app-title" content="Работа">
-<link rel="manifest" href="manifest.webmanifest?v=15"><link rel="apple-touch-icon" href="icon-180.png?v=10"><link rel="icon" href="icon-192.png?v=10">
+<link rel="manifest" href="manifest.webmanifest?v=16"><link rel="apple-touch-icon" href="icon-180.png?v=10"><link rel="icon" href="icon-192.png?v=10">
 <style>
 /* Нейтральный фон, белые карточки, один акцент: бирюза из CV. Три размера текста: 30, 17, 14. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f5,#101012);--card:light-dark(#fff,#1b1b1e);--ink:light-dark(#18181b,#f2f2f3);--mut:light-dark(#67676f,#a0a0a8);--line:light-dark(#e6e6e9,#2c2c31);--fill:light-dark(#ececef,#29292e);--acc:light-dark(#1f766d,#5cc4b6);--btn:light-dark(#1f766d,#277f73);--onacc:#fff;--tint:light-dark(#e6f1ef,#1b302d);--warn:light-dark(#a34a08,#f0a862);--bad:light-dark(#b3261e,#ff8a80);--dock:64px;--ease:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.4,.64,1);--sh:light-dark(0 1px 2px #1212170a,0 0 0 #0000)}
@@ -15,7 +15,7 @@ html,body{height:100%}
 body{margin:0;padding-top:env(safe-area-inset-top,0);background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:hidden}
 h1,h2,h3,p{margin:0}
 h1{font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.022em;text-wrap:pretty;overflow-wrap:anywhere}
-h2{font-size:17px;font-weight:600;line-height:1.3}h3{font-size:17px;font-weight:500;line-height:1.3}
+h2{font-size:17px;font-weight:600;line-height:1.3}h3{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
 a{color:var(--acc)}small,.mut{color:var(--mut);font-size:14px;line-height:1.4}.warn{color:var(--warn)!important}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -31,12 +31,12 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes popin{from{transform:scale(.6)}}
 .tick path{stroke-dasharray:1;animation:draw .38s .06s var(--ease) backwards}
-.in{max-width:620px;margin:auto;padding:14px 16px calc(32px + var(--dock));display:grid;gap:24px}
+.in{max-width:620px;margin:auto;padding:14px 16px calc(32px + var(--dock));display:grid;gap:26px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
 .top>div>.mut{margin-top:2px}
 .stack{display:grid;gap:12px}.tight{gap:4px}
 .wrap{display:flex;flex-wrap:wrap;gap:10px}.wrap>.btn{flex:1 1 auto}
-.sect{display:grid;gap:10px}.sect>h2{padding-inline:4px}
+.sect{display:grid;gap:12px}.sect>h2{padding-inline:4px;font-size:20px;font-weight:700;letter-spacing:-.015em}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 18px;border-radius:14px;border:0;background:var(--fill);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;text-align:center;line-height:1.2;transition:transform .35s var(--pop),opacity .2s,background .2s}
 .btn:active{transform:scale(.96);opacity:.9;transition-duration:.08s}.btn.main{background:var(--btn);color:var(--onacc)}.btn.full{width:100%}.btn.pill{min-height:44px;border-radius:22px;padding:8px 16px 8px 12px;flex:none}
@@ -106,6 +106,13 @@ ul.pl{margin:0;padding-inline-start:20px;display:grid;gap:4px}ul.pl li::marker{c
 
 .paper.hv .hl{color:#111;font-weight:400}.paper.hv{border-top:1px solid var(--line);color:#111;font-family:Roboto,Arial,sans-serif}.hv .hd{justify-content:center;text-align:center}.hv.ph .hd{justify-content:space-between;text-align:start}.hv h3{color:#111;font-weight:700;border-color:#111;padding-bottom:2px}.hv p+p{margin-top:3px}.hv li::marker{color:#111}.hv .dt{display:flex;justify-content:space-between;gap:12px}.hv .dt span{white-space:nowrap}.hv ul{margin-top:4px}
 .many{gap:8px}
+.tile{width:40px;height:40px;border-radius:12px;background:var(--fill);color:var(--mut);display:grid;place-items:center;flex:none;font-style:normal}.tile svg.i{width:21px;height:21px;color:inherit;stroke-width:1.6}.tile.on{background:var(--tint)}
+.tile.big,.tile.xl{background:var(--tint);color:var(--acc)}.tile.big{width:52px;height:52px;border-radius:15px}.tile.big svg.i{width:27px;height:27px}.btn.round{width:44px;height:44px;min-height:44px;padding:0;border-radius:22px;flex:none}.top h1{font-size:28px}.line p{font-size:16px}.tile.xl{width:68px;height:68px;border-radius:20px}.tile.xl svg.i{width:34px;height:34px;stroke-width:1.4}
+.hh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}.hero .hh h2{margin-block:2px 3px;font-size:21px}
+.who,.empty{display:grid;justify-items:center;text-align:center;gap:6px;padding-top:4px}.who .tile,.empty .tile{margin-bottom:8px}.who h1{font-size:27px}.empty{padding:44px 24px 20px}.empty h2{font-size:22px;font-weight:700}
+.qa{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,76px);justify-content:center;gap:2px}.qa a{display:grid;justify-items:center;gap:7px;font-size:12.500px;color:var(--mut);text-decoration:none;white-space:nowrap}.qa i{width:50px;height:50px;border-radius:25px;background:var(--card);color:var(--acc);display:grid;place-items:center;box-shadow:var(--sh);transition:transform .35s var(--pop)}.qa a:active i{transform:scale(.9)}
+.body{font-size:16px;line-height:1.5}dl+.body{border-top:1px solid var(--line);padding-top:14px}
+.way{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:18px 8px;position:relative}.way .stp{background:none;border:0;padding:0 4px;color:inherit;text-decoration:none;display:grid;justify-items:center;align-content:start;gap:9px;font-size:13px;line-height:1.25;text-align:center;position:relative}.way .stp+.stp::before{content:"";position:absolute;top:17px;right:calc(50% + 25px);width:calc(100% - 50px);height:2px;border-radius:1px;background:var(--line)}.way .stp.ok+.stp::before{background:var(--btn)}.way .stp>b{width:34px;height:34px;border-radius:17px;font-size:15px}.way .stp b svg.i{width:18px;height:18px}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
 .flush{margin-inline:-16px;display:grid}.flush>*+*{border-top:1px solid var(--line)}.btn.bad{color:var(--bad)}
 .tip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.tip>.r{padding-inline-end:4px}.tip>.r .ch{display:none}.tip>.lnk{padding:12px 16px;border:0!important;color:var(--mut)}.tip>.lnk svg{width:18px;height:18px}.tip>.r>.i{color:var(--acc)}
@@ -134,9 +141,9 @@ nav button{background:none;border:0;min-height:58px;font-size:12px;font-weight:5
   <button data-a="tab" data-v="talk"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 5h13A1.5 1.5 0 0120 6.500V15a1.500 1.500 0 01-1.500 1.500H11L6.500 20v-3.500h-1A1.500 1.500 0 014 15V6.500A1.500 1.500 0 015.500 5z"/></svg>Разговор</button>
 </div></nav></div>
 <div id="toast" role="status" hidden></div>
-<script src="local.js?v=15"></script>
-<script src="content.js?v=15"></script>
-<script src="cvgen.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="local.js?v=16"></script>
+<script src="content.js?v=16"></script>
+<script src="cvgen.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

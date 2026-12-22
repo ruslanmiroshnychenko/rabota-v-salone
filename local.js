@@ -1,15 +1,23 @@
 // Замена платформы Claude для своего хостинга: данные лежат в телефоне, PDF уходит через меню «Поделиться».
-window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
+window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js?v=1";
 {
   const KEY = "salon-tracker-v1", L = new Set();
   let D = null; try { D = JSON.parse(localStorage.getItem(KEY)); } catch { }
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) { throw { code: "quota_exceeded", message: String(e) }; } };
+  // Фото лежат отдельными записями: отметка в списке не переписывает мегабайты
+  const PH = KEY + ":", kept = new Map(); if (D) for (const k of Object.keys(localStorage)) if (k.startsWith(PH)) try { D[k.slice(PH.length)] = JSON.parse(localStorage.getItem(k)); kept.set(k.slice(PH.length), D[k.slice(PH.length)]); } catch { }
+  const keep = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(Object.entries(D).filter(([k]) => !k.startsWith("photo/")))));
+      for (const k of kept.keys()) if (!D[k]) { localStorage.removeItem(PH + k); kept.delete(k); }
+      for (const k in D) if (k.startsWith("photo/") && kept.get(k) !== D[k]) { localStorage.setItem(PH + k, JSON.stringify(D[k])); kept.set(k, D[k]); }
+    } catch (e) { throw { code: "quota_exceeded", message: String(e) }; }
+  };
   const fire = () => L.forEach(f => setTimeout(f, 0));
   const snap = (id, d) => ({ id, exists: !!d, data: () => d && structuredClone(d), metadata: { fromCache: false } });
   const listen = f => { L.add(f); setTimeout(f, 0); return () => L.delete(f); };
   const doc = p => ({
     id: p.split("/").pop(), path: p,
-    async set(x) { D[p] = structuredClone(x); keep(); fire(); },
+    async set(x) { const was = D[p]; D[p] = structuredClone(x); try { keep(); } catch (e) { if (was) D[p] = was; else delete D[p]; try { keep(); } catch { } throw e; } fire(); },
     async update(x) { if (!D[p]) throw { code: "invalid_argument" }; Object.assign(D[p], structuredClone(x)); keep(); fire(); },
     async delete() { delete D[p]; keep(); fire(); },
     onSnapshot: n => listen(() => n(snap(p.split("/").pop(), D[p])))
@@ -28,7 +36,7 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
   const gate = () => new Promise(done => {
     document.querySelector("nav").hidden = true;
     document.getElementById("boot").textContent = "Твой список салонов и готовые резюме.";
-    document.getElementById("boot").parentElement.insertAdjacentHTML("afterbegin", `<img class="logo" src="icon-192.png?v=14" alt="">`);
+    document.getElementById("boot").parentElement.insertAdjacentHTML("afterbegin", `<img class="logo" src="icon-192.png?v=10" alt="">`);
     const box = document.createElement("div"); box.className = "in";
     box.innerHTML = (standalone ? "" : `<div class="card stack"><h2>Сначала поставь на экран</h2><p><b>iPhone:</b> открой в Safari, нажми «Поделиться», потом «На экран Домой».</p><p><b>Android:</b> в Chrome открой меню с тремя точками, потом «Установить приложение».</p><p class="mut">Дальше открывай с иконки и вводи код уже там.</p></div>`) +
       `<form class="card stack"><label><span>Код доступа</span><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label><button class="btn main full">Открыть</button><p id="cmsg" role="status" class="mut"></p></form><label class="lnk pick" style="justify-content:center">Загрузить из сохранённой копии<input type="file" id="gfile" accept=".json,application/json"></label>`;
@@ -64,6 +72,8 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
       D["places/" + id] = { name: T(j.name, 120), role: T(j.role, 120), group: ["salon", "shop", "retail", "pup"].includes(j.group) ? j.group : "salon", area: T(j.area, 60), address: T(j.address), phone: T(j.phone, 40), email: /^[^\s@]+@[^\s@]+$/.test(j.email) ? T(j.email, 120) : "", web, insta: "", pay: T(j.pay, 80), contract: T(j.contract, 100), until, fit: fitOf(j.fit), kw: kwOf(j.kw), about: T(j.about, 700), src: T(j.src, 120), cv: D["cv/" + j.cv] ? j.cv : "salon", tpl: ["ogloszenie", "zapytanie", "sklep", "rosyjski"].includes(j.tpl) ? j.tpl : "ogloszenie", prio: Number(j.prio) || 2, status: "new", sent: "", next: "", meet: "", notes: "", fresh: true, created: day(), checked: /^\d{4}-\d\d-\d\d$/.test(j.added) ? j.added : day(), log: [{ d: day(), t: "Пришло из ежедневного поиска" }] };
       webs.add(olx(web)); seen[id] = 1; added++;
     }
+    // Проверка мест из первого списка: закрылось объявление или появились слова из него
+    for (const [id, x] of Object.entries(f.old && typeof f.old === "object" ? f.old : {})) { const p = D["places/" + id]; if (p?.status !== "new") continue; if (x?.closed === true) D["places/" + id] = { ...p, status: "no", fresh: false, log: [...(p.log || []), { d: day(), t: "Объявление закрыто" }] }; else if (Array.isArray(x?.kw)) D["places/" + id] = { ...p, kw: kwOf(x.kw) }; }
     D["settings/feed"] = { seen, updated: T(f.updated, 10) }; try { keep(); } catch { } fire();
     if (added) dispatchEvent(new CustomEvent("jobs", { detail: added }));
   };
@@ -90,7 +100,8 @@ window.HOSTED = true; window.PDFMAKE_URL = "pdfmake.min.js";
   if ("serviceWorker" in navigator) addEventListener("load", () => {
     // Новая версия: перезагрузиться сразу после запуска, если Катя ещё ничего не печатает
     const had = !!navigator.serviceWorker.controller, t0 = Date.now(); let done = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !done && Date.now() - t0 < 15000 && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) { done = true; location.reload(); } });
+    const mine = document.querySelector('script[src*="app.js"]').src.split("v=")[1];
+    navigator.serviceWorker.addEventListener("message", e => { if (e.data?.v && e.data.v !== mine && had && !done && Date.now() - t0 < 15000 && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) { done = true; location.reload(); } });
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => { r.update().catch(() => { }); document.addEventListener("visibilitychange", () => document.hidden || r.update().catch(() => { })); }).catch(() => { });
   });
 }

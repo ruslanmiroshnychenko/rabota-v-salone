@@ -1,8 +1,21 @@
-// Сначала сеть, без сети — сохранённая копия. Работает и в метро.
-const C = "salon-v14", F = ["./", "index.html", "local.js?v=14", "content.js?v=14", "cvgen.js?v=14", "app.js?v=14", "fonts.js", "pdfmake.min.js", "data.enc.json", "manifest.webmanifest?v=14", "icon-192.png?v=14", "icon-512.png?v=14"];
-self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(F.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));
-self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+// Всё нужное лежит в телефоне: запуск мгновенный и без интернета. Чтобы выпустить версию, меняй V здесь и ?v= в index.html и manifest.
+const V = "15", C = "salon-v" + V, Q = "?v=" + V;
+const SHELL = ["./", "index.html", "local.js" + Q, "content.js" + Q, "cvgen.js" + Q, "app.js" + Q, "manifest.webmanifest" + Q, "data.enc.json"];
+const BIG = ["pdfmake.min.js?v=1", "roboto.js?v=1", "icon-192.png?v=10", "icon-512.png?v=10"]; // переходят из прошлой версии без новой загрузки
+self.addEventListener("install", e => e.waitUntil((async () => {
+  const c = await caches.open(C); await c.addAll(SHELL.map(f => new Request(f, { cache: "reload" })));
+  await Promise.all(BIG.map(async f => { const old = await caches.match(f, { ignoreSearch: true }); return old ? c.put(f, old) : c.add(f); }));
+  await self.skipWaiting();
+})()));
+self.addEventListener("activate", e => e.waitUntil((async () => {
+  for (const k of await caches.keys()) if (k !== C) await caches.delete(k);
+  await self.clients.claim(); for (const w of await self.clients.matchAll()) w.postMessage({ v: V });
+})()));
+const put = (r, x) => { if (x.ok) { const y = x.clone(); caches.open(C).then(c => c.put(r, y)); } return x; };
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request, { cache: "no-cache" }).then(r => { if (r.ok && !e.request.url.includes("jobs.json")) { const x = r.clone(); caches.open(C).then(c => c.put(e.request, x)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
+  const r = e.request, u = new URL(r.url); if (r.method !== "GET" || u.origin !== location.origin || u.pathname.endsWith("jobs.json")) return;
+  if (r.mode !== "navigate" && u.searchParams.has("v")) return e.respondWith(caches.match(r).then(x => x || fetch(r).then(y => put(r, y)).catch(() => caches.match(r, { ignoreSearch: true }))));
+  // Страница открывается сразу с телефона. Новая версия приходит вместе с новым sw.js, он сам перезапустит приложение
+  if (r.mode === "navigate") return e.respondWith(caches.match("index.html").then(x => x || fetch(r.url, { cache: "no-cache" })));
+  e.respondWith(fetch(r, { cache: "no-cache" }).then(x => put(r, x)).catch(() => caches.match(r, { ignoreSearch: true })));
 });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Работа в салоне</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#101012" media="(prefers-color-scheme:dark)"><meta name="apple-mobile-web-app-title" content="Работа">
-<link rel="manifest" href="manifest.webmanifest?v=14"><link rel="apple-touch-icon" href="icon-180.png?v=14"><link rel="icon" href="icon-192.png?v=14">
+<link rel="manifest" href="manifest.webmanifest?v=15"><link rel="apple-touch-icon" href="icon-180.png?v=10"><link rel="icon" href="icon-192.png?v=10">
 <style>
 /* Нейтральный фон, белые карточки, один акцент: бирюза из CV. Три размера текста: 30, 17, 14. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f5,#101012);--card:light-dark(#fff,#1b1b1e);--ink:light-dark(#18181b,#f2f2f3);--mut:light-dark(#67676f,#a0a0a8);--line:light-dark(#e6e6e9,#2c2c31);--fill:light-dark(#ececef,#29292e);--acc:light-dark(#1f766d,#5cc4b6);--btn:light-dark(#1f766d,#277f73);--onacc:#fff;--tint:light-dark(#e6f1ef,#1b302d);--warn:light-dark(#a34a08,#f0a862);--bad:light-dark(#b3261e,#ff8a80);--dock:64px;--ease:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.4,.64,1);--sh:light-dark(0 1px 2px #1212170a,0 0 0 #0000)}
@@ -106,6 +106,12 @@ ul.pl{margin:0;padding-inline-start:20px;display:grid;gap:4px}ul.pl li::marker{c
 
 .paper.hv .hl{color:#111;font-weight:400}.paper.hv{border-top:1px solid var(--line);color:#111;font-family:Roboto,Arial,sans-serif}.hv .hd{justify-content:center;text-align:center}.hv.ph .hd{justify-content:space-between;text-align:start}.hv h3{color:#111;font-weight:700;border-color:#111;padding-bottom:2px}.hv p+p{margin-top:3px}.hv li::marker{color:#111}.hv .dt{display:flex;justify-content:space-between;gap:12px}.hv .dt span{white-space:nowrap}.hv ul{margin-top:4px}
 .many{gap:8px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}
+.flush{margin-inline:-16px;display:grid}.flush>*+*{border-top:1px solid var(--line)}.btn.bad{color:var(--bad)}
+.tip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.tip>.r{padding-inline-end:4px}.tip>.r .ch{display:none}.tip>.lnk{padding:12px 16px;border:0!important;color:var(--mut)}.tip>.lnk svg{width:18px;height:18px}.tip>.r>.i{color:var(--acc)}
+.stp>b{width:26px;height:26px;border-radius:13px;background:var(--fill);display:grid;place-items:center;font-size:13px}.stp b svg.i{width:15px;height:15px;stroke-width:2.8;color:#fff}.stp.ok>b{background:var(--btn)}.stp.ok>span{color:var(--mut)}.stp b.tick{animation:popin .45s var(--pop)}
+#ask{position:fixed;inset:0;z-index:7;background:#0006;display:grid;align-items:end}#ask>div{background:var(--card);border-radius:26px 26px 0 0;padding:26px 20px calc(20px + env(safe-area-inset-bottom,0));display:grid;gap:12px;max-width:620px;width:100%;margin:auto auto 0}#ask h2{font-size:22px;font-weight:700}#ask p{margin:-8px 0 6px}
+.btn[disabled]{opacity:.55;cursor:default}
 #dock{position:fixed;inset:auto 0 0;z-index:4;background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);box-shadow:0 -.5px 0 var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 #bar>div{max-width:620px;margin:auto;padding:12px 16px;display:grid;gap:4px}#bar.in2>div,nav.in2>div{animation:rise .42s var(--ease)}body:has(#code) #dock{display:none}#bar .lnk{justify-self:center;font-size:15px}
 nav>div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);padding-inline:6px}
@@ -128,9 +134,9 @@ nav button{background:none;border:0;min-height:58px;font-size:12px;font-weight:5
   <button data-a="tab" data-v="talk"><svg class="i" viewBox="0 0 24 24"><path d="M5.5 5h13A1.5 1.5 0 0120 6.500V15a1.500 1.500 0 01-1.500 1.500H11L6.500 20v-3.500h-1A1.500 1.500 0 014 15V6.500A1.500 1.500 0 015.500 5z"/></svg>Разговор</button>
 </div></nav></div>
 <div id="toast" role="status" hidden></div>
-<script src="local.js?v=14"></script>
-<script src="content.js?v=14"></script>
-<script src="cvgen.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="local.js?v=15"></script>
+<script src="content.js?v=15"></script>
+<script src="cvgen.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

@@ -44,11 +44,11 @@ const save = (id, patch, note) => {
   if (note) patch.log = [...(p.log || []), { d: today(), t: note }].slice(-40);
   Object.assign(p, patch); write("places/" + id, () => db.doc("places/" + id).update(patch));
 };
-let toastT; const toastOff = () => { toastEl.classList.remove("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 400); };
+let toastT, toastAt = 0; const toastOff = () => { toastEl.classList.remove("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.hidden = true, 400); };
 addEventListener("jobs", e => toast(e.detail === 1 ? "Пришла 1 новая вакансия." : "Новых вакансий: " + e.detail + "."));
 const toast = (text, undo) => {
   toastEl.innerHTML = `<span>${esc(text)}</span>` + (undo ? "<button>Отменить</button>" : "");
-  toastEl.hidden = false; void toastEl.offsetWidth; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(toastOff, undo ? 8000 : 4500);
+  toastAt = Date.now(); toastEl.hidden = false; void toastEl.offsetWidth; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(toastOff, undo ? 8000 : 4500);
   if (undo) toastEl.querySelector("button").onclick = () => { toastOff(); undo(); go(); };
 };
 const setStatus = (id, st) => {
@@ -88,7 +88,8 @@ const hvHtml = c => { const d = (a, b) => `<div class="dt"><b>${esc(a)}</b><span
 <h3>Podsumowanie zawodowe</h3><p>${esc(c.profile.map(bare).join(" "))}</p><h3>Doświadczenie zawodowe</h3>${d(JOB().place, JOB().dates)}<p>${esc(JOB().title)}, ${esc(JOB().note)}</p><ul>${c.exp.map(x => `<li>${esc(bare(x))}`).join("")}</ul>
 <h3>Umiejętności</h3>${[...c.skills, LANGLINE()].map(sk).join("")}<h3>Wykształcenie</h3>${d(me.edu.school, "2023 – 2026")}<p>${esc(me.edu.degree)}</p>${CERT() ? `<p>${esc(CERT())}</p>` : ""}${c.extra.length ? `<h3>Dodatkowe informacje</h3>${c.extra.map(x => `<p>${esc(x)}</p>`).join("")}` : ""}<small>${esc(me.rodo)}</small></div>`; };
 const loadJs = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
-let libs; const pdfLibs = () => libs ||= Promise.all([loadJs(PDFMAKE), loadJs("fonts.js")]).catch(e => { libs = null; throw e; });
+const libs = {}, lib = f => libs[f] ||= loadJs(f).catch(e => { delete libs[f]; throw e; });
+const pdfLibs = hv => Promise.all([lib(PDFMAKE), lib(hv ? "roboto.js?v=1" : "fira.js?v=1")]);
 const TEAL = "#227d74", INK = "#1e2a35", GREY = "#64707c", LINEC = "#d9e0e3", W = 510;
 let meas; const textW = async (t, size) => { // ширина плашек считается тем же шрифтом, что и в PDF
   if (!meas) { const f = new FontFace("FiraCV", Uint8Array.from(atob(FONT.s), c => c.charCodeAt(0))); await f.load(); document.fonts.add(f); meas = document.createElement("canvas").getContext("2d"); }
@@ -144,16 +145,19 @@ const hvDoc = async (c, z = 1) => {
 const pdfCache = {};
 const makePdf = c => {
   const key = JSON.stringify([c.headline, c.sub, c.chips, c.profile, c.exp, c.skills, c.extra, c.photo, c.avail, me.tel, me.email, c.hv, me.num]);
-  const one = async z => { const doc = await (c.hv ? hvDoc : pdfDoc)(c, z); let pages = 1; doc.footer = (n, all) => { pages = all; return ""; }; const blob = await new Promise((ok, no) => { try { pdfMake.createPdf(doc, null, { Fira: { normal: "r.ttf", bold: "s.ttf" }, FiraB: { normal: "b.ttf", bold: "b.ttf" }, Roboto: { normal: "hr.ttf", bold: "hb.ttf" } }, { "hr.ttf": FONT.hr, "hb.ttf": FONT.hb, "r.ttf": FONT.r, "s.ttf": FONT.s, "b.ttf": FONT.b }).getBlob(ok); } catch (e) { no(e); } }); return [blob, pages]; };
-  return pdfCache[key] ||= pdfLibs().then(async () => { let r; for (const z of [1, .8, .55, .3]) { r = await one(z); if (r[1] < 2) break; } return r[0]; }).catch(e => { delete pdfCache[key]; throw e; });
+  const one = async z => { const doc = await (c.hv ? hvDoc : pdfDoc)(c, z); let pages = 1; doc.footer = (n, all) => { pages = all; return ""; }; const blob = await new Promise((ok, no) => { try { pdfMake.createPdf(doc, null, { Fira: { normal: "r.ttf", bold: "s.ttf" }, FiraB: { normal: "b.ttf", bold: "b.ttf" }, Roboto: { normal: "hr.ttf", bold: "hb.ttf" } }, c.hv ? { "hr.ttf": FONT.hr, "hb.ttf": FONT.hb } : { "r.ttf": FONT.r, "s.ttf": FONT.s, "b.ttf": FONT.b }).getBlob(ok); } catch (e) { no(e); } }); return [blob, pages]; };
+  const old = Object.keys(pdfCache); if (!pdfCache[key] && old.length > 7) delete pdfCache[old[0]];
+  return pdfCache[key] ||= pdfLibs(c.hv).then(async () => { let r; for (const z of [1, .8, .55, .3]) { r = await one(z); if (r[1] < 2) break; } return r[0]; }).catch(e => { delete pdfCache[key]; throw e; });
 };
+// Готовим PDF заранее, но только когда экран успокоился: на iPhone меню «Поделиться» открывается лишь сразу после нажатия
+let warmT, pdfBad = 0; const pdfOk = new WeakSet(), warm = (c, ms = 350) => { clearTimeout(warmT); if (Date.now() - pdfBad < 8000) return; warmT = setTimeout(() => { const p = makePdf(c); if (pdfOk.has(p)) return; p.catch(() => pdfBad = Date.now()).then(() => { pdfOk.add(p); if (S.step === "send") soft(); }); }, ms); };
 const pdfName = c => `CV_${me.name}_${c.file || c.id}.pdf`.replace(/\s+/g, "_");
 const saveFile = async (filename, data, okText) => {
   if (!downloads) return toast("Здесь файл не сохранить. Открой страницу в приложении Claude или в браузере со своим входом.");
   try { if (HOST.ios && HOST.canShare()) await HOST.saveIos(filename, data); else await downloads.save({ filename, data }); toast(okText); return true; }
   catch (e) { if (e?.name !== "AbortError" && e.code !== "declined") toast(e.code === "host_unavailable" ? "Приложение не умеет сохранять файлы. Открой эту страницу в браузере телефона." : "Файл не сохранился. Попробуй ещё раз."); }
 };
-const savePdf = async c => { try { await saveFile(pdfName(c), await makePdf(c), "CV сохранено. Прикрепи его к отклику."); } catch (e) { console.warn(e); toast("PDF не собрался. Проверь интернет и повтори."); } };
+const savePdf = async (c, ok = "CV сохранено. Прикрепи его к отклику.") => { try { return await saveFile(pdfName(c), await makePdf(c), ok); } catch (e) { console.warn(e); toast("PDF не собрался. Проверь интернет и повтори."); } };
 
 // ---------- фото работ ----------
 const MAXPH = 8;
@@ -168,7 +172,7 @@ const photoFiles = () => photos.map((p, i) => new File([Uint8Array.from(atob(p.i
 // ---------- письма ----------
 const fill = (s, p) => String(s).replace(/\{(\w+)\}/g, (_, k) => ({ imie: me.name, tel: me.tel, email: me.email, rola: p?.role || "asystentka fryzjera", miejsce: p?.name || "" }[k] ?? ""));
 const msgFor = (p, key) => key === "ai" && p.msg ? p.msg : { subj: fill(TPL[key].subj, p), pl: fill(TPL[key].pl, p), ru: fill(TPL[key].ru, p) };
-const openSend = (p, key) => { for (const k of ["pv", "msg", "opt", "adbox"]) delete S.open[k]; key ||= p.msg ? "ai" : p.tpl || "zapytanie"; S.step = "send"; S.d = { key, cv: p.cv || "salon", ...msgFor(p, key), inline: false, did: {}, shared: false, ph: photos.length > 0 && key !== "przypomnienie" && key !== "dziekuje" && p.group !== "pup" }; };
+const openSend = (p, key) => { for (const k of ["pv", "msg", "opt", "oth"]) delete S.open[k]; key ||= p.msg ? "ai" : p.tpl === "ogloszenie" && p.cv === "recepcja" ? "recepcja" : p.tpl || "zapytanie"; S.step = "send"; S.d = { key, cv: p.cv || "salon", ...msgFor(p, key), inline: false, did: {}, shared: false, ph: photos.length > 0 && key !== "przypomnienie" && key !== "dziekuje" && p.group !== "pup" }; };
 const fullBody = () => S.d.pl + (S.d.inline ? "\n\n----------\n" + cvText(cvOf(S.d.cv, P())) : "");
 
 const copy = async (t, what = "Скопировано.") => {
@@ -244,20 +248,73 @@ const seg = (g, a, cur, items) => { const i = Math.max(0, items.findIndex(x => x
 // Можно ли отправить CV прямо из приложения, или отклик идёт через сайт с объявлением
 const direct = p => HOST.canShare() && !!(p.email || isMobile(p.phone));
 
-const atsCard = (c, p) => { const a = c.ats, n = a.have + a.learn.length, w = Math.round(n / (a.total || 1) * 100); return `<div class="card stack"><p><b>${a.src === "typ" ? "Частые требования в CV" : "Слова из вакансии в CV"}: ${n} из ${a.total}</b></p><div class="bar"><i style="width:${w}%"></i></div>${a.src === "typ" ? `<small>Приложение не видит текст по ссылке, поэтому взяты частые требования таких мест. Скопируй объявление и вставь его выше, в «Текст объявления».</small>` : ""}${p.cvEd ? `<small>Ты меняла текст этого CV вручную, поэтому новые слова не добавляются. Вернуть подбор: «Настроить CV» → «Вернуть автоматическое».</small>` : ""}${a.learn.length ? `<small><b>Написано честно, что научишься:</b> ${esc(a.learn.join(", "))}.</small>` : ""}${a.miss.length ? `<small><b class="warn">Нет в CV:</b> ${esc(a.miss.join(", "))}.</small>` : ""}${a.tick ? `<button class="btn full" data-a="facts">Отметить, что я это умею</button>` : ""}</div>`; };
+const atsCard = (c, p) => { const a = c.ats, n = a.have + a.learn.length, w = Math.round(n / (a.total || 1) * 100); return `<div class="stack ats"><p><b>${a.src === "typ" ? "Частые требования в CV" : "Слова из вакансии в CV"}: ${n} из ${a.total}</b></p><div class="bar"><i style="width:${w}%"></i></div>${a.src === "typ" ? `<small>Приложение не видит текст по ссылке, поэтому взяты частые требования таких мест. Вставь объявление ниже.</small>` : ""}${p.cvEd ? `<small>Ты меняла текст этого CV вручную, поэтому новые слова не добавляются. Вернуть подбор можно ниже.</small>` : ""}${a.learn.length ? `<small><b>Написано честно, что научишься:</b> ${esc(a.learn.join(", "))}.</small>` : ""}${a.miss.length ? `<small><b class="warn">Нет в CV:</b> ${esc(a.miss.join(", "))}.</small>` : ""}${a.tick ? `<button class="btn full" data-a="facts">Отметить, что я это умею</button>` : ""}</div>`; };
+// Разбор объявления: телефон, почта, зарплата, договор, должность, район
+const AREAS = ["Jeżyce", "Wilda", "Grunwald", "Stare Miasto", "Nowe Miasto", "Łazarz", "Winogrady", "Piątkowo", "Rataje", "Naramowice", "Łacina", "Górczyn", "Sołacz", "Ogrody", "Podolany", "Malta"];
+const ROLES = [[/recepcj|ресепш|администратор/, "recepcjonistka", "salon", "recepcja"], [/barber|барбер/, "barberka", "salon", "salon"], [/asystent\w* fryz|asystent|ассистент|помощни/, "asystentka fryzjera", "salon", "salon"], [/pomoc fryz/, "pomoc fryzjerska", "salon", "salon"], [/konsultant/, "konsultantka", "retail", "kosmetyki"], [/doradc/, "doradczyni klienta", "retail", "kosmetyki"], [/odziez|obuwi/, "sprzedawczyni", "retail", "odziez"], [/sprzedaw|продав/, "sprzedawczyni", "retail", "kosmetyki"], [/fryzjer|парикмахер|перукар/, "fryzjerka", "salon", "salon"]];
+const cyr = t => /[а-яіїє]/i.test(t || "");
+const parseAd = t => {
+  t = String(t || ""); const x = norm(t), g = (re, i = 0) => (t.match(re) || [])[i]?.trim() || "", r = ROLES.find(r => r[0].test(x.slice(0, 160))) || ROLES.find(r => r[0].test(x)) || [];
+  const tel = g(/(?:\+?48[\s-]?)?\b\d{3}[\s-]?\d{3}[\s-]?\d{3}\b/), dm = t.match(/\bdo\s+(\d{1,2})[.](\d{1,2})[.](20\d\d)/), c = [/umow\w* o prac/i.test(t) && "umowa o pracę", /zleceni/i.test(t) && "umowa zlecenie", /\bb2b\b/i.test(t) && "B2B"].filter(Boolean).join(", ");
+  return { phone: tel, email: g(/[^\s@<>(),;]+@[^\s@<>(),;]+\.[a-z]{2,}/i), pay: g(/\d[\d\s]{0,7}(?:[,.]\d+)?(?:\s*[-–—]\s*\d[\d\s]{0,7}(?:[,.]\d+)?)?\s*(?:zł|zl|pln)(?:\s*\/?\s*(?:godz|mies|h)\.?)?(?:\s*(?:brutto|netto))?/i).replace(/\s+/g, " "), contract: c, web: g(/https:\/\/[^\s<>"]+/), until: dm ? `${dm[3]}-${pad(dm[2])}-${pad(dm[1])}` : "", area: AREAS.find(a => x.includes(norm(a))) || "", role: r[1] || "", group: r[2] || "", cv: r[3] || "" };
+};
+// Заполняет только пустое, чтобы не затереть вписанное руками
+const fillAd = (d, ad, isNew) => {
+  const a = parseAd(ad), got = []; for (const [k, n] of [["phone", "телефон"], ["email", "почта"], ["pay", "зарплата"], ["contract", "договор"], ["until", "срок"], ["web", "ссылка"]]) if (a[k] && !d[k]) { d[k] = a[k]; got.push(n); }
+  if (isNew) { if (a.role && (!d.role || d.role === "asystentka fryzjera")) { d.role = a.role; d.group = a.group; d.cv = a.cv; got.push("должность"); } if (a.area && !d.address) { d.address = a.area + ", Poznań"; d.area = a.area; got.push("район"); } if (!d.name?.trim()) d.name = (a.group === "retail" ? "Магазин" : "Салон") + (a.area ? ", " + a.area : /olx\.pl/.test(d.web) ? " с OLX" : ""); }
+  return got;
+};
+const pasteText = async () => { try { return (await navigator.clipboard.readText()).trim(); } catch { return null; } };
+const setAd = (p, ad) => { // объявление вставлено на экране отклика
+  ad = ad.slice(0, 8000); const x = { ad }, got = {}; Object.assign(got, { phone: p.phone, email: p.email, pay: p.pay, contract: p.contract, until: p.until, web: p.web }); const n = ad ? fillAd(got, ad) : []; for (const k in got) if (got[k] !== p[k]) x[k] = got[k] || "";
+  const std = S.d.pl === msgFor(p, S.d.key).pl; if (cyr(ad) && !/[a-ząćęłńóśźż]{4}.*[a-ząćęłńóśźż]{4}.*[a-ząćęłńóśźż]{4}/i.test(ad.slice(0, 200)) && p.tpl === "ogloszenie") x.tpl = "rosyjski";
+  save(p.id, x); if (std && x.tpl) Object.assign(S.d, { key: x.tpl }, msgFor(p, x.tpl)); toast(ad ? "CV перестроено под объявление." + (n.length ? " Нашёл: " + n.join(", ") + "." : "") : "Текст убран.");
+};
+// Просроченное уходит из списка само, вернуть можно в «Не подошло»
+const tidy = () => {
+  const old = iso(new Date(+parse(today()) - 30 * 864e5)); let n = 0;
+  for (const p of places) { const why = gone(p) ? "Срок объявления вышел" : p.status === "sent" && p.sent && p.sent < old && !p.meet ? "30 дней без ответа" : ""; if (why) { save(p.id, { status: "no", fresh: false, next: "" }, why); n++; } }
+  if (n) toast(`Убрал из списка: ${n}. Они в «Не подошло».`);
+};
+// Вернулась после отклика — спросим один раз
+const PK = "salon-pending", pend = v => { try { if (v === undefined) return JSON.parse(localStorage.getItem(PK)); v ? localStorage.setItem(PK, JSON.stringify(v)) : localStorage.removeItem(PK); } catch { } };
+const askEl = document.body.appendChild(document.createElement("div")); askEl.id = "ask"; askEl.hidden = true;
+const closeAsk = () => { if (askEl.hidden) return; const b = askEl.firstChild, a = fx(b, [{ transform: "none" }, { transform: "translateY(110%)" }], { duration: 300, fill: "forwards" }); fx(askEl, [{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: "forwards" }); const end = () => { askEl.hidden = true; askEl.getAnimations().forEach(x => x.cancel()); }; a ? a.onfinish = end : end(); };
+const checkBack = () => {
+  const w = pend(); if (!w || !ready || document.hidden || !askEl.hidden) return; const p = places.find(x => x.id === w.id), ago = Date.now() - w.at;
+  if (!p || p.status !== "new" || ago > 864e5) return pend(null); if (ago < 3000) return;
+  askEl.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="askh"><h2 id="askh">Отправила CV?</h2><p class="mut">${esc(p.name)}</p><button class="btn main full" data-a="askyes" data-v="${esc(p.id)}">Да, отметить</button><button class="btn full" data-a="askno">Ещё нет</button></div>`;
+  askEl.hidden = false; fx(askEl, [{ opacity: 0 }, { opacity: 1 }], { duration: 240 }); fx(askEl.firstChild, [{ transform: "translateY(110%)" }, { transform: "none" }], { duration: 460 }); askEl.querySelector("button").focus({ preventScroll: true });
+};
+for (const e of ["focus", "pageshow"]) addEventListener(e, () => setTimeout(checkBack, 350)); document.addEventListener("visibilitychange", () => { if (!document.hidden) { setTimeout(checkBack, 350); if (ready) tidy(); } });
+// Одна подсказка за раз
+const factN = () => ["svc", "tools", "sanepid", "clients", "team", "hours", "brands", "certs", "insta"].filter(k => { const v = me.num?.[k]; return Array.isArray(v) ? v.length : v; }).length;
+const tip = () => {
+  if (me.tipOff > today()) return ""; const n = me.num && Object.keys(me.num).length, days = me.bk ? Math.round((parse(today()) - parse(me.bk)) / 864e5) : 99, used = places.some(p => p.sent || p.notes || p.meet);
+  const t = !n ? ["pen", "Заполни факты для CV", "2 минуты, и CV станет сильнее", "facts"] : used && days > 7 ? ["save", "Сохрани копию списка", me.bk ? "Последняя: " + nice(me.bk) : "Чтобы ничего не потерять", "backup"] : null;
+  return t ? `<div class="list tip">${row(t[0], t[1], t[2], `data-a="${t[3]}"`)}<button class="lnk" data-a="tipoff" aria-label="Скрыть подсказку">${ic("x")}</button></div>` : "";
+};
+
+// Куда ведёт последний шаг отклика
+const lastStep = (p, mail, wa) => {
+  const web = url(p.web), insta = url(p.insta);
+  return web ? { t: isAd(web) ? "Открыть объявление" : "Открыть сайт", sub: isAd(web) ? "Нажми «Aplikuj» или «Napisz», вставь текст и прикрепи CV" : "Найди форму или контакты, вставь текст и прикрепи CV", done: isAd(web) ? "Объявление открыто" : "Сайт открыт", href: out(web) } : p.email ? { t: "Написать письмо", sub: "Прикрепи сохранённый PDF", done: "Письмо открыто", href: `data-mail href="${esc(mail)}"` } : isMobile(p.phone) ? { t: "Написать в WhatsApp", sub: "Прикрепи сохранённый PDF", done: "WhatsApp открыт", href: `data-wa ${out(wa)}` }
+    : insta ? { t: "Написать в Instagram", sub: "Вставь текст и прикрепи CV", done: "Instagram открыт", href: out(insta) } : p.phone ? { t: "Позвонить", sub: "Спроси, куда прислать CV", done: "Позвонила", href: `href="tel:+48${telDigits(p.phone)}"` } : { t: "Отнести или отправить в салон", sub: "Контактов нет: добавь их в данных места", done: "", href: "" };
+};
+const links2 = p => [`mailto:${p.email}?subject=${encodeURIComponent(S.d.subj)}&body=${encodeURIComponent(fullBody())}`, `https://wa.me/48${telDigits(p.phone)}?text=${encodeURIComponent(S.d.pl)}`];
 const V = {
   today() {
     const n = k => places.filter(p => p.status === k).length, goal = me.goal || 10, w = weekStart(), done = places.filter(p => p.sent && p.sent >= w).length;
     const ts = tasks(), fr = fresh().filter(p => !gone(p)), now = ts.find(t => t.near), h = now ? now.p : fr[0];
-    const next = [...ts.filter(t => t !== now).map(t => item(t.p)), ...fr.filter(p => p !== h).map(p => item(p))].slice(0, 4);
+    const next = [...ts.filter(t => t !== now).map(t => item(t.p)), ...fr.filter(p => p !== h).map(p => item(p))].slice(0, 3);
     const hero = !h ? `<div class="card hero stack"><div><h2>Новых мест пока нет</h2><p class="mut">Вакансии приходят сами раз в день. Можно добавить салон, который нравится.</p></div><button class="btn main full" data-a="add">Добавить место</button></div>`
       : `<div class="card hero stack"><div><p class="mut ${!now && urgent(h) ? "warn" : ""}">${now ? esc(now.say) : urgent(h) ? "Объявление " + (daysLeft(h) ? dueText(h) : "закрывается сегодня") : "Следующий отклик"}</p><h2>${esc(h.name)}</h2><p class="mut">${esc(now ? now.hint : [role(h), area(h), h.pay].filter(Boolean).join(" · "))}</p></div><div class="wrap"><button class="btn main" data-a="${now ? now.btn[0] : "gosend"}" data-v="${esc(h.id)}">${now ? now.btn[1] : "Откликнуться"}</button><button class="btn" style="flex:0 1 auto" data-a="open" data-v="${esc(h.id)}">Подробнее</button></div></div>`;
     return `${mini("Сегодня")}<div class="in"><div class="top"><div><h1>Сегодня</h1><p class="mut">${new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}</p></div><button class="btn pill" data-a="add">${ic("plus")}Место</button></div>
 ${hero}
+${tip()}
 ${next.length ? `<section class="sect"><h2>Дальше</h2><div class="list">${next.join("")}${n("new") > 3 ? row("", "Все новые", "", `data-a="lock" data-v="new"`, "act") : ""}</div></section>` : ""}
-<section class="sect"><h2>Эта неделя</h2><div class="list"><div class="pad stack"><p><b>${done} из ${goal}</b> откликов${done >= goal ? ", цель выполнена" : ""}</p><div class="bar"><i style="width:${Math.min(100, done / goal * 100)}%"></i></div></div>
-<div class="pad" style="padding-block:8px">${stepsRow(s => `aria-label="${s[1]}: ${n(s[0])}">${pie(s[0])}<b>${n(s[0])}</b>${s[1]}`, "lock")}</div>
-${S.wk == null ? row("share", "Отправить Руслану 🙂", "Итог недели. Сначала увидишь текст", `data-a="week"`) : `<div class="pad stack"><label><span>Можно изменить или стереть лишнее. Заметки сюда не попадают</span><textarea id="wk" rows="4" data-f="wk">${esc(S.wk)}</textarea></label><div class="wrap"><button class="btn main" data-a="weeksend">Выбрать, куда отправить</button><button class="btn" data-a="weekoff">Закрыть</button></div></div>`}</div></section></div>`;
+<div class="list">${det("week", `Эта неделя<small style="display:block;font-weight:400">${done} из ${goal} откликов${done >= goal ? ", цель выполнена" : ""}</small><span class="bar" style="display:block;margin-top:10px"><i style="width:${Math.min(100, done / goal * 100)}%"></i></span>`, `${stepsRow(s => `aria-label="${s[1]}: ${n(s[0])}">${pie(s[0])}<b>${n(s[0])}</b>${s[1]}`, "lock")}
+${S.wk == null ? `<button class="btn full" data-a="week">${ic("share")}Отправить Руслану 🙂</button>` : `<label><span>Можно изменить или стереть лишнее. Заметки сюда не попадают</span><textarea id="wk" rows="4" data-f="wk">${esc(S.wk)}</textarea></label><div class="wrap"><button class="btn main" data-a="weeksend">Выбрать, куда отправить</button><button class="btn" data-a="weekoff">Закрыть</button></div>`}`)}</div></div>`;
   },
 
   places() {
@@ -265,12 +322,12 @@ ${S.wk == null ? row("share", "Отправить Руслану 🙂", "Ито�
     const F = [["active", "Все"], ...ST, ["no", "Не подошло"]].filter(f => f[0] === "active" || cnt(f[0]) || S.filter === f[0]);
     const list = places.filter(p => (S.filter === "active" ? p.status !== "no" : p.status === S.filter) && (!q || norm([p.name, p.role, p.area, p.address].join(" ")).includes(q)));
     list.sort((a, b) => byDue(a, b) || !!b.fresh - !!a.fresh || (a.prio || 9) - (b.prio || 9));
-    const G = { hired: "Взяли", trial: "Встреча", reply: "Ответили", sent: "Отклик отправлен", new: "Найдено, можно откликнуться", no: "Не подошло" };
+    const G = { hired: "Взяли", trial: "Встреча", reply: "Ответили", sent: "Отклик отправлен", new: "Можно откликнуться", no: "Не подошло" };
     const groups = Object.keys(G).map(k => [k, list.filter(p => p.status === k)]).filter(g => g[1].length);
     return `${mini("Места")}<div class="in"><div class="top"><h1>Места</h1><button class="btn pill" data-a="add">${ic("plus")}Место</button></div>
 <div class="stack"><label class="find">${ic("find")}<input id="q" data-f="q" value="${esc(S.q)}" type="search" placeholder="Название, район, должность" aria-label="Поиск"></label>${F.length < 3 ? "" : `<div class="chips">${F.map(f => `<button class="chip" data-a="filter" data-v="${f[0]}" aria-pressed="${S.filter === f[0]}">${f[1]}<i>${cnt(f[0])}</i></button>`).join("")}</div>`}</div>
-<div id="list" data-swap style="display:grid;gap:24px">${groups.map(([k, a]) => `<section class="sect"><h2>${G[k]}</h2><div class="list">${a.map(item).join("")}</div></section>`).join("") || `<p class="mut">${q ? "Ничего не нашлось. Попробуй другое слово." : "Здесь пока пусто."}</p>`}</div>
-<section class="sect"><div class="list">${det("data", "Копия и таблица", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><button class="btn full" data-a="csv">Скачать список таблицей</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 14</small></section></div>`;
+<div id="list" data-swap style="display:grid;gap:24px">${groups.map(([k, a]) => `<section class="sect"><h2>${G[k]}</h2><div class="list">${(k === "new" && !q && !S.more && a.length > 8 ? a.slice(0, 6) : a).map(item).join("")}${k === "new" && !q && !S.more && a.length > 8 ? row("", `Показать ещё ${a.length - 6}`, "", `data-a="more"`, "act", "") : ""}</div></section>`).join("") || `<p class="mut">${q ? "Ничего не нашлось. Попробуй другое слово." : "Здесь пока пусто."}</p>`}</div>
+<section class="sect"><div class="list">${det("data", "Копия и таблица", `<small>Список хранится только в этом телефоне. Раз в неделю сохраняй копию.</small><button class="btn full" data-a="backup">Сохранить копию</button><button class="btn full" data-a="csv">Скачать список таблицей</button><label class="btn full pick">Восстановить из копии<input type="file" id="rest" accept=".json,application/json"></label><small>Восстановление заменит текущий список.</small>`)}</div><small style="padding-inline:4px">${HOST.updated() ? `Новые вакансии приходят сами. Последний поиск: ${nice(HOST.updated())}. ` : ""}Версия приложения: 15</small></section></div>`;
   },
 
   detail() {
@@ -279,49 +336,55 @@ ${S.wk == null ? row("share", "Отправить Руслану 🙂", "Ито�
     const pup = p.group === "pup", main = s === "new" ? ["send", pup ? "Написать" : "Откликнуться"] : s === "sent" ? (due ? ["remind", "Напомнить о себе"] : null) : s === "reply" ? ["send", "Написать ответ"] : s === "trial" ? (past ? ["thanks", "Сказать «спасибо»"] : p.meet ? ["prep", "Подготовиться к встрече"] : null) : s === "no" ? ["status", "Вернуть в список", "new"] : null;
     const more = s === "sent" ? (due ? "" : `<button class="btn" data-a="remind">Напомнить о себе</button>`) + `<button class="btn" data-a="send">Написать ещё</button>` : s === "trial" ? `<button class="btn" data-a="send">Написать</button>` : s === "hired" ? `<button class="btn" data-a="send">Написать</button>` : "";
     const web = url(p.web), insta = url(p.insta), host = web && new URL(web).hostname.replace("www.", "");
-    const info = (icon, t, l) => t ? `<div class="r" style="grid-template-columns:auto minmax(0,1fr)">${ic(icon)}<span>${esc(t)}<small>${l}</small></span></div>` : "";
     const cp = (icon, t, l, href, v) => t ? `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center"><a class="r" style="grid-template-columns:auto minmax(0,1fr);padding-inline-end:4px" href="${esc(href)}">${ic(icon)}<span style="overflow-wrap:break-word">${wbr(t)}<small>${l}</small></span></a><button class="lnk" style="padding:12px 16px" data-a="copy" data-v="${esc(v)}" aria-label="Скопировать: ${esc(v)}">${ic("copy")}</button></div>` : "";
-    const rows = [info("clock", p.until ? (gone(p) ? "Срок вышел " : "До ") + nice(p.until) : "", "Объявление действует"), info("cash", p.pay, "Зарплата"), info("pen", p.contract, "Договор"),
-      p.address ? row("pin", esc(p.address), "Открыть на карте", out("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.address + (/Pozna/.test(p.address) ? "" : ", Poznań")))) : "",
+    const meta = [["Действует", p.until ? "до " + nice(p.until) : ""], ["Зарплата", p.pay], ["Договор", p.contract]].filter(x => x[1]);
+    const rows = [p.address ? row("pin", esc(p.address), "Открыть на карте", out("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.address + (/Pozna/.test(p.address) ? "" : ", Poznań")))) : "",
       cp("tel", p.phone, "Позвонить", "tel:+48" + telDigits(p.phone), p.phone), cp("mail", p.email, "Написать", "mailto:" + p.email, p.email),
       web ? row("link", isAd(web) ? "Объявление" : "Сайт", esc(host), out(web)) : "", insta ? row("cam", "Instagram", esc(insta.replace(/https:\/\/(www\.)?instagram\.com\//, "@").replace(/\/$/, "")), out(insta)) : ""].join("");
+    const stage = `<section class="sect"><h2>На каком этапе</h2><div class="card" style="padding-block:10px">${stepsRow(x => `aria-pressed="${s === x[0]}">${pie(x[0])}${x[1]}`, "status", s)}</div></section>`;
     return `${back({ today: "Сегодня", talk: "Разговор" }[S.tab] || "Места", p.name)}<div class="in"><div class="stack tight"><h1>${esc(p.name)}</h1><p class="mut">${esc([role(p), area(p)].filter(Boolean).join(" · "))}</p></div>
 ${warnOf(p) ? `<div class="card"><p><b class="warn">Проверь:</b> ${esc(warnOf(p))}</p></div>` : ""}
-${main || more || s === "hired" ? `<div class="stack">${s === "hired" ? `<p>Поздравляю! Это твоя работа.</p>` : ""}${main ? `<button class="btn main full" data-a="${main[0]}" data-v="${main[2] || p.id}">${main[1]}</button>` : ""}${more ? `<div class="wrap">${more}</div>` : ""}${s === "sent" && p.next ? `<small>Отклик ${nice(p.sent)}. Напомню ${niceDay(p.next)}. <button class="lnk" style="padding:0;min-height:32px;font-size:14px" data-a="later">Отложить на 3 дня</button></small>` : ""}</div>` : ""}
-<section class="sect"><h2>На каком этапе</h2><div class="card" style="padding-block:10px">${stepsRow(x => `aria-pressed="${s === x[0]}">${pie(x[0])}${x[1]}`, "status", s)}</div></section>
-${p.about ? `<section class="sect"><h2>О работе</h2><p class="card">${esc(p.about)}</p></section>` : ""}
-${rows ? `<section class="sect"><div class="list">${rows}</div>${p.checked ? `<small style="padding-inline:4px">Проверено ${nice(p.checked)}${p.src ? ": " + esc(p.src) : ""}.</small>` : ""}</section>` : ""}
+${main || more || s === "hired" ? `<div class="stack">${s === "hired" ? `<p>Поздравляю! Это твоя работа.</p>` : ""}${main ? `<div class="wrap"><button class="btn main" data-a="${main[0]}" data-v="${main[2] || p.id}">${main[1]}</button>${s === "new" ? `<button class="btn" style="flex:0 1 auto" data-a="skip">Не подошло</button>` : ""}</div>` : ""}${more ? `<div class="wrap">${more}</div>` : ""}${s === "sent" && p.next ? `<small>Отклик ${nice(p.sent)}. Напомню ${niceDay(p.next)}. <button class="lnk" style="padding:0;min-height:32px;font-size:14px" data-a="later">Отложить на 3 дня</button></small>` : ""}</div>` : ""}
+${past && s === "trial" ? `<section class="sect"><h2>Как прошла встреча?</h2><div class="card wrap"><button class="btn" data-a="status" data-v="hired">Взяли</button><button class="btn" data-a="waitmeet">Жду ответа</button><button class="btn" data-a="status" data-v="no">Не подошло</button></div></section>` : ""}
+${s === "new" || s === "no" ? "" : stage}
+${p.about || meta.length ? `<section class="sect"><h2>О работе</h2><div class="card stack">${p.about ? `<p>${esc(p.about)}</p>` : ""}${meta.length ? `<dl>${meta.map(x => `<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}</dl>` : ""}</div></section>` : ""}
+${rows ? `<div class="list">${rows}</div>` : ""}
 <div class="list">${det("meet" + p.id, p.meet ? `Встреча<small style="display:block;font-weight:400">${niceDay(p.meet)}, ${p.meet.slice(11)}</small>` : "Записать встречу", `<label><span>Дата и время</span><input id="meet" type="datetime-local" data-p="meet" value="${esc(p.meet || "")}"></label><div class="wrap" id="meetb">${meetBtns(p)}</div>`, !!p.meet || s === "reply" || s === "trial")}
-${det("note" + p.id, `Заметки${p.notes ? `<small class="clip">${esc(p.notes)}</small>` : ""}`, `<label><span>С кем говорила, что обещали, впечатление</span><textarea id="notes" rows="4" data-p="notes">${esc(p.notes)}</textarea></label>`)}
-${(p.log || []).length ? det("log" + p.id, "История", `<small class="pre">${p.log.slice().reverse().map(l => esc(nice(l.d) + ": " + l.t)).join("\n")}</small>`) : ""}</div>
-<div class="list">${row("", "Изменить данные", "", `data-a="editp"`)}${s === "no" ? "" : row("", "Не подошло", "", `data-a="status" data-v="no"`, "", "")}${row("", "Удалить", "", `data-a="del"`, "del", "")}</div></div>`;
+${det("note" + p.id, `Заметки${p.notes ? `<small class="clip">${esc(p.notes)}</small>` : ""}`, `<label><span>С кем говорила, что обещали, впечатление</span><textarea id="notes" rows="3" data-p="notes">${esc(p.notes)}</textarea></label>`)}
+${det("etc" + p.id, "Ещё", `${s === "new" || s === "no" ? `<div>${stepsRow(x => `aria-pressed="${s === x[0]}">${pie(x[0])}${x[1]}`, "status", s)}</div>` : ""}<div class="wrap"><button class="btn" data-a="editp">Изменить данные</button>${s === "no" || s === "new" ? "" : `<button class="btn" data-a="status" data-v="no">Не подошло</button>`}<button class="btn bad" data-a="del">Удалить</button></div>${(p.log || []).length ? `<small class="pre">${p.log.slice().reverse().map(l => esc(nice(l.d) + ": " + l.t)).join("\n")}</small>` : ""}${p.checked ? `<small>Проверено ${nice(p.checked)}${p.src ? ": " + esc(p.src) : ""}.</small>` : ""}`)}</div></div>`;
   },
 
   send() {
     const p = P(), d = S.d, c = cvOf(d.cv, p), m = isMobile(p.phone), web = url(p.web), insta = url(p.insta), did = d.did ||= {}, first = d.key !== "przypomnienie" && d.key !== "dziekuje" && d.key !== "krotka", dir = direct(p);
-    if (downloads) makePdf(c).catch(() => { });
+    warm(c, 40);
     const mail = `mailto:${p.email}?subject=${encodeURIComponent(d.subj)}&body=${encodeURIComponent(fullBody())}`, wa = `https://wa.me/48${telDigits(p.phone)}?text=${encodeURIComponent(d.pl)}`;
-    const cur = [1, 2, 3].find(n => !did[n]), step = (n, t, sub, btn) => `<div class="num ${did[n] ? "ok" : ""}"><b class="${d.just === n ? "tick" : ""}">${did[n] ? TICK : n}</b><div>${t}<small>${sub}</small></div>${n === cur ? btn.replace('class="btn"', 'class="btn main"') : btn}</div>`;
-    const last = web ? [isAd(web) ? "Открой объявление" : "Открой сайт", isAd(web) ? "Нажми там «Aplikuj» или «Napisz», вставь текст и прикрепи CV" : "Найди форму или контакты, вставь текст и прикрепи CV", `<a class="btn" data-a="did" data-v="3" ${out(web)}>Открыть</a>`] : p.email ? ["Напиши письмо", "Прикрепи сохранённый PDF", `<a class="btn" data-a="did" data-v="3" data-mail href="${esc(mail)}">Письмо</a>`] : m ? ["Напиши в WhatsApp", "Прикрепи сохранённый PDF", `<a class="btn" data-a="did" data-v="3" data-wa ${out(wa)}>Открыть</a>`] : insta ? ["Напиши в Instagram", "Вставь текст и прикрепи CV", `<a class="btn" data-a="did" data-v="3" ${out(insta)}>Открыть</a>`] : p.phone ? ["Позвони", "Спроси, куда прислать CV", `<a class="btn" data-a="did" data-v="3" href="tel:+48${telDigits(p.phone)}">Звонок</a>`] : ["Отправь или отнеси в салон", "Контактов нет: добавь их в данных места", ""];
+    const step = (n, t, on, attrs, tag = "button") => `<${tag} class="r stp ${did[n] ? "ok" : ""}" ${attrs}><b class="${d.just === n ? "tick" : ""}">${did[n] ? TICK : n}</b><span>${did[n] ? on : t}</span><i></i></${tag}>`, L = lastStep(p, mail, wa);
     const other = [p.email && (dir || web) ? row("mail", "Письмо без файла", esc(p.email), `data-mail href="${esc(mail)}"`) : "", m && (dir || web || p.email) ? row("chat", "WhatsApp без файла", esc(p.phone), `data-wa ${out(wa)}`) : "", p.phone ? row("tel", "Позвонить", esc(p.phone), `href="tel:+48${telDigits(p.phone)}"`) : "",
       dir && web ? row("link", isAd(web) ? "Открыть объявление" : "Открыть сайт", esc(new URL(web).hostname.replace("www.", "")), out(web)) : "", insta ? row("cam", "Открыть Instagram", "", out(insta)) : "", !dir && HOST.canShare() ? row("share", "Поделиться CV с текстом", "Gmail, WhatsApp, Messenger", `data-a="share"`, "", "") : "", dir ? row("copy", "Скопировать сообщение", "", `data-a="copymsg"`, "", "") + row("save", "Сохранить PDF", "", `data-a="pdf"`, "", "") : ""].join("");
     const base = cvs.find(x => x.id === d.cv) || cvs[0];
-    return `${back("Назад", p.name)}<div class="in"><div class="stack tight"><h1>${first ? (p.group === "pup" ? "Письмо" : "Отклик") : { przypomnienie: "Напоминание", dziekuje: "Спасибо" }[d.key] || "Сообщение"}</h1><p class="mut">${esc(p.name)}</p></div>
-${warnOf(p) && first ? `<div class="card"><p><b class="warn">Проверь:</b> ${esc(warnOf(p))}</p></div>` : ""}<section class="sect"><h2>Проверь перед отправкой</h2><div class="list">
-${det("pv", `CV: ${esc(base.label)}<small style="display:block;font-weight:400">${p.group === "pup" ? esc(c.headline) : "Уже подстроено под эту вакансию"}</small>`, cvHtml(c))}
+    const hasAd = p.ad || c.ats?.src === "kw", pup = p.group === "pup", a = c.ats, bad = a ? a.miss : c.miss;
+    return `${back("Назад", p.name)}<div class="in"><div class="stack tight"><h1>${first ? (pup ? "Письмо" : "Отклик") : { przypomnienie: "Напоминание", dziekuje: "Спасибо" }[d.key] || "Сообщение"}</h1><p class="mut">${esc(p.name)}</p></div>
+${warnOf(p) && first ? `<div class="card"><p><b class="warn">Проверь:</b> ${esc(warnOf(p))}</p></div>` : ""}
+<div class="list">
+${det("pv", `CV готово<small style="display:block;font-weight:400">${a && a.src !== "typ" ? `Слова вакансии: ${a.have + a.learn.length} из ${a.total}` : pup ? esc(c.headline) : a ? "Под частые требования таких мест" : "Обычное, с лёгкой подгонкой"}</small>`, cvHtml(c))}
 ${det("msg", `Сообщение<span class="clip" lang="pl">${esc(d.pl.replace(/\n+/g, " "))}</span>`, `<label><span>Шаблон</span><select id="key" data-c="key">${p.msg ? `<option value="ai" ${d.key === "ai" ? "selected" : ""}>Под это место</option>` : ""}${Object.entries(TPL).map(([k, t]) => `<option value="${k}" ${d.key === k ? "selected" : ""}>${t.name}</option>`).join("")}</select></label><label><span>Тема письма</span><input id="subj" data-f="d.subj" value="${esc(d.subj)}"></label><label><span>Текст, можно менять</span><textarea id="pl" rows="4" lang="pl" data-f="d.pl">${esc(d.pl)}</textarea></label>${p.email || m ? `<div style="margin:-6px -16px">${sw("inl", "inline", d.inline, "Добавить CV текстом в конец")}</div>` : ""}${d.ru ? `<div class="stack tight"><small><b>По-русски</b></small><small class="pre">${esc(d.ru)}</small></div>` : ""}`)}
-${det("opt", "Настроить CV", `${p.group === "pup" ? "" : `<div><small>Что подстроено</small><ul class="pl">${c.why.map(x => `<li>${esc(x)}`).join("")}</ul></div>`}<div><small>Вид CV</small><div style="margin-top:6px">${seg("dcv", "dcv", base.id, cvs.map(x => [x.id, x.label]))}</div></div>${S.ced ? edForm("edplace") : `<div class="wrap"><button class="btn" data-a="edit1">Изменить текст CV</button>${p.cvEd ? `<button class="btn" data-a="edundo">Вернуть автоматическое</button>` : ""}</div>`}`)}
-${p.group === "pup" ? "" : sw("ats", "ats", atsOn(p), "Максимальный ATS")}${p.group === "pup" ? "" : det("adbox", `Текст объявления<small style="display:block;font-weight:400">${p.ad ? "Вставлен, CV собрано по нему" : c.ats?.src === "kw" ? "Слова из объявления уже есть, полный текст точнее" : "Скопируй с сайта и вставь сюда: CV станет точнее"}</small>`, `<label><span>Скопируй объявление целиком</span><textarea id="adt" rows="3" data-p="ad">${esc(p.ad)}</textarea></label>`)}${sw("ph", "photo", c.photo, "Моё фото в CV")}${HOST.canShare() && photos.length ? sw("phc", "ph", d.ph, `Приложить фото работ (${photos.length})`) : ""}</div>
-${c.ats ? atsCard(c, p) : ""}${c.miss.length && p.group !== "pup" ? `<p class="mut" style="padding-inline:4px"><b class="warn">Просят, а в CV этого нет:</b> ${esc(c.miss.join(", "))}. Можно всё равно откликнуться.</p>` : ""}</section>
-${dir ? "" : `<section class="sect"><h2>Как откликнуться</h2><div class="list">${step(1, "Сохрани CV", HOST.ios ? "Выбери «Сохранить в Файлы»" : "PDF попадёт в загрузки", `<button class="btn" data-a="did" data-v="1">Сохранить</button>`)}${step(2, "Скопируй текст", "Потом вставишь его в отклик", `<button class="btn" data-a="did" data-v="2">Копировать</button>`)}${step(3, ...last)}</div></section>`}
-${other ? `<section class="sect"><h2>Другие способы</h2><div class="list">${other}</div></section>` : ""}</div>`;
+${!hasAd && !pup && first ? row("copy", "Вставить текст объявления", "Скопируй его на сайте, и CV станет точнее", `data-a="pastead"`, "", "") : ""}
+${det("opt", `Настроить${bad.length && !pup ? `<small style="display:block;font-weight:400"><span class="warn">Нет в CV:</span> ${esc(bad.map(x => x.split(":")[0]).join(", "))}</small>` : ""}`, `<div class="flush">${pup ? "" : sw("ats", "ats", atsOn(p), "Максимальный ATS")}${sw("ph", "photo", c.photo, "Моё фото в CV")}${HOST.canShare() && photos.length ? sw("phc", "ph", d.ph, `Приложить фото работ (${photos.length})`) : ""}</div>
+${a ? atsCard(c, p) : ""}${c.miss.length && !pup ? `<small>На что обратить внимание: ${esc(c.miss.join("; "))}.</small>` : ""}
+${pup ? "" : `<label><span>Текст объявления${p.ad ? "" : hasAd ? ": слова из него уже есть, но полный текст точнее" : ""}</span><textarea id="adt" rows="2" data-p="ad">${esc(p.ad)}</textarea></label>`}
+<div><small>Вид CV</small><div style="margin-top:6px">${seg("dcv", "dcv", base.id, cvs.map(x => [x.id, x.label]))}</div></div>
+${S.ced ? edForm("edplace") : `<div class="wrap"><button class="btn" data-a="edit1">Изменить текст CV</button>${p.cvEd ? `<button class="btn" data-a="edundo">Вернуть автоматическое</button>` : ""}</div>`}
+${pup ? "" : `<small>Подстроено: ${esc(c.why.join("; "))}.</small>`}`)}</div>
+${dir ? "" : `<div class="list">${step(1, "Сохранить CV", "CV сохранено", `data-a="did" data-v="1"`)}${step(2, "Скопировать текст", "Текст скопирован", `data-a="did" data-v="2"`)}${L.href ? step(3, L.t, L.done, `data-a="did" data-v="3" ${L.href}`, "a") : `<div class="r stp"><b>3</b><span>${L.t}<small>${L.sub}</small></span><i></i></div>`}</div>`}
+${other ? `<div class="list">${det("oth", "Другие способы", `<div class="flush">${other}</div>`)}</div>` : ""}</div>`;
   },
 
   add() {
     const d = S.d, f = (k, l, x = "") => `<label><span>${l}</span><input id="a-${k}" data-f="d.${k}" value="${esc(d[k])}" ${x}></label>`;
     return `${back("Отмена", d.id ? "Изменить место" : "Новое место", 1)}<div class="in"><h1>${d.id ? "Изменить место" : "Новое место"}</h1>
+${d.id ? "" : `<div class="card stack"><button class="btn main full" data-a="pasteadd">${ic("copy")}Вставить объявление</button><small>Скопируй текст или ссылку на сайте и нажми. Телефон, зарплата и должность заполнятся сами.</small></div>`}
 <div class="card stack">${f("name", "Название салона или магазина")}${f("role", "Должность по-польски, попадёт в письмо", 'placeholder="asystentka fryzjera"')}${f("web", "Ссылка на объявление или сайт", 'inputmode="url" autocapitalize="off" placeholder="https://"')}
-<label><span>Текст объявления: по нему подгоняется CV</span><textarea id="a-ad" rows="3" data-f="d.ad">${esc(d.ad)}</textarea></label></div>
+<label><span>Текст объявления: по нему подгоняется CV</span><textarea id="a-ad" rows="2" data-f="d.ad">${esc(d.ad)}</textarea></label></div>
 <div class="card stack"><h2>Контакты</h2>${f("phone", "Телефон", 'inputmode="tel"')}${f("email", "E-mail", 'inputmode="email" autocapitalize="off"')}${f("address", "Адрес или район")}</div>
 <div class="list">${det("more", "Ещё поля", `<label><span>Что это</span><select id="a-group" data-f="d.group">${Object.entries(GROUP).map(([k, v]) => `<option value="${k}" ${d.group === k ? "selected" : ""}>${v}</option>`).join("")}</select></label>
 <label><span>Какое CV отправлять</span><select id="a-cv" data-f="d.cv">${cvs.map(c => `<option value="${c.id}" ${d.cv === c.id ? "selected" : ""}>${esc(c.label)}</option>`).join("")}</select></label>
@@ -330,12 +393,11 @@ ${f("insta", "Ссылка на Instagram", 'inputmode="url" autocapitalize="off
 
   cv() {
     const base = cvs.find(x => x.id === S.cv) || cvs[0], c = { ...cvOf(base.id), for: base.for };
-    if (downloads) makePdf(c).catch(() => { });
+    warm(c);
     return `${mini("Резюме")}<div class="in"><h1>Резюме</h1><div class="stack">${seg("cv", "cvtab", c.id, cvs.map(x => [x.id, x.label]))}<p class="mut" style="padding-inline:4px">${esc(c.for)} При отклике CV само подстроится под вакансию.</p></div>
 <div class="stack"><div data-swap>${S.peek ? cvHtml(c) : `<div class="peek">${cvHtml(c)}</div>`}</div><div class="wrap"><button class="btn main" data-a="cvpdf">Сохранить PDF</button><button class="btn" data-a="peek">${S.peek ? "Свернуть" : "Показать целиком"}</button></div></div>
-${S.num ? `<div class="card stack"><h2>Факты для CV</h2><p class="mut">Пиши только правду: на собеседовании могут спросить. Чего не помнишь, оставь пустым.</p>${[["svc", "Что умеешь делать сама, без помощи мастера", CVGEN.SVC], ["tools", "Что ещё умеешь", CVGEN.TOOLS]].map(([k, l, all]) => `<div class="stack"><small>${l}</small><div class="wrap many">${Object.entries(all).map(([i, x]) => `<button class="chip" data-a="numtog" data-v="${k}.${i}" aria-pressed="${!!S.num[k]?.includes(i)}">${x[0]}</button>`).join("")}${k === "tools" ? `<button class="chip" data-a="numtog" data-v="sanepid" aria-pressed="${!!S.num.sanepid}">Есть книжка санэпида</button>` : ""}</div></div>`).join("")}${[["clients", "Сколько клиентов в день, в среднем", 1], ["team", "Сколько человек работало в салоне", 1], ["hours", "Сколько часов практики в неделю", 1], ["brands", "Марки косметики, с которыми работала"], ["certs", "Курсы и сертификаты: название, год"], ["insta", "Instagram с работами, если он есть"]].map(([k, l, n]) => `<label><span>${l}</span><input id="n-${k}" data-f="num.${k}" value="${esc(S.num[k])}" ${n ? 'inputmode="numeric" maxlength="2"' : 'autocapitalize="off" maxlength="160"'}></label>`).join("")}<div class="wrap"><button class="btn main" data-a="numsave">Сохранить</button><button class="btn" data-a="numoff">Отмена</button></div></div>` : ""}
-<section class="sect"><h2>Стиль CV</h2>${seg("style", "style", classic() ? "classic" : "color", [["classic", "Эталонный"], ["color", "Цветной"]])}</section>
-<div class="list">${sw("atsall", "ats", me.ats !== false, "Максимальный ATS для всех вакансий")}${S.num ? "" : row("plus", "Факты для CV", me.num && Object.keys(me.num).length ? "Добавлены, можно изменить" : "Сделают CV сильнее: услуги, клиенты, марки", `data-a="num"`)}${sw("ph", "photo", c.photo, "Фото в CV")}${S.ced ? `<div class="pad">${edForm("cvsave")}</div>` : row("pen", "Изменить текст", "", `data-a="cvedit"`)}${base.ed && !S.ced ? row("undo", "Вернуть исходный текст", "", `data-a="cvreset"`, "", "") : ""}${row("copy", "Скопировать текстом", "", `data-a="cvcopy"`, "", "")}</div>
+${S.num ? `<div class="card stack"><h2>Факты для CV</h2><p class="mut">Пиши только правду: на собеседовании могут спросить. Чего не помнишь, оставь пустым. Сохраняется само.</p>${[["svc", "Что умеешь делать сама, без помощи мастера", CVGEN.SVC], ["tools", "Что ещё умеешь", CVGEN.TOOLS]].map(([k, l, all]) => `<div class="stack"><small>${l}</small><div class="wrap many">${Object.entries(all).map(([i, x]) => `<button class="chip" data-a="numtog" data-v="${k}.${i}" aria-pressed="${!!S.num[k]?.includes(i)}">${x[0]}</button>`).join("")}${k === "tools" ? `<button class="chip" data-a="numtog" data-v="sanepid" aria-pressed="${!!S.num.sanepid}">Есть книжка санэпида</button>` : ""}</div></div>`).join("")}${[["clients", "Сколько клиентов в день, в среднем", 1], ["team", "Сколько человек работало в салоне", 1], ["hours", "Сколько часов практики в неделю", 1], ["brands", "Марки косметики, с которыми работала"], ["certs", "Курсы и сертификаты: название, год"], ["insta", "Instagram с работами, если он есть"]].map(([k, l, n]) => `<label><span>${l}</span><input id="n-${k}" data-f="num.${k}" value="${esc(S.num[k])}" ${n ? 'inputmode="numeric" maxlength="2"' : 'autocapitalize="off" maxlength="160"'}></label>`).join("")}<button class="btn main full" data-a="numoff">Готово</button></div>` : ""}
+<div class="list">${S.num ? "" : row("pen", "Факты для CV", factN() ? `Заполнено: ${factN()} из 9` : "2 минуты, и CV станет сильнее", `data-a="num"`)}${det("cvset", "Настройки CV", `<div>${seg("style", "style", classic() ? "classic" : "color", [["classic", "Эталонный"], ["color", "Цветной"]])}</div><div class="flush">${sw("atsall", "ats", me.ats !== false, "Максимальный ATS")}${sw("ph", "photo", c.photo, "Фото в CV")}</div>${S.ced ? edForm("cvsave") : `<div class="wrap"><button class="btn" data-a="cvedit">Изменить текст</button><button class="btn" data-a="cvcopy">Скопировать текстом</button>${base.ed ? `<button class="btn" data-a="cvreset">Вернуть исходный</button>` : ""}</div>`}`)}</div>
 <section class="sect"><h2>Фото работ</h2><div class="card stack"><p class="mut">Укладки, уход, причёски: до ${MAXPH} фото. Их можно отправить вместе с CV. Если видно лицо, спроси у человека разрешение.</p>${photos.length ? `<div class="phs">${photos.map((p, i) => `<figure><img src="${esc(p.img)}" alt="Работа ${i + 1}"><button data-a="delph" data-v="${esc(p.id)}" aria-label="Удалить фото ${i + 1}">${ic("x")}</button></figure>`).join("")}</div>` : ""}${photos.length < MAXPH ? `<label class="btn full pick">${ic("plus")}Добавить фото<input type="file" id="addph" accept="image/*" multiple></label>` : ""}</div></section></div>`;
   },
 
@@ -353,10 +415,11 @@ ${S.num ? `<div class="card stack"><h2>Факты для CV</h2><p class="mut">�
 // Нижняя панель с главным действием: на этих экранах она заменяет меню
 const B = {
   send() {
-    const p = P(), d = S.d, mark = p.status === "new" ? "Отправила, отметить" : "Готово, отметить";
-    if (!direct(p)) return `<button class="btn full ${d.did?.[3] ? "main" : ""}" data-a="marksent">${mark}</button>`;
-    return d.shared ? `<button class="btn main full" data-a="marksent">${mark}</button><button class="lnk" data-a="share">Отправить ещё раз</button>`
-      : `<button class="btn main full" data-a="share">Отправить CV с текстом</button><button class="lnk" data-a="marksent">Уже отправила, отметить</button>`;
+    const p = P(), d = S.d, mark = p.status === "new" ? "Отправила, отметить" : "Готово, отметить", dir = direct(p), done = dir ? d.shared : d.did?.[3];
+    if (done) return `<button class="btn main full" data-a="marksent">${mark}</button>` + (dir ? `<button class="lnk" data-a="share">Отправить ещё раз</button>` : `<small style="text-align:center">Когда отправишь, нажми кнопку</small>`);
+    const skip = `<button class="lnk" data-a="marksent">Уже отправила, отметить</button>`, L = lastStep(p, ...links2(p)), wait = Date.now() - pdfBad > 8000 && !pdfOk.has(makePdf(cvOf(d.cv, p)));
+    if (!dir && d.did?.[1]) return L.href ? `<a class="btn main full" data-a="did" data-v="3" ${L.href}>${L.t}</a><small style="text-align:center">${L.sub}</small>` : `<button class="btn main full" data-a="marksent">${mark}</button>`;
+    return `<button class="btn main full" data-a="${dir ? "share" : "next"}" ${wait ? "disabled" : ""}>${wait ? "Готовлю CV…" : dir ? "Отправить CV с текстом" : d.did?.[2] ? "Сохранить CV" : "Сохранить CV и скопировать текст"}</button>${skip}`;
   },
   add: () => `<button class="btn main full" data-a="saveadd">Сохранить</button>`
 };
@@ -394,6 +457,7 @@ const hud = text => {
 const go = () => {
   if (keyOf() === lastKey) calm(460);
   if (!ready || still.matches || keyOf() === lastKey) return render();
+  if (Date.now() - toastAt > 1200 && !toastEl.querySelector("button")) toastOff(); // старое сообщение не едет на новый экран
   const from = lastView, d = depth(), kind = from === "add" ? "down" : viewOf() === "add" ? "up" : d > lastDepth ? "in" : d < lastDepth && S.tab === lastTab ? "out" : "tab";
   ghost?.remove(); app.getAnimations().forEach(a => a.cancel());
   const g = ghost = app.cloneNode(true), top = app.scrollTop; g.removeAttribute("id"); g.className = "scr ghost" + (app.classList.contains("sc") ? " sc" : ""); g.inert = true; g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
@@ -446,6 +510,17 @@ const soft = () => { clearTimeout(softT); if (typing()) return stale = true; con
 const blank = () => ({ group: "salon", cv: "salon", name: "", role: "asystentka fryzjera", address: "", phone: "", email: "", web: "", insta: "", pay: "", contract: "", until: "", about: "", ad: "" });
 const lines = s => String(s).split("\n").map(x => x.trim()).filter(Boolean);
 const putEd = (ed, msg) => { const c = cvs.find(x => x.id === S.cv), was = c.ed || null, put = e => { c.ed = e; write("cv/" + c.id, () => db.doc("cv/" + c.id).update({ ed: e })); }; put(ed); toast(msg, () => put(was)); };
+// Факты сохраняются сразу; неверное поле пропускаем и говорим о нём
+const numPut = () => {
+  const q = {}; let err = ""; for (const [k, max, n] of [["clients", 60, "клиенты"], ["team", 40, "команда"], ["hours", 40, "часы"]]) { const v = String(S.num[k] || "").trim(); if (!v) continue; if (!/^\d{1,2}$/.test(v) || +v < 1 || +v > max) err ||= `Проверь число, ${n}: от 1 до ${max}.`; else q[k] = +v; }
+  for (const k of ["brands", "certs"]) { const v = String(S.num[k] || "").replace(/\s+/g, " ").trim().slice(0, 160); if (v) q[k] = v; }
+  const ig = String(S.num.insta || "").trim().replace(/^https?:\/\//, "").replace(/^(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?].*$/, "");
+  if (ig && !/^[\w.]{1,30}$/.test(ig)) err ||= "Проверь Instagram: нужно имя вроде @kate.hair."; else if (ig) q.insta = ig;
+  for (const [k, all] of [["svc", CVGEN.SVC], ["tools", CVGEN.TOOLS]]) { const a = Object.keys(all).filter(i => S.num[k]?.includes(i)); if (a.length) q[k] = a; } if (S.num.sanepid) q.sanepid = true;
+  me.num = q; write("settings/me", () => db.doc("settings/me").update({ num: q })); return err;
+};
+// Отклик отмечен: возвращаемся к списку, там уже следующее дело
+const mark = id => { hud("Готово"); pend(null); S.step = S.id = null; S.d = {}; setStatus(id, "sent"); };
 const A = {
   week() { S.wk = weekText(); },
   weekoff() { S.wk = null; },
@@ -456,7 +531,7 @@ const A = {
   tab(v) { S.num = null; if (S.tab === v && !depth()) { S.filter = "active"; S.q = ""; render(); app.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" }); return true; } S.ced = null; S.tab = v; S.wk = null; S.id = S.step = null; S.edit = false; S.d = {}; },
   lock(v) { A.tab("places"); pos.places = 0; S.filter = v; S.q = ""; },
   filter(v) { S.filter = v; },
-  open(v) { S.ced = null; S.id = v; S.step = null; S.d = {}; if (P()?.fresh) save(v, { fresh: false }); },
+  open(v) { setTimeout(() => pdfLibs(true).catch(() => { }), 700); S.ced = null; S.id = v; S.step = null; S.d = {}; if (P()?.fresh) save(v, { fresh: false }); },
   back() { S.ced = null; S.id = null; S.d = {}; },
   status(v) { if (P().status !== v) setStatus(S.id, v); },
   send() { S.ced = null; openSend(P(), P().status === "new" ? null : "krotka"); },
@@ -465,7 +540,26 @@ const A = {
   gothanks(v) { A.open(v); A.thanks(); },
   prep() { A.tab("talk"); S.talk = "qa"; },
   talk(v) { S.talk = v; },
-  did(v) { if (v === "1") A.pdf(); if (v === "2") A.copymsg(); S.d.did[v] = true; S.d.just = +v; setTimeout(() => { render(); if (S.d) S.d.just = 0; }, 60); return true; },
+  did(v) {
+    const d = S.d, ok = n => { if (S.d !== d) return; d.did[n] = true; d.just = +n; calm(0); render(); d.just = 0; };
+    if (v === "1") savePdf(cvOf(d.cv, P())).then(r => r && ok(1)); if (v === "2") { A.copymsg(); ok(2); } if (v === "3") { if (P().status === "new") pend({ id: S.id, at: Date.now() }); setTimeout(() => ok(3), 60); } return true;
+  },
+  next() { // одним нажатием: текст в буфер, CV в файлы
+    const d = S.d; navigator.clipboard?.writeText(fullBody()).then(() => { d.did[2] = true; if (S.d === d && d.did[1]) render(); }, () => { });
+    savePdf(cvOf(d.cv, P()), "CV сохранено, текст скопирован.").then(r => { if (S.d !== d) return; if (r) { d.did[1] = true; d.just = 1; } render(); d.just = 0; }); return true;
+  },
+  askyes(v) { closeAsk(); pend(null); S.tab = S.tab || "today"; mark(v); },
+  askno() { closeAsk(); pend(null); return true; },
+  tipoff() { me.tipOff = iso(new Date(Date.now() + 10 * 864e5)); write("settings/me", () => db.doc("settings/me").update({ tipOff: me.tipOff })); },
+  more() { S.more = true; },
+  skip() { const id = S.id; S.id = null; setStatus(id, "no"); },
+  waitmeet() { save(S.id, { status: "sent", meet: "", next: remindDay(today(), 4) }, "Встреча была, жду ответа"); toast("Напомню " + nice(P().next) + "."); },
+  async pastead() { const t = await pasteText(); if (!t || t.length < 40) { S.open.opt = true; go(); setTimeout(() => { const e = document.getElementById("adt"); e?.scrollIntoView({ block: "center" }); e?.focus(); }, 80); return toast(t ? "Это не похоже на объявление. Скопируй его текст целиком." : "Вставь текст объявления в это поле."); } setAd(P(), t); go(); },
+  async pasteadd() {
+    const t = await pasteText(); if (!t) { document.getElementById("a-ad")?.focus(); return toast("Вставь текст пальцем в поле «Текст объявления»."); }
+    const d = S.d, link = /^https?:\/\/\S+$/.test(t); if (link) d.web = t.replace(/^http:/, "https:"); else d.ad = t.slice(0, 8000);
+    const got = link ? (d.name ||= /olx\.pl/.test(t) ? "Салон с OLX" : "", ["ссылка"]) : fillAd(d, t, true), dup = d.web && places.find(p => p.web && p.web.replace(/[?#].*/, "") === d.web.replace(/[?#].*/, "")); render(); toast(dup ? `Такое место уже есть: ${dup.name}.` : got.length ? "Заполнил: " + got.join(", ") + ". Проверь." : "Текст вставлен, остальное впиши сама.");
+  },
   remind() { openSend(P(), "przypomnienie"); },
   thanks() { openSend(P(), "dziekuje"); },
   unsend() { S.ced = null; S.step = null; S.d = {}; },
@@ -482,29 +576,21 @@ const A = {
   style(v) { me.style = v; write("settings/me", () => db.doc("settings/me").update({ style: v })); },
   num() { S.num = { ...me.num }; },
   facts() { A.tab("cv"); A.num(); setTimeout(() => app.querySelector(".many")?.closest(".card").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" }), 560); },
-  numoff() { S.num = null; },
-  numtog(v) { const [k, i] = v.split("."); if (k === "sanepid") S.num.sanepid = !S.num.sanepid; else { const a = S.num[k] || []; S.num[k] = a.includes(i) ? a.filter(x => x !== i) : [...a, i]; } },
-  numsave() {
-    const q = {}; for (const [k, max] of [["clients", 60], ["team", 40], ["hours", 40]]) { const v = String(S.num[k] || "").trim(); if (!v) continue; if (!/^\d{1,2}$/.test(v) || +v < 1 || +v > max) return toast(`Проверь число: от 1 до ${max}.`), true; q[k] = +v; }
-    for (const k of ["brands", "certs"]) { const v = String(S.num[k] || "").replace(/\s+/g, " ").trim().slice(0, 160); if (v) q[k] = v; }
-    const ig = String(S.num.insta || "").trim().replace(/^https?:\/\//, "").replace(/^(www\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?].*$/, "");
-    if (ig && !/^[\w.]{1,30}$/.test(ig)) return toast("Проверь Instagram: нужно имя вроде @kate.hair."), true; if (ig) q.insta = ig;
-    for (const [k, all] of [["svc", CVGEN.SVC], ["tools", CVGEN.TOOLS]]) { const a = Object.keys(all).filter(i => S.num[k]?.includes(i)); if (a.length) q[k] = a; } if (S.num.sanepid) q.sanepid = true;
-    me.num = q; S.num = null; write("settings/me", () => db.doc("settings/me").update({ num: q })); toast("Готово, CV обновлено.");
-  },
+  numoff() { const e = numPut(); if (e) { toast(e); return true; } S.num = null; toast("CV обновлено."); },
+  numtog(v) { const [k, i] = v.split("."); if (k === "sanepid") S.num.sanepid = !S.num.sanepid; else { const a = S.num[k] || []; S.num[k] = a.includes(i) ? a.filter(x => x !== i) : [...a, i]; } numPut(); },
   cvedit() { edOpen(cvOf(S.cv)); },
   cvsave() { putEd(edRead(), "CV сохранено."); S.ced = null; },
   cvreset() { putEd(null, "Вернул исходный текст."); },
   share() {
     const p = P(), c = cvOf(S.d.cv, p), subj = S.d.subj, text = fullBody(), extra = S.d.ph ? photoFiles() : [];
     if (p.email) navigator.clipboard?.writeText(p.email).catch(() => { });
-    makePdf(c).then(b => HOST.share(pdfName(c), b, subj, text, extra)).then(() => { S.d.shared = true; soft(); toast("Если ушло, отметь это внизу."); }).catch(e => { if (e?.name !== "AbortError") { console.warn(e); toast("Меню не открылось. Сохрани PDF и прикрепи вручную."); } });
+    makePdf(c).then(b => HOST.share(pdfName(c), b, subj, text, extra)).then(() => { S.d.shared = true; if (p.status === "new") pend({ id: p.id, at: Date.now() - 2500 }); soft(); setTimeout(checkBack, 900); }).catch(e => { if (e?.name !== "AbortError") { console.warn(e); toast("Меню не открылось. Сохрани PDF и прикрепи вручную."); } });
     return true;
   },
-  backup() { saveFile("Копия_трекера_" + today() + ".json", HOST.backup(), "Копия сохранена."); return true; },
+  backup() { saveFile("Копия_трекера_" + today() + ".json", HOST.backup(), "Копия сохранена.").then(r => { if (r) { me.bk = today(); write("settings/me", () => db.doc("settings/me").update({ bk: me.bk })); soft(); } }); return true; },
   copy(v, b) { copy(v); const old = b.innerHTML; b.innerHTML = TICK; b.classList.add("tick"); setTimeout(() => { b.innerHTML = old; b.classList.remove("tick"); }, 1500); return true; },
   copymsg() { copy(S.d.pl + (S.d.inline ? "\n\n" + cvText(cvOf(S.d.cv, P())) : ""), "Сообщение скопировано."); return true; },
-  marksent() { hud("Готово"); const p = P(), rem = S.d.key === "przypomnienie"; S.step = null; S.d = {}; if (p.status === "new") setStatus(p.id, "sent"); else { save(p.id, p.status === "sent" ? { next: remindDay(today(), 7) } : {}, rem ? "Напомнила о себе" : "Написала ещё раз"); toast("Записано."); } },
+  marksent() { const p = P(), rem = S.d.key === "przypomnienie"; if (p.status === "new") return mark(p.id); hud("Готово"); S.step = null; S.d = {}; { save(p.id, p.status === "sent" ? { next: remindDay(today(), 7) } : {}, rem ? "Напомнила о себе" : "Написала ещё раз"); toast("Записано."); } },
   ics() { saveIcs(P()); return true; },
   add() { S.step = "add"; S.d = blank(); },
   editp() { S.step = "add"; S.d = { ...blank(), ...P(), ad: P().ad || "" }; },
@@ -513,9 +599,9 @@ const A = {
     const d = S.d; if (!d.name?.trim()) { toast("Напиши название."); return true; }
     const x = {}; for (const k of ["name", "role", "group", "cv", "address", "phone", "email", "web", "insta", "pay", "contract", "until", "about"]) x[k] = String(d[k] || "").trim();
     if (x.web && !/^https?:\/\//.test(x.web)) x.web = "https://" + x.web; x.web = x.web.replace(/^http:/, "https:");
-    x.ad = str(d.ad, 8000); if (d.id) save(d.id, x);
+    x.ad = str(d.ad, 8000); if (d.area) x.area = d.area; if (d.id) save(d.id, x);
     else {
-      Object.assign(x, { status: "new", created: today(), prio: 3, tpl: x.group === "salon" ? (d.ad ? "ogloszenie" : "zapytanie") : x.group === "pup" ? "pup" : "sklep", ad: str(d.ad, 8000), log: [{ d: today(), t: "Добавлено" }] });
+      Object.assign(x, { status: "new", created: today(), prio: 3, tpl: x.group === "salon" ? (d.ad || /olx|pracuj|jooble/.test(x.web) ? (cyr(d.ad) && !/[a-ząćęłńóśźż]{5}/i.test(d.ad.slice(0, 80)) ? "rosyjski" : "ogloszenie") : "zapytanie") : x.group === "pup" ? "pup" : "sklep", ad: str(d.ad, 8000), log: [{ d: today(), t: "Добавлено" }] });
       if (d.msg?.pl) x.msg = d.msg;
       const ref = db.collection("places").doc(); places.push({ id: ref.id, ...x }); write("places/" + ref.id, () => ref.set(x)); S.id = ref.id;
     }
@@ -548,7 +634,9 @@ app.addEventListener("change", e => {
   if (c === "inline") { S.d.inline = t.checked; links(); }
   if (c === "photo") { const x = cvs.find(y => y.id === (S.step === "send" ? S.d.cv : S.cv)); const k = (S.step === "send" ? cvOf(S.d.cv, P()).hv : classic()) ? "foto" : "photo"; x[k] = t.checked; write("cv/" + x.id, () => db.doc("cv/" + x.id).update({ [k]: x[k] })); calm(400); soft(); }
   if (c === "ats") { const v = t.checked; if (S.step === "send") save(S.id, { ats: v }); else { me.ats = v; write("settings/me", () => db.doc("settings/me").update({ ats: v })); } calm(400); soft(); toast(v ? "Включено: CV собирается по словам вакансии." : "Выключено: обычное CV с лёгкой подгонкой."); }
-  if (k === "ad" && P()) { save(S.id, { ad: t.value.slice(0, 8000) }); toast(t.value.trim() ? "CV перестроено под объявление." : "Текст убран."); t.blur(); render(); }
+  if (k === "ad" && P()) { setAd(P(), t.value.trim()); t.blur(); render(); }
+  if (/^num\./.test(t.dataset.f || "")) { const e = numPut(); if (e) toast(e); }
+  if (t.id === "a-ad" && !S.d.id && t.value.trim().length > 40) { const g = fillAd(S.d, t.value, true); if (g.length) { t.blur(); render(); toast("Заполнил: " + g.join(", ") + ". Проверь."); } }
   if (k === "notes" && P()) save(S.id, { notes: t.value });
   if (k === "meet" && P()) { const p = P(), v = t.value; save(p.id, v ? { meet: v, status: ["hired", "no"].includes(p.status) ? p.status : "trial", next: "" } : { meet: "" }, v ? "Встреча " + nice(v) + " " + v.slice(11) : "Встреча отменена"); stale = true; document.getElementById("meetb").innerHTML = meetBtns(p); }
 });
@@ -563,7 +651,7 @@ const start = async old => {
   for (const [k, f] of [["downloads", x => downloads = x], ["tts", x => tts = x]]) c.use(k).then(x => { f(x); if (ready && x) soft(); }, () => { });
   db = await c.use("db"); if (!db) { failed = "Список не открылся. Войди в Claude и открой страницу снова."; return render(); }
   let got = 0; const t = setTimeout(() => { if (!ready) { failed = "База не отвечает. Проверь интернет: список появится сам."; render(); } }, 10000);
-  const ok = bit => { got |= bit; if (got === 7 && me && cvs.length) { clearTimeout(t); ready = true; soft(); } else if (got === 7) { failed = "Данные ещё не загружены."; render(); } };
+  const ok = bit => { got |= bit; if (got === 7 && me && cvs.length) { clearTimeout(t); ready = true; tidy(); soft(); setTimeout(checkBack, 900); } else if (got === 7) { failed = "Данные ещё не загружены."; render(); } };
   const bad = e => { clearTimeout(t); failed = "Список сейчас недоступен. Открой страницу ещё раз."; if (ready) toast(failed); else render(); };
   db.collection("places").onSnapshot(s => { places = s.docs.map(d => ({ ...structuredClone(d.data()), id: d.id })); ok(1); }, bad);
   db.collection("photo").onSnapshot(s => { photos = s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => a.at - b.at); if (ready) soft(); }, () => { });

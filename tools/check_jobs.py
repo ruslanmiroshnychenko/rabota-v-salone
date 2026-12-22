@@ -6,7 +6,11 @@ SK = set("uslugi kosmetyki higiena klient recepcja oferta jezyki doradztwo sprze
 EX = set("mycie uslugi stanowisko dobor prezentacja kontakt zapas higiena".split())
 bad = []
 f = json.load(open("jobs.json", encoding="utf-8"))
-if set(f) != {"updated", "jobs"}: bad.append("в корне нужны только updated и jobs")
+if set(f) - {"old"} != {"updated", "jobs"}: bad.append("в корне нужны только updated, jobs и old")
+OLD = {"taczaka-20", "fale-loki-koki", "drop-hair", "olx-nachinayushchiy", "jld-posnania", "jld-solidarnosci"}
+for i, x in f.get("old", {}).items():
+    if i not in OLD: bad.append(f"old: неизвестное место {i}")
+    if not isinstance(x, dict) or set(x) - {"closed", "kw"} or not isinstance(x.get("closed", False), bool) or not all(isinstance(w, str) and 2 < len(w) <= 60 for w in x.get("kw", [])): bad.append(f"old {i}: только closed (true/false) и kw (фразы по-польски)")
 if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(f.get("updated"))): bad.append("updated: дата ГГГГ-ММ-ДД")
 ids, webs = set(), set()
 for n, j in enumerate(f.get("jobs", [])):

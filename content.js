@@ -52,6 +52,23 @@ tel. {tel}`,
     ru: `Добрый день! Хочу откликнуться на должность: {rola}.
 По профессии я парикмахер. За три года практики в салоне советовала клиентам косметику под тип волос, показывала средства и следила за их наличием. Легко общаюсь с клиентами, говорю по-польски, по-украински и по-русски.
 Живу в Познани, могу начать сразу, работать по сменам и в выходные. CV во вложении.` },
+  recepcja: { name: "Ресепшн", subj: "{rola} – CV, {imie}",
+    pl: `Dzień dobry,
+
+piszę w sprawie ogłoszenia na stanowisko: {rola}.
+
+Jestem fryzjerką z dyplomem zawodowym i trzyletnią praktyką w salonie, dlatego znam jego codzienną pracę. Na co dzień rozmawiałam z klientami, doradzałam kosmetyki i dbałam o porządek. Mówię po polsku, ukraińsku i rosyjsku. Obsługi systemu rezerwacji i kasy szybko się nauczę.
+
+Mieszkam w Poznaniu, mogę zacząć od zaraz, pracować na zmiany i w weekendy. Chętnie przyjdę na rozmowę albo na dzień próbny.
+
+W załączniku przesyłam CV.
+
+Pozdrawiam serdecznie
+{imie}
+tel. {tel}`,
+    ru: `Добрый день! Пишу по объявлению на должность: {rola}.
+Я парикмахер с дипломом и тремя годами практики в салоне, поэтому знаю его ежедневную работу. Каждый день общалась с клиентами, советовала косметику и следила за порядком. Говорю по-польски, по-украински и по-русски. Системе записи и кассе быстро научусь.
+Живу в Познани, могу начать сразу, работать по сменам и в выходные. С радостью приду на собеседование или пробный день. CV во вложении.` },
   krotka: { name: "Коротко: WhatsApp, SMS, Instagram, OLX", subj: "Praca w salonie – {imie}",
     pl: `Dzień dobry! Nazywam się {imie}, jestem fryzjerką po szkole, z trzyletnią praktyką w salonie. Szukam pracy jako asystentka fryzjera w Poznaniu, mogę zacząć od zaraz, także w weekendy. Czy mogę wysłać CV albo przyjść na krótką rozmowę? Pozdrawiam, tel. {tel}`,
     ru: `Добрый день! Меня зовут {imie}, я парикмахер после училища, с тремя годами практики в салоне. Ищу работу помощницей парикмахера в Познани, могу начать сразу, в том числе в выходные. Можно выслать CV или прийти на короткий разговор?` },

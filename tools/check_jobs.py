@@ -1,6 +1,6 @@
 """Проверка jobs.json перед отправкой: python3 tools/check_jobs.py"""
 import json, re, sys
-KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed", "until", "fit", "kw"}
+KEYS = {"id", "added", "name", "role", "group", "area", "address", "phone", "email", "web", "pay", "contract", "about", "src", "cv", "tpl", "prio", "closed", "until", "posted", "fit", "kw"}
 MAX = {"name": 120, "role": 120, "area": 60, "address": 200, "phone": 40, "email": 120, "web": 500, "pay": 80, "contract": 100, "about": 700, "src": 120}
 SK = set("uslugi kosmetyki higiena klient recepcja oferta jezyki doradztwo sprzedaz towar styl cechy".split())
 EX = set("mycie uslugi stanowisko dobor prezentacja kontakt zapas higiena".split())
@@ -10,7 +10,7 @@ if set(f) - {"old"} != {"updated", "jobs"}: bad.append("в корне нужны
 OLD = {"taczaka-20", "fale-loki-koki", "drop-hair", "olx-nachinayushchiy", "jld-posnania", "jld-solidarnosci"}
 for i, x in f.get("old", {}).items():
     if i not in OLD: bad.append(f"old: неизвестное место {i}")
-    if not isinstance(x, dict) or set(x) - {"closed", "kw"} or not isinstance(x.get("closed", False), bool) or not all(isinstance(w, str) and 2 < len(w) <= 60 for w in x.get("kw", [])): bad.append(f"old {i}: только closed (true/false) и kw (фразы по-польски)")
+    if not isinstance(x, dict) or set(x) - {"closed", "kw", "posted"} or not isinstance(x.get("closed", False), bool) or not re.fullmatch(r"(\d{4}-\d\d-\d\d)?", str(x.get("posted", ""))) or not all(isinstance(w, str) and 2 < len(w) <= 60 for w in x.get("kw", [])): bad.append(f"old {i}: только closed (true/false), posted (дата) и kw (фразы по-польски)")
 if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(f.get("updated"))): bad.append("updated: дата ГГГГ-ММ-ДД")
 ids, webs = set(), set()
 for n, j in enumerate(f.get("jobs", [])):
@@ -32,6 +32,7 @@ for n, j in enumerate(f.get("jobs", [])):
     if j.get("tpl") not in ("ogloszenie", "zapytanie", "sklep", "rosyjski"): e("tpl")
     if j.get("prio") not in (1, 2, 3): e("prio 1–3")
     if j.get("until") and not re.fullmatch(r"\d{4}-\d\d-\d\d", str(j["until"])): e("until: дата ГГГГ-ММ-ДД или пусто")
+    if j.get("posted") and (not re.fullmatch(r"\d{4}-\d\d-\d\d", str(j["posted"])) or str(j["posted"]) > str(f.get("updated"))): e("posted: дата ГГГГ-ММ-ДД не из будущего или пусто")
     if "fit" in j:
         t = j["fit"]
         if not isinstance(t, dict) or set(t) - {"headline", "goal", "skills", "exp"}: e("fit: только headline, goal, skills, exp")

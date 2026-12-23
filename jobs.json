@@ -1,6 +1,229 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "jobs": [
+    {
+      "added": "2026-12-23",
+      "phone": "",
+      "email": "",
+      "id": "marie-clinic-recepcja-2026-12",
+      "group": "salon",
+      "cv": "recepcja",
+      "tpl": "ogloszenie",
+      "name": "Marie Clinic, клиника эстетической медицины",
+      "role": "recepcjonistka",
+      "area": "Dębiec",
+      "address": "ul. Czechosłowacka 60, 61-425 Poznań",
+      "web": "https://www.olx.pl/oferta/praca/recepcjonistka-recepcjonista-klinika-medycyny-estetycznej-poznan-CID4-ID1dDp0V.html",
+      "pay": "32–35 zł brutto/godz.",
+      "contract": "umowa zlecenie",
+      "about": "Ресепшен в клинике эстетической медицины: звонки и почта, запись, расписание врачей и косметологов, оплата. Обещают ввести в работу, опыт в beauty в тексте только желателен, но в шапке он отмечен. Часы указаны по-разному: и неполная ставка, и полная. Уточни это сразу.",
+      "src": "OLX, 15.12.2026",
+      "prio": 2,
+      "posted": "2026-12-15",
+      "kw": [
+        "recepcja",
+        "obsługa pacjentów",
+        "obsługa telefoniczna i mailowa",
+        "system rezerwacji wizyt",
+        "zarządzanie grafikiem",
+        "informowanie o zabiegach",
+        "obsługa płatności",
+        "raporty dzienne",
+        "estetyka recepcji",
+        "kultura osobista",
+        "komunikatywność",
+        "umiejętności sprzedażowe",
+        "samodzielność",
+        "odpowiedzialność",
+        "organizacja pracy",
+        "obsługa komputera",
+        "medycyna estetyczna",
+        "kosmetologia",
+        "praca zmianowa"
+      ],
+      "cvt": {
+        "headline": "Recepcjonistka z przygotowaniem w branży beauty",
+        "first": "exp",
+        "profile": "Interesuję się kosmetologią i pielęgnacją, a z branżą beauty jestem związana od **3 lat praktyki w salonie** i zdobycia **dyplomu zawodowego fryzjera**. Szukam pracy w **recepcji**, gdzie liczą się kultura osobista, spokój i dobra organizacja. Chcę rozwijać się w prowadzeniu grafiku i rezerwacji wizyt.",
+        "exp": [
+          "Na co dzień rozmawiałam z osobami odwiedzającymi salon i ustalałam, czego potrzebują.",
+          "Informowałam o usługach i pomagałam wybrać odpowiednią dla klientów{n}.",
+          "Proponowałam kosmetyki do pielęgnacji i tłumaczyłam, jak je stosować.",
+          "Dbałam o czystość i estetyczny wygląd salonu oraz przestrzegałam zasad higieny.",
+          "Pilnowałam zapasu kosmetyków i odpowiednio je przechowywałam.",
+          "Wspierałam zespół, przygotowując stanowiska{z} przed kolejnymi wizytami."
+        ],
+        "skills": [
+          "Kontakt z pacjentem: kultura osobista, komunikatywność, uważne słuchanie, jasne wyjaśnianie.",
+          "Organizacja: odpowiedzialność, porządek, higiena, dbanie o estetykę miejsca.",
+          "Doradztwo: prezentacja usług i kosmetyków, proponowanie produktów uzupełniających.",
+          "Kierunek rozwoju: system rezerwacji wizyt, grafik specjalistów, medycyna estetyczna.",
+          "Języki: ukraiński i rosyjski (ojczyste), polski B1, angielski A2."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-23",
+      "phone": "",
+      "email": "",
+      "id": "hebe-mm-poznan-2026-12",
+      "group": "retail",
+      "cv": "kosmetyki",
+      "tpl": "sklep",
+      "name": "Hebe, MM Poznań",
+      "role": "konsultantka / sprzedawczyni",
+      "area": "Stare Miasto",
+      "address": "MM Poznań, Stare Miasto",
+      "web": "https://www.olx.pl/oferta/praca/hebe-bez-cv-konsultant-sprzedawca-k-m-poznan-mm-CID4-ID1dPrMp.html",
+      "pay": "4 810–4 960 zł brutto/mies.",
+      "contract": "umowa o pracę, pełny etat",
+      "about": "Свежее объявление: выставлено сегодня, опыт и CV не нужны. Нужно советовать косметику, работать на кассе, раскладывать товар и собирать интернет-заказы. Договор umowa o pracę без испытательного срока, есть обучение. Смены и выходные, заявка через форму на сайте фирмы.",
+      "src": "OLX, 23.12.2026",
+      "prio": 2,
+      "posted": "2026-12-23",
+      "kw": [
+        "doradztwo klientom",
+        "dobór kosmetyków",
+        "obsługa kasy",
+        "przyjmowanie towaru",
+        "wykładanie towaru",
+        "kompletowanie paczek",
+        "wiedza o produktach",
+        "praca z ludźmi",
+        "otwartość",
+        "zaangażowanie",
+        "zainteresowanie kosmetykami",
+        "praca zmianowa",
+        "praca w weekendy",
+        "pełny etat"
+      ],
+      "cvt": {
+        "headline": "Konsultantka / Sprzedawczyni w drogerii",
+        "first": "exp",
+        "profile": "Kosmetyki to moja codzienność: przez **3 lata praktyki w salonie fryzjerskim** dobierałam je do potrzeb konkretnych osób i chętnie o nich opowiadam. Mam **dyplom zawodowy fryzjera**. Chcę doradzać w drogerii i poznawać kolejne kategorie produktów. Odpowiadają mi zmiany, weekendy i pełny etat.",
+        "exp": [
+          "Dobierałam kosmetyki do rodzaju włosów i oczekiwań klientów{n}.",
+          "Opowiadałam o działaniu produktów i pokazywałam, jak ich używać w domu.",
+          "Polecałam dodatkowe kosmetyki pasujące do wybranej pielęgnacji.",
+          "Uzupełniałam produkty, sprawdzałam ich dostępność i prawidłowo je przechowywałam.",
+          "Utrzymywałam czystość i porządek w salonie, dezynfekowałam narzędzia i stanowiska."
+        ],
+        "skills": [
+          "Doradztwo kosmetyczne: dobór produktów, pielęgnacja włosów, wyjaśnianie zastosowania.",
+          "Praca z towarem: uzupełnianie, kontrola dostępności, właściwe przechowywanie.",
+          "Praca z ludźmi: otwartość, zaangażowanie, swobodna rozmowa.",
+          "Języki: ukraiński i rosyjski (ojczyste), polski B1, angielski A2."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-23",
+      "phone": "",
+      "email": "",
+      "id": "beauty-place-naramowice-2026-12",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "name": "Salon Beauty Place",
+      "role": "fryzjerka",
+      "area": "Naramowice",
+      "address": "ul. Karpia 19a/2, 61-619 Poznań",
+      "web": "https://www.olx.pl/oferta/praca/fryzjer-poszukiwany-poznan-naramowice-CID4-ID1cKjHm.html",
+      "pay": "podstawa + premia",
+      "contract": "umowa o pracę, zlecenie или B2B; pełny etat",
+      "about": "Салон ищет парикмахера с опытом: женские и мужские стрижки, окрашивание. Сколько лет опыта нужно, не пишут, обещают обучение и готовую базу клиентов. Это запасной вариант: честно напиши, что ты после школы, и спроси о месте помощницы. На B2B не соглашайся.",
+      "src": "OLX, 18.12.2026",
+      "prio": 3,
+      "posted": "2026-12-18",
+      "kw": [
+        "doświadczenie zawodowe",
+        "strzyżenie damskie",
+        "strzyżenie męskie",
+        "koloryzacja",
+        "stylizacja",
+        "doradztwo w pielęgnacji włosów",
+        "porządek na stanowisku",
+        "wizerunek salonu",
+        "relacje z klientami",
+        "praca z klientem",
+        "kultura osobista",
+        "zaangażowanie",
+        "chęć rozwoju",
+        "punktualność",
+        "odpowiedzialność",
+        "elastyczny grafik"
+      ],
+      "cvt": {
+        "headline": "Młodsza fryzjerka z dyplomem zawodowym",
+        "first": "exp",
+        "profile": "Niedawno ukończyłam szkołę branżową z **dyplomem w zawodzie fryzjer**, a **3 lata praktyki** spędziłam w jednym salonie. Lubię doradzać w pielęgnacji i dbam o to, by klient chciał wrócić. Chcę rozwijać się w strzyżeniu damskim i męskim oraz koloryzacji, zaczynając od wsparcia zespołu.",
+        "exp": [
+          "Doradzałam w pielęgnacji i dobierałam kosmetyki do włosów klientów{n}.",
+          "Stylizowałam włosy po umyciu i zabiegach pielęgnacyjnych.",
+          "Pomagałam fryzjerom w trakcie usług i wykonywałam podstawowe usługi fryzjerskie.",
+          "Rozmawiałam z klientami przed usługą, żeby dobrze zrozumieć ich oczekiwania.",
+          "Utrzymywałam porządek na stanowisku i dbałam o wizerunek salonu.",
+          "Dezynfekowałam narzędzia zgodnie z zasadami higieny i BHP."
+        ],
+        "skills": [
+          "Pielęgnacja i stylizacja: mycie, układanie włosów, dobór kosmetyków, porady do domu.",
+          "Kierunek rozwoju: strzyżenie damskie i męskie, koloryzacja.",
+          "Relacje z klientami: kultura osobista, uważna rozmowa, doradztwo.",
+          "Styl pracy: punktualność, odpowiedzialność, zaangażowanie, elastyczny grafik."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-23",
+      "phone": "",
+      "email": "",
+      "id": "new-yorker-king-cross-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "New Yorker, King Cross",
+      "role": "sprzedawczyni",
+      "area": "Grunwald",
+      "address": "King Cross Poznań",
+      "web": "https://www.olx.pl/oferta/praca/sprzedawca-sprzedawczyni-w-sklepie-new-yorker-poznan-king-cross-CID4-ID1dJNVN.html",
+      "pay": "",
+      "contract": "umowa o pracę, 1/2 etatu",
+      "about": "Магазин одежды в галерее, полставки по umowa o pracę, опыт не нужен. Нужно помогать с выбором образа, раскладывать вещи и следить за порядком. Смены утром или после обеда и выходные. Зарплата не указана, спроси о ней. Это запасной вариант, не салон.",
+      "src": "OLX, 22.12.2026",
+      "prio": 3,
+      "posted": "2026-12-22",
+      "kw": [
+        "pomoc klientom w wyborze stylizacji",
+        "prezentacja asortymentu",
+        "przygotowanie asortymentu",
+        "dbanie o czystość",
+        "sprzedaż dodatkowych produktów",
+        "obsługa kasy",
+        "visual merchandising",
+        "zaangażowanie",
+        "praca zmianowa",
+        "praca w weekendy",
+        "niepełny etat"
+      ],
+      "cvt": {
+        "headline": "Sprzedawczyni w sklepie odzieżowym, 1/2 etatu",
+        "first": "skills",
+        "profile": "Pomaganie ludziom w dobrym wyglądzie to coś, co robiłam przez **3 lata praktyki w salonie fryzjerskim**. Teraz chcę doradzać przy wyborze **stylizacji** i poznać podstawy visual merchandisingu. Pasuje mi pół etatu, poranne i popołudniowe zmiany oraz weekendy.",
+        "exp": [
+          "Pomagałam w wyborze usług i produktów, pytając o styl i oczekiwania klientów{n}.",
+          "Pokazywałam produkty salonu i zachęcałam do wypróbowania dodatkowych.",
+          "Układałam fryzury, zwracając uwagę na całość wyglądu.",
+          "Dbałam o czystość, porządek i estetykę salonu przez cały dzień pracy.",
+          "Sprawdzałam, czego brakuje na półkach, i uzupełniałam produkty."
+        ],
+        "skills": [
+          "Doradztwo: rozmowa o potrzebach, wyczucie stylu, prezentacja i polecanie produktów.",
+          "Wygląd sklepu: czystość, porządek, uzupełnianie asortymentu.",
+          "Kierunek rozwoju: visual merchandising, sprzedaż odzieży.",
+          "Dyspozycyjność: zmiany poranne i popołudniowe, weekendy, od zaraz."
+        ]
+      }
+    },
     {
       "added": "2026-12-22",
       "group": "salon",
@@ -424,7 +647,7 @@
       }
     },
     "olx-nachinayushchiy": {
-      "posted": "2026-12-21",
+      "posted": "2026-12-22",
       "cvt": {
         "headline": "Fryzjerka początkująca",
         "first": "exp",

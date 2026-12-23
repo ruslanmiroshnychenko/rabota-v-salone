@@ -19,6 +19,8 @@ def cvt(c, name, say):
     if any(": " not in t for t in c["skills"]): say("cvt.skills: каждая строка «Название: перечень.»")
     t = " ".join([c["headline"], c["profile"], *c["exp"], *c["skills"]])
     if re.search("[а-яё@<>]|\\d{6}|https?:", t, re.I): say("cvt: только польский текст, без контактов и ссылок")
+    if any(re.match(r"(Język|Dyspozycyjn)", x) for x in c["skills"]): say("cvt.skills: языки и график приложение печатает само, убери эту строку")
+    if re.search(r"interesuję się|pasjonuj|moją pasją|pacjent|\\d/\\d etatu", t, re.I): say("cvt: приписанный интерес, «pacjent» или ставка в тексте")
     if re.search(r"\{(?![nz]\})", t): say("cvt: можно только {n} и {z}")
     if re.search(r"samodzielnie (wykon|strzyg|farbow|koloryz)|\b(strzygłam|farbowałam|koloryzowałam|goliłam)|(kilkuletni|wieloletni|bogate) do[sś]wiad|\b(4|5|6|7|8|10)[- ]letni", " ".join([c["profile"], *c["exp"]]), re.I): say("cvt: похоже на выдуманный опыт, проверь по списку фактов")
     for w in re.findall(r"[^\W\d_]{4,}", re.split(r"[,(]", name)[0]):

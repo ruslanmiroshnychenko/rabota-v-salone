@@ -1,6 +1,220 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "jobs": [
+    {
+      "added": "2026-12-24",
+      "phone": "792 111 792, 664 234 204",
+      "email": "",
+      "id": "salon-swiety-marcin-51-2026-12",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "name": "Салон, Święty Marcin 51",
+      "role": "fryzjerka",
+      "area": "Stare Miasto",
+      "address": "ul. Święty Marcin 51, 61-806 Poznań",
+      "web": "https://www.olx.pl/oferta/praca/szukamy-fryzjerki-do-salonu-w-centrum-miasta-lub-wynajem-stanowisko-fryzjerskie-CID4-ID1dPNXp.html",
+      "pay": "ставка + % от услуг, сумма не указана",
+      "contract": "вид договора не указан, pełny etat",
+      "about": "Выставлено сегодня, салон в самом центре, зовут и украинок, польский не обязателен. Берут ли начинающих, не написано: сразу скажи, что ты после школы, и спроси о месте помощницы. Соглашайся на ставку с процентом, а не на аренду кресла, и уточни договор.",
+      "src": "OLX, 24.12.2026",
+      "prio": 2,
+      "posted": "2026-12-24",
+      "kw": [
+        "usługi fryzjerskie",
+        "obsługa klientek",
+        "baza klientek",
+        "praca w salonie",
+        "sprzedaż usług",
+        "elastyczny czas pracy",
+        "praca zmianowa",
+        "praca w weekendy",
+        "pełny etat"
+      ],
+      "cvt": {
+        "headline": "Fryzjerka po szkole branżowej",
+        "first": "exp",
+        "profile": "Mam **dyplom zawodowy fryzjera** i za sobą **3 lata praktyki** w jednym salonie. Szukam stałego miejsca w zespole, w którym zacznę od podstawowych usług i pomocy fryzjerkom, a z czasem przejmę więcej zadań. Swobodnie porozmawiam z klientkami po ukraińsku i rosyjsku, mówię też po polsku.",
+        "exp": [
+          "Wykonywałam podstawowe usługi fryzjerskie, a przy trudniejszych pomagałam mistrzom.",
+          "Myłam włosy{n}, nakładałam pielęgnację i robiłam stylizację.",
+          "Pytałam klientki o potrzeby i podpowiadałam, jaką usługę lub kosmetyk wybrać.",
+          "Przed wizytami szykowałam stanowiska{z}, narzędzia i potrzebne produkty.",
+          "Po każdej usłudze sprzątałam i dezynfekowałam narzędzia zgodnie z zasadami higieny."
+        ],
+        "skills": [
+          "Usługi w salonie: mycie, pielęgnacja, układanie włosów, podstawowe usługi fryzjerskie.",
+          "Obsługa klientek: rozmowa, rozpoznanie potrzeb, propozycja usługi i kosmetyku.",
+          "Zaplecze: przygotowanie stanowiska, dezynfekcja, kontrola zapasu produktów.",
+          "Kierunek rozwoju: strzyżenie i koloryzacja pod okiem mistrza."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-24",
+      "phone": "",
+      "email": "",
+      "id": "slovianka-recepcja-2026-12",
+      "group": "salon",
+      "cv": "recepcja",
+      "tpl": "ogloszenie",
+      "name": "Slovianka, салон наращивания волос",
+      "role": "recepcjonistka",
+      "area": "Stare Miasto",
+      "address": "ul. Strzelecka 49, 61-846 Poznań",
+      "web": "https://www.olx.pl/oferta/praca/recepcjonistka-administratorka-recepcji-z-doswiadczeniem-salon-premium-slovianka-poznan-CID4-ID1dyVsd.html",
+      "pay": "ставка + премии, сумма не указана",
+      "contract": "umowa zlecenie, pełny etat",
+      "about": "Русский или украинский здесь обязателен, и это твой плюс. Но просят польский от B2+, а у тебя B1: напиши об этом честно. Нужен опыт на ресепшене или в обслуживании клиентов, практика в салоне подходит. 4–5 дней в неделю с 9 до 19, надо снимать фото и видео для соцсетей.",
+      "src": "OLX, 10.12.2026",
+      "prio": 2,
+      "posted": "2026-12-10",
+      "kw": [
+        "recepcja",
+        "obsługa klientek",
+        "obsługa telefoniczna i mailowa",
+        "grafik wizyt",
+        "umawianie wizyt",
+        "system rezerwacji",
+        "język ukraiński",
+        "język rosyjski",
+        "współpraca ze stylistami",
+        "organizacja pracy salonu",
+        "samodzielność",
+        "wysoka kultura osobista",
+        "komunikatywność",
+        "praca w zespole",
+        "obsługa komputera",
+        "materiały foto i wideo",
+        "social media",
+        "realizacja planu"
+      ],
+      "cvt": {
+        "headline": "Recepcjonistka w salonie fryzjerskim",
+        "first": "skills",
+        "profile": "Pracę salonu fryzjerskiego poznałam przez **3 lata praktyki**, a klientki obsługiwałam bezpośrednio, więc wiem, czego oczekują podczas wizyty. **Ukraiński i rosyjski** to moje języki ojczyste. Chcę przejść na **recepcję**, nauczyć się systemu rezerwacji i prowadzenia grafiku oraz odciążyć stylistki w organizacji dnia.",
+        "exp": [
+          "Zajmowałam się klientkami podczas wizyt: słuchałam, czego potrzebują, i dbałam o ich komfort.",
+          "Pomagałam klientom{n} zdecydować się na usługę lub produkt pasujący do ich włosów.",
+          "Współpracowałam z fryzjerami, żeby stanowiska{z} były gotowe na czas.",
+          "Przedstawiałam kosmetyki salonu i proponowałam produkty uzupełniające.",
+          "Sprawdzałam stan kosmetyków i uzupełniałam braki.",
+          "Dbałam o porządek i dobry wygląd salonu."
+        ],
+        "skills": [
+          "Opieka nad klientką: wysoka kultura osobista, komunikatywność, spokojna rozmowa.",
+          "Wiedza o włosach: rodzaje włosów, pielęgnacja, kosmetyki, przebieg usług.",
+          "Organizacja: samodzielność, porządek, współpraca ze stylistami.",
+          "Kierunek rozwoju: system rezerwacji, grafik wizyt, materiały foto i wideo do social media."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-24",
+      "phone": "",
+      "email": "",
+      "id": "ccc-posnania-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "CCC, Posnania",
+      "role": "sprzedawczyni",
+      "area": "Łacina",
+      "address": "ul. Pleszewska 1, 61-136 Poznań",
+      "web": "https://www.olx.pl/oferta/praca/sprzedawca-ccc-poznan-posnania-k-m-CID4-ID1dy32p.html",
+      "pay": "",
+      "contract": "umowa o pracę, niepełny etat",
+      "about": "Обувной магазин в Posnania, опыт не нужен, договор umowa o pracę и обучение на старте. Нужно помогать покупателям, раскладывать товар, принимать поставки и собирать интернет-заказы. Неполная ставка, смены и выходные. Зарплата не указана, спроси. Это запасной вариант, не салон.",
+      "src": "OLX, 23.12.2026",
+      "prio": 3,
+      "posted": "2026-12-23",
+      "kw": [
+        "obsługa klienta",
+        "przyjęcie dostawy",
+        "wykładanie towaru",
+        "pakowanie zamówień online",
+        "ekspozycja produktów",
+        "porządek na sali sprzedaży",
+        "otwartość na klientów",
+        "zaangażowanie",
+        "współpraca w zespole",
+        "chęć rozwoju",
+        "moda i trendy",
+        "praca zmianowa",
+        "praca w weekendy",
+        "niepełny etat"
+      ],
+      "cvt": {
+        "headline": "Sprzedawczyni w sklepie obuwniczym",
+        "first": "exp",
+        "profile": "Przez **3 lata praktyki w salonie fryzjerskim** codziennie pomagałam klientom w wyborze i pilnowałam, żeby produkty były na swoim miejscu. Teraz chcę wykorzystać to w **sklepie**: przy obsłudze, dostawach i ekspozycji. Szybko się uczę i chętnie przejdę szkolenie z asortymentu.",
+        "exp": [
+          "Pytałam klientów{n} o potrzeby i pomagałam im wybrać odpowiedni produkt.",
+          "Uzupełniałam produkty, sprawdzałam ich dostępność i odpowiednio je przechowywałam.",
+          "Pokazywałam ofertę salonu i podpowiadałam, co warto dobrać do wybranego produktu.",
+          "Utrzymywałam czystość i estetyczny wygląd miejsca pracy.",
+          "Pomagałam zespołowi w codziennych zadaniach i przygotowywałam stanowiska{z}."
+        ],
+        "skills": [
+          "Obsługa klienta: otwartość, rozmowa o potrzebach, pomoc w wyborze.",
+          "Praca z towarem: uzupełnianie, kontrola dostępności, przechowywanie, porządek.",
+          "W zespole: zaangażowanie, współpraca, chęć rozwoju.",
+          "Kierunek rozwoju: przyjęcie dostawy, pakowanie zamówień online, ekspozycja obuwia."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-24",
+      "phone": "",
+      "email": "",
+      "id": "ecco-stary-browar-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "ECCO, Stary Browar",
+      "role": "sprzedawczyni",
+      "area": "Stare Miasto",
+      "address": "ul. Półwiejska 42, 61-888 Poznań",
+      "web": "https://www.olx.pl/oferta/praca/sprzedawca-sprzedawczyni-w-salonie-ecco-1-2-etatu-stary-browar-poznan-CID4-ID1dBVdk.html",
+      "pay": "",
+      "contract": "umowa zlecenie, 1/2 etatu",
+      "about": "Обувной магазин в Stary Browar, опыт не нужен. Около 20 часов в неделю, смены и выходные, можно совмещать с другой работой. Ищут открытых и вежливых людей. Зарплата и обязанности в объявлении не описаны, спроси. Это запасной вариант, не салон.",
+      "src": "OLX, 21.12.2026",
+      "prio": 3,
+      "posted": "2026-12-21",
+      "kw": [
+        "pozytywne nastawienie",
+        "energia",
+        "praca w zespole",
+        "pomoc innym",
+        "wysoka kultura osobista",
+        "poczucie humoru",
+        "otwartość",
+        "łatwość nawiązywania kontaktów",
+        "elastyczny czas pracy",
+        "praca zmianowa",
+        "praca w weekendy",
+        "praca dodatkowa"
+      ],
+      "cvt": {
+        "headline": "Sprzedawczyni w salonie obuwniczym",
+        "first": "skills",
+        "profile": "Łatwo nawiązuję kontakt z ludźmi i dbam o **wysoką kulturę osobistą**. Pomogła mi w tym **3-letnia praktyka** przy bezpośredniej obsłudze klientów. Szukam pracy w sprzedaży, w której mogę doradzać i wspierać zespół.",
+        "exp": [
+          "Rozmawiałam z klientami{n} na co dzień i dbałam o miłą atmosferę podczas wizyty.",
+          "Doradzałam przy wyborze produktów i odpowiadałam na pytania o ich zastosowanie.",
+          "Pomagałam współpracownikom, przygotowując stanowiska{z} i potrzebne rzeczy.",
+          "Zachęcałam do poznania oferty salonu, prezentując produkty.",
+          "Pilnowałam zapasu produktów oraz czystości w salonie."
+        ],
+        "skills": [
+          "Kontakt z ludźmi: otwartość, wysoka kultura osobista, uprzejmość.",
+          "Doradztwo: rozpoznanie potrzeb, prezentacja produktu, propozycja dodatków.",
+          "Współpraca: pomoc innym, energia, pozytywne nastawienie.",
+          "Porządek: uzupełnianie produktów, estetyka miejsca pracy."
+        ]
+      }
+    },
     {
       "added": "2026-12-23",
       "phone": "",

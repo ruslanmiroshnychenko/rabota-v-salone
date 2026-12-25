@@ -1,6 +1,119 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "jobs": [
+    {
+      "added": "2026-12-25",
+      "phone": "",
+      "email": "",
+      "id": "jld-avenida-fryzjerka-2026-12",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "name": "Jean Louis David, Avenida",
+      "role": "fryzjerka",
+      "area": "Wilda",
+      "address": "C.H. Avenida, ul. Stanisława Matyi 2, Poznań",
+      "web": "https://jld.pl/pracuj-z-nami/6530e7721d3fe205283416c7",
+      "pay": "3600–12000 zł brutto/mies., процент от услуг",
+      "contract": "umowa o współpracę, elastyczny grafik",
+      "about": "Подходит диплом: просят школу, курс или опыт, а учат в своей академии. Но это место мастера со стрижками и окрашиванием, поэтому честно скажи, что ты после школы, и спроси, можно ли начать помощницей. Договор umowa o współpracę, оплата процентом: уточни, не нужна ли своя фирма (B2B). Даты в объявлении нет.",
+      "src": "jld.pl, 25.12.2026",
+      "prio": 2,
+      "posted": "",
+      "kw": [
+        "ukończona szkoła fryzjerska",
+        "analiza stanu włosów",
+        "potrzeby i oczekiwania klienta",
+        "strzyżenie",
+        "koloryzacja",
+        "przygotowanie stanowiska pracy",
+        "utrzymanie czystości",
+        "wizerunek salonu",
+        "trendy we fryzjerstwie",
+        "relacje z klientami",
+        "polecanie usług salonu",
+        "doradzanie klientom",
+        "zasady higieny i bezpieczeństwa",
+        "organizacja pracy własnej",
+        "otwartość na szkolenia",
+        "kreatywność",
+        "zaangażowanie"
+      ],
+      "cvt": {
+        "headline": "Fryzjerka po szkole branżowej, otwarta na szkolenia",
+        "first": "edu",
+        "profile": "Szkołę branżową ukończyłam z **dyplomem w zawodzie fryzjer**, a codzienną pracę salonu znam z **3 lat praktyki**. Potrafię wysłuchać klienta, ocenić, jakiej pielęgnacji potrzebują jego włosy, i doradzić kosmetyk. Chcę rozwijać się w strzyżeniu i koloryzacji: szkolić się i uczyć przy doświadczonych fryzjerach.",
+        "exp": [
+          "Rozpoznawałam rodzaj włosów i oczekiwania klientów{n}, a potem proponowałam odpowiednią pielęgnację.",
+          "Wykonywałam podstawowe usługi fryzjerskie, mycie, pielęgnację i układanie włosów.",
+          "Towarzyszyłam mistrzom przy usługach i podawałam potrzebne narzędzia oraz produkty.",
+          "Przygotowywałam stanowiska{z} i utrzymywałam je w czystości przez cały dzień.",
+          "Pomagałam klientom wybrać usługę i opowiadałam o produktach dostępnych w salonie.",
+          "Dezynfekowałam narzędzia, przestrzegając zasad higieny i bezpieczeństwa."
+        ],
+        "skills": [
+          "Włosy: rozpoznanie rodzaju włosów, mycie, pielęgnacja, układanie, podstawowe usługi.",
+          "Kierunek rozwoju: strzyżenie, koloryzacja, nowe trendy we fryzjerstwie.",
+          "Klienci: nawiązywanie kontaktu, doradzanie, polecanie usług i kosmetyków.",
+          "Salon: czyste stanowisko, higiena i BHP, dbałość o wizerunek miejsca.",
+          "Podejście do pracy: otwartość na szkolenia, dobra organizacja, zaangażowanie."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-25",
+      "phone": "",
+      "email": "",
+      "id": "hebe-king-cross-2026-12",
+      "group": "retail",
+      "cv": "kosmetyki",
+      "tpl": "sklep",
+      "name": "Hebe, King Cross",
+      "role": "konsultantka / sprzedawczyni",
+      "area": "Grunwald",
+      "address": "King Cross Poznań, Grunwald",
+      "web": "https://www.olx.pl/oferta/praca/hebe-bez-cv-konsultant-sprzedawca-k-m-poznan-king-cross-CID4-ID1dLAMw.html",
+      "pay": "2410–2480 zł brutto/мес. за 1/2 ставки",
+      "contract": "umowa o pracę, 1/2 etatu",
+      "about": "Опыт и CV не нужны, договор umowa o pracę сразу без испытательного срока. Полставки: советовать косметику, работать на кассе, раскладывать товар и собирать интернет-заказы. Смены и выходные. Отбор проходит через онлайн-игру на сайте фирмы. Это запасной вариант, не салон.",
+      "src": "OLX, 24.12.2026",
+      "prio": 3,
+      "posted": "2026-12-24",
+      "kw": [
+        "doradzanie klientom",
+        "dobór kosmetyków",
+        "obsługa kasy",
+        "przyjmowanie towaru",
+        "wykładanie towaru",
+        "kompletowanie paczek",
+        "wiedza produktowa",
+        "praca z ludźmi",
+        "otwartość",
+        "zaangażowanie",
+        "zainteresowanie kosmetykami",
+        "praca zmianowa",
+        "praca w weekendy",
+        "niepełny etat"
+      ],
+      "cvt": {
+        "headline": "Sprzedawczyni i doradczyni w drogerii",
+        "first": "skills",
+        "profile": "Dobrze czuję się w pracy z ludźmi i lubię, gdy klient wychodzi z produktem, który naprawdę mu pasuje. Przez **3 lata praktyki w salonie** pomagałam wybierać **kosmetyki do włosów**, tłumaczyłam ich działanie i pilnowałam zapasów. Chcę poszerzyć tę wiedzę o makijaż i pielęgnację twarzy.",
+        "exp": [
+          "Pytałam klientów{n} o potrzeby i pomagałam im wybrać kosmetyk do włosów.",
+          "Tłumaczyłam, jak używać poleconego produktu w domu, i proponowałam pasujące uzupełnienie.",
+          "Dokładałam kosmetyki, gdy się kończyły, i sprawdzałam, czego brakuje.",
+          "Przechowywałam produkty zgodnie z zasadami i dbałam o ich estetyczne ułożenie.",
+          "Pracowałam w zespole salonu: przygotowywałam stanowiska i pomagałam mistrzom."
+        ],
+        "skills": [
+          "Doradzanie: pytanie o potrzeby, dobór kosmetyków, prezentacja i wyjaśnianie działania.",
+          "Towar: uzupełnianie półek, kontrola zapasu, prawidłowe przechowywanie.",
+          "Kierunek rozwoju: obsługa kasy, paczki internetowe, wiedza o makijażu.",
+          "Na co dzień: otwartość, zaangażowanie, porządek w miejscu pracy."
+        ]
+      }
+    },
     {
       "added": "2026-12-24",
       "phone": "792 111 792, 664 234 204",

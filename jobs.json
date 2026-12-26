@@ -1,6 +1,65 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "jobs": [
+    {
+      "added": "2026-12-26",
+      "phone": "",
+      "email": "",
+      "id": "ania-kruk-stary-browar-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "Ania Kruk, Stary Browar",
+      "role": "doradczyni klienta",
+      "area": "Stare Miasto",
+      "address": "Stary Browar, Poznań",
+      "web": "https://www.olx.pl/oferta/praca/doradca-doradczyni-klienta-stary-browar-3-4-etatu-CID4-ID1dFh3k.html",
+      "pay": "оклад + процент, сумма не указана",
+      "contract": "umowa o pracę, 3/4 etatu",
+      "about": "Бутик украшений в центре: umowa o pracę на 3/4 ставки, про украшения всему научат. В анкете опыт не обязателен, но в тексте ждут опыт продаж и работы с клиентами: расскажи, как советовала косметику в салоне. Смены и выходные, сумма оклада не указана, спроси. Это запасной вариант, не салон.",
+      "src": "OLX, 24.12.2026",
+      "prio": 3,
+      "posted": "2026-12-24",
+      "kw": [
+        "sprzedaż bezpośrednia",
+        "praca z klientem",
+        "komunikatywność",
+        "nawiązywanie relacji z klientem",
+        "ekspozycja produktów",
+        "cele sprzedażowe",
+        "wsparcie zespołu",
+        "przyjmowanie dostaw",
+        "inwentaryzacja",
+        "chęć do nauki",
+        "dzielenie się wiedzą",
+        "zmysł estetyczny",
+        "moda i trendy",
+        "otwartość",
+        "odpowiedzialność",
+        "praca zmianowa",
+        "praca w weekendy"
+      ],
+      "cvt": {
+        "headline": "Doradczyni klienta w butiku z biżuterią",
+        "first": "exp",
+        "profile": "Przez **3 lata praktyki w salonie fryzjerskim** codziennie rozmawiałam z klientami i pomagałam im wybrać to, co do nich pasuje. Łatwo nawiązuję kontakt i mam wyczucie estetyki. Chcę rozwijać się w **sprzedaży i doradztwie** oraz poznać biżuterię od podstaw. Mówię po polsku, ukraińsku i rosyjsku.",
+        "exp": [
+          "Doradzałam klientom przy wyborze kosmetyków i usług, zaczynając od rozmowy o ich potrzebach{n}.",
+          "Pokazywałam produkty dostępne w salonie i proponowałam dodatkowe, które do nich pasowały.",
+          "Tłumaczyłam prostymi słowami, czym różnią się kosmetyki i jak ich używać.",
+          "Sprawdzałam, czego brakuje, uzupełniałam produkty i odkładałam je na właściwe miejsce.",
+          "Dbałam o estetyczny wygląd salonu i stanowisk{z}.",
+          "Wspierałam mistrzów w codziennej pracy i uczyłam się od nich."
+        ],
+        "skills": [
+          "Relacje z klientem: swobodna rozmowa, słuchanie, szacunek dla różnych gustów.",
+          "Sprzedaż: prezentacja produktu, doradztwo, propozycja dodatkowego zakupu.",
+          "Kierunek rozwoju: wiedza o biżuterii, ekspozycja, cele sprzedażowe.",
+          "Zaplecze butiku: uzupełnianie produktów, kontrola ich ilości, porządek.",
+          "W zespole: otwartość, odpowiedzialność, chęć do nauki."
+        ]
+      }
+    },
     {
       "added": "2026-12-25",
       "phone": "",
@@ -132,7 +191,7 @@
       "about": "Выставлено сегодня, салон в самом центре, зовут и украинок, польский не обязателен. Берут ли начинающих, не написано: сразу скажи, что ты после школы, и спроси о месте помощницы. Соглашайся на ставку с процентом, а не на аренду кресла, и уточни договор.",
       "src": "OLX, 24.12.2026",
       "prio": 2,
-      "posted": "2026-12-24",
+      "posted": "2026-12-25",
       "kw": [
         "usługi fryzjerskie",
         "obsługa klientek",
@@ -949,7 +1008,7 @@
       }
     },
     "drop-hair": {
-      "posted": "2026-12-18",
+      "posted": "2026-12-25",
       "cvt": {
         "headline": "Asystentka fryzjera / Młodsza fryzjerka",
         "first": "exp",
@@ -989,7 +1048,8 @@
           "Obsługa klienta: rozmowa, rozpoznawanie potrzeb, doradztwo.",
           "Nastawienie: chęć do nauki, praca w zespole, elastyczna dyspozycyjność."
         ]
-      }
+      },
+      "closed": true
     },
     "jld-posnania": {
       "cvt": {

@@ -1,6 +1,62 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "jobs": [
+    {
+      "added": "2026-12-27",
+      "phone": "",
+      "email": "",
+      "id": "salon-spa-jezyce-recepcja-2026-12",
+      "group": "salon",
+      "cv": "recepcja",
+      "tpl": "ogloszenie",
+      "name": "Салон SPA, Jeżyce",
+      "role": "recepcjonistka",
+      "area": "Jeżyce",
+      "address": "",
+      "web": "https://www.olx.pl/oferta/praca/recepcja-w-salonie-spa-CID4-ID1bgIXX.html",
+      "pay": "",
+      "contract": "umowa zlecenie, niepełny etat",
+      "about": "Ресепшн в сети SPA-салонов, опыт не обязателен: встречать клиентов, отвечать на звонки и почту, вести запись в приложении. Просят разговорный английский и основы Excel, а у тебя A2: скажи об этом честно. Статус студента только плюс. Смены до 21:00 и выходные, салоны на Jeżyce и в центре. Названия и ставки в объявлении нет: спроси их и адрес до встречи.",
+      "src": "OLX, 27.12.2026",
+      "prio": 2,
+      "posted": "2026-12-27",
+      "kw": [
+        "obsługa klienta",
+        "komunikatywność",
+        "odbieranie telefonów",
+        "obsługa e-maila",
+        "aplikacja do rezerwacji",
+        "organizacja pracy",
+        "porządek w salonie",
+        "prowadzenie ewidencji",
+        "język angielski",
+        "obsługa komputera",
+        "Windows",
+        "Excel",
+        "praca zmianowa",
+        "praca w weekendy",
+        "status studenta"
+      ],
+      "cvt": {
+        "headline": "Recepcjonistka w salonie SPA",
+        "first": "skills",
+        "profile": "Dobrze czuję się w miejscu, do którego klienci przychodzą zadbać o siebie: **trzy lata praktyki** spędziłam w salonie fryzjerskim, **blisko klientów** i ich potrzeb. Umiem spokojnie porozmawiać, doradzić i dopilnować porządku. Teraz chcę rozwijać się w **pracy na recepcji**: prowadzeniu rezerwacji, kontakcie telefonicznym i ewidencji.",
+        "exp": [
+          "Rozmawiałam z klientami salonu, pytałam o potrzeby i pomagałam wybrać usługę{n}.",
+          "Dbałam o czystość i estetyczny wygląd salonu przez cały dzień pracy.",
+          "Przygotowywałam na czas stanowiska{z}, narzędzia i kosmetyki, aby mistrzowie mogli od razu zacząć usługę.",
+          "Pilnowałam zapasu kosmetyków: sprawdzałam zużycie i uzupełniałam braki.",
+          "Polecałam klientom produkty do pielęgnacji i odpowiadałam na pytania o ich stosowanie.",
+          "Przestrzegałam zasad higieny i BHP, dezynfekowałam narzędzia."
+        ],
+        "skills": [
+          "Aktywna obsługa klienta: komunikatywność, uprzejma rozmowa, pomoc w wyborze usługi.",
+          "Porządek w salonie: czystość, higiena, przygotowanie miejsca na kolejnego klienta.",
+          "Organizacja: współpraca z zespołem, kontrola zapasów, dokładność.",
+          "Kierunek rozwoju: aplikacja do rezerwacji, obsługa telefonu i e-maila, ewidencja w arkuszu Excel."
+        ]
+      }
+    },
     {
       "added": "2026-12-26",
       "phone": "",
@@ -659,7 +715,8 @@
           "Praca w zespole: asystowanie fryzjerom, przygotowanie stanowisk, zapał i chęć do nauki.",
           "Higiena: dezynfekcja narzędzi, porządek na stanowisku, zasady BHP."
         ]
-      }
+      },
+      "closed": true
     },
     {
       "added": "2026-12-22",

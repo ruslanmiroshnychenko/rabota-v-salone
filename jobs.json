@@ -1,6 +1,169 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "jobs": [
+    {
+      "added": "2026-12-29",
+      "phone": "",
+      "email": "",
+      "id": "cutcut-ogrody-barberka-2026-12",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "name": "Pracownia fryzjerska CutCut",
+      "role": "barberka / fryzjerka",
+      "area": "Ogrody",
+      "address": "",
+      "web": "https://www.olx.pl/oferta/praca/oferta-pracy-w-pracowni-fryzjerskiej-cutcut-barber-CID4-ID13KpCS.html",
+      "pay": "8 000–16 000 zł/мес., ставка + процент",
+      "contract": "umowa o pracę, pełny etat или pół etatu; B2B",
+      "about": "Салон пишет: не переживай из-за опыта, научим с основ. Есть индивидуальный план развития и своя академия, ждут базовые навыки парикмахера и желание учиться. Ищут барбера, а в анкете OLX отмечен опыт: сразу скажи, что стрижке хочешь доучиться. Сумма в объявлении высокая, спроси, сколько платят на время обучения. Выбирай umowa o pracę, не B2B. Адреса нет, уточни.",
+      "src": "OLX, 28.12.2026",
+      "prio": 1,
+      "posted": "2026-12-28",
+      "kw": [
+        "podstawowy warsztat fryzjerski",
+        "barber",
+        "chęć do rozwoju",
+        "ambicja",
+        "komunikacja z klientami",
+        "budowanie relacji z klientami",
+        "praca salonowa",
+        "praca sesyjna",
+        "sesje zdjęciowe",
+        "szkolenia",
+        "kreatywność",
+        "praca w zespole"
+      ],
+      "cvt": {
+        "headline": "Początkująca barberka / fryzjerka z dyplomem",
+        "first": "exp",
+        "profile": "Mam **dyplom zawodowy fryzjera** i podstawowy warsztat, który zdobyłam przez **trzy lata praktyki w salonie**. Łatwo nawiązuję kontakt z klientami i lubię uczyć się od lepszych od siebie. Chcę rozwijać się w **barberingu i strzyżeniu męskim**, krok po kroku, według jasnego planu nauki.",
+        "exp": [
+          "Wykonywałam podstawowe usługi fryzjerskie, a przy trudniejszych asystowałam mistrzom i uczyłam się od nich.",
+          "Myłam, pielęgnowałam i układałam włosy{n}.",
+          "Rozmawiałam z klientami, poznawałam ich oczekiwania i pomagałam wybrać usługę.",
+          "Przygotowywałam narzędzia, kosmetyki i stanowiska{z} przed każdą usługą.",
+          "Dobierałam produkty do typu włosów i tłumaczyłam, jak używać ich w domu.",
+          "Dezynfekowałam narzędzia i pilnowałam zasad higieny oraz BHP."
+        ],
+        "skills": [
+          "Warsztat fryzjerski: mycie, pielęgnacja, układanie włosów, podstawowe usługi.",
+          "Relacje z klientami: swobodna rozmowa, słuchanie potrzeb, doradztwo w pielęgnacji.",
+          "Praca w zespole: asysta mistrzom, gotowe stanowisko, czyste narzędzia.",
+          "Kierunek rozwoju: barbering, strzyżenie męskie, praca przy sesjach zdjęciowych."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-29",
+      "phone": "",
+      "email": "",
+      "id": "muscat-posnania-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "MUSCAT, Posnania",
+      "role": "doradczyni klienta",
+      "area": "Łacina",
+      "address": "Posnania, Poznań",
+      "web": "https://www.olx.pl/oferta/praca/doradca-doradczyni-klienta-CID4-ID1dJy5G.html",
+      "pay": "ставка + премии, сумма не указана",
+      "contract": "umowa zlecenie, около 80 часов в месяц",
+      "about": "Салон модных очков в Posnania: опыт в оптике не нужен, всему научат. Помогать клиентам выбирать оправу похоже на то, как ты подбирала косметику. Нужны смены и минимум половина выходных в месяце. После отклика пришлют игру-задание, на неё дают 3 дня. Около 80 часов в месяц, ставку спроси. Это запасной вариант, не салон красоты.",
+      "src": "OLX, 29.12.2026",
+      "prio": 3,
+      "posted": "2026-12-29",
+      "kw": [
+        "doradztwo klientom",
+        "obsługa klienta",
+        "wysoka kultura osobista",
+        "komunikatywność",
+        "budowanie relacji",
+        "realizacja celów sprzedażowych",
+        "dbanie o ekspozycję",
+        "wizerunek showroomu",
+        "sprzedaż",
+        "otwartość na naukę",
+        "zaangażowanie",
+        "proaktywność",
+        "moda i optyka",
+        "praca zmianowa",
+        "praca w weekendy"
+      ],
+      "cvt": {
+        "headline": "Doradczyni klienta w salonie z okularami",
+        "first": "skills",
+        "profile": "Przez **trzy lata praktyki w salonie fryzjerskim** pomagałam klientom wybrać to, co do nich pasuje: usługę, pielęgnację, kosmetyk. Słucham uważnie i **doradzam spokojnie, bez nacisku**. Chcę przenieść tę umiejętność do świata okularów i od podstaw poznać **optykę oraz sprzedaż**.",
+        "exp": [
+          "Doradzałam klientom przy wyborze usługi lub produktu, zaczynając od pytań o ich potrzeby{n}.",
+          "Pokazywałam produkty dostępne w salonie i proponowałam dodatkowe, dopasowane do klienta.",
+          "Prostym językiem wyjaśniałam, jak stosować wybrany kosmetyk.",
+          "Dbałam o wygląd salonu i porządek w miejscu, w którym przyjmowaliśmy klientów.",
+          "Sprawdzałam, czego brakuje wśród kosmetyków, i uzupełniałam zapas.",
+          "Współpracowałam z mistrzami, asystując im podczas usług."
+        ],
+        "skills": [
+          "Doradztwo: rozpoznanie potrzeb, dopasowanie produktu, jasne wyjaśnienia.",
+          "Kontakt z ludźmi: wysoka kultura osobista, komunikatywność, budowanie relacji.",
+          "Wizerunek miejsca: estetyka, porządek, prezentacja produktów.",
+          "Kierunek rozwoju: optyka, dobór opraw, realizacja celów sprzedażowych."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-29",
+      "phone": "",
+      "email": "",
+      "id": "office-shoes-avenida-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "Office Shoes, Avenida",
+      "role": "sprzedawczyni",
+      "area": "Wilda",
+      "address": "Stanisława Matyi, CH Avenida, Poznań",
+      "web": "https://www.olx.pl/oferta/praca/sprzedawca-sprzedawczyni-office-shoes-poznan-ch-avenida-CID4-ID1dOz7o.html",
+      "pay": "",
+      "contract": "umowa o pracę или zlecenie на выбор, niepełny etat",
+      "about": "Магазин обуви в Avenida: в анкете отмечен опыт, но в тексте прямо пишут, что новичка всему научат. Можно выбрать umowa o pracę или zlecenie, есть премии и скидка до 30%. Смены и выходные, в основном неполная ставка. Сумма не указана, спроси. Это запасной вариант, не салон.",
+      "src": "OLX, 28.12.2026",
+      "prio": 3,
+      "posted": "2026-12-28",
+      "kw": [
+        "obsługa klienta",
+        "sprzedaż",
+        "obsługa posprzedażowa",
+        "praca w zespole",
+        "miłe usposobienie",
+        "otwartość",
+        "komunikatywność",
+        "dyspozycyjność",
+        "visual merchandising",
+        "wizerunek salonu",
+        "przyjmowanie dostaw",
+        "pozytywne myślenie",
+        "praca zmianowa",
+        "praca w weekendy"
+      ],
+      "cvt": {
+        "headline": "Sprzedawczyni w sklepie z obuwiem",
+        "first": "exp",
+        "profile": "Jestem pogodna, otwarta i **lubię pracę z ludźmi**. Mam za sobą **trzy lata praktyki w salonie fryzjerskim**, gdzie codziennie obsługiwałam klientów i polecałam im produkty. Teraz chcę zacząć pracę w handlu i nauczyć się **sprzedaży obuwia** w zgranym zespole.",
+        "exp": [
+          "Obsługiwałam klientów od powitania po pomoc w wyborze usługi albo kosmetyku{n}.",
+          "Polecałam produkty z oferty salonu i podpowiadałam, co warto do nich dobrać.",
+          "Uzupełniałam kosmetyki, pilnowałam ich dostępności i właściwego przechowywania.",
+          "Utrzymywałam salon w czystości, tak aby zawsze dobrze się prezentował.",
+          "Pomagałam zespołowi: asystowałam mistrzom i szykowałam stanowiska{z}."
+        ],
+        "skills": [
+          "Obsługa i sprzedaż: rozmowa z klientem, polecanie produktów, propozycje uzupełniające.",
+          "Praca w zespole: pomoc innym, miłe usposobienie, komunikatywność.",
+          "Towar i porządek: uzupełnianie produktów, kontrola zapasu, estetyka salonu.",
+          "Kierunek rozwoju: przyjmowanie dostaw, ekspozycja obuwia, visual merchandising."
+        ]
+      }
+    },
     {
       "added": "2026-12-27",
       "phone": "",
@@ -1001,7 +1164,7 @@
         "praca od zaraz",
         "pełny etat"
       ],
-      "posted": "2026-12-21",
+      "posted": "2026-12-28",
       "cvt": {
         "headline": "Sprzedawczyni / Doradczyni klienta",
         "first": "skills",

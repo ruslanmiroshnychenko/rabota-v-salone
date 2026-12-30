@@ -1,6 +1,228 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "jobs": [
+    {
+      "added": "2026-12-30",
+      "phone": "",
+      "email": "",
+      "id": "galilu-stary-browar-2026-12",
+      "group": "shop",
+      "cv": "kosmetyki",
+      "tpl": "sklep",
+      "name": "GaliLu, нишевая парфюмерия",
+      "role": "konsultantka perfumerii",
+      "area": "Stare Miasto",
+      "address": "Półwiejska 42, Poznań",
+      "web": "https://www.pracuj.pl/praca/konsultantka-konsultant-perfumerii-galilu-poznan-polwiejska-42,oferta,1005292544",
+      "pay": "постоянная ставка + премия, сумма не указана",
+      "contract": "umowa o pracę, pełny etat",
+      "about": "Парфюмерия с нишевыми ароматами и уходом за кожей и волосами: ты уже подбирала косметику клиентам, и это близко. Три месяца вводят в работу, есть оплачиваемый пробный день. Но требуют 2 года обслуживания клиентов или продаж в beauty и свободный английский. Практику в салоне можно назвать, про английский A2 скажи честно: шанс небольшой, но попробовать стоит. Смены, субботы и торговые воскресенья.",
+      "until": "2027-01-28",
+      "src": "pracuj.pl, 29.12.2026",
+      "prio": 3,
+      "posted": "2026-12-29",
+      "kw": [
+        "obsługa klienta",
+        "doradztwo",
+        "sprzedaż",
+        "branża beauty",
+        "prezentacja produktów",
+        "kosmetyki pielęgnacyjne",
+        "perfumy niszowe",
+        "pielęgnacja skóry i włosów",
+        "wysoka kultura osobista",
+        "komunikatywność",
+        "budowanie relacji z klientami",
+        "współpraca w zespole",
+        "język angielski",
+        "obsługa płatności",
+        "przyjmowanie dostaw",
+        "inwentaryzacja",
+        "estetyka i porządek w sklepie",
+        "chęć poszerzania wiedzy"
+      ],
+      "cvt": {
+        "headline": "Konsultantka w perfumerii, z dyplomem fryzjera",
+        "first": "exp",
+        "profile": "Znam branżę beauty od strony salonu: przez **trzy lata praktyki** rozmawiałam z klientami o pielęgnacji włosów i **dobierałam dla nich kosmetyki**. Mam dyplom zawodowy fryzjera. Chcę rozwijać się w świecie perfum i pielęgnacji skóry, uczestniczyć w szkoleniach i doradzać z coraz większą wiedzą.",
+        "exp": [
+          "Dobierałam kosmetyki pielęgnacyjne do typu włosów i oczekiwań klientów{n}.",
+          "Prezentowałam produkty salonu, objaśniałam ich działanie i proponowałam uzupełnienie pielęgnacji.",
+          "Prowadziłam rozmowy z klientami, aby poznać ich potrzeby i pomóc im w wyborze.",
+          "Kontrolowałam zużycie kosmetyków, uzupełniałam braki i dbałam o właściwe przechowywanie.",
+          "Troszczyłam się o estetykę salonu i czystość stanowisk{z}.",
+          "Na co dzień współpracowałam z mistrzami, asystując im przy usługach."
+        ],
+        "skills": [
+          "Doradztwo beauty: pielęgnacja włosów, dobór kosmetyków, prezentacja produktów.",
+          "Gościnność: uważna rozmowa, wysoka kultura osobista, budowanie relacji.",
+          "Organizacja: kontrola zapasu, uzupełnianie produktów, estetyka przestrzeni.",
+          "Kierunek rozwoju: perfumy niszowe, zapachy do wnętrz, pielęgnacja skóry."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-30",
+      "phone": "",
+      "email": "",
+      "id": "vision-express-stary-browar-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "Vision Express, Stary Browar",
+      "role": "doradczyni klienta",
+      "area": "Stare Miasto",
+      "address": "CH Stary Browar, Poznań",
+      "web": "https://www.olx.pl/oferta/praca/doradca-klientach-stary-browar-pelen-etat-k-m-CID4-ID1dJLHo.html",
+      "pay": "4 806 zł/мес. brutto + премия",
+      "contract": "umowa o pracę, pełny etat",
+      "about": "Салон оптики: опыт не нужен, оптике обучат и помогут на старте. Umowa o pracę, полная ставка, понятная зарплата и премия за продажи. Ищут улыбчивого человека, который любит работать с людьми. Смены и выходные. Такая же вакансия есть у них в Avenida, но там договор на время замещения. Это запасной вариант, не салон красоты.",
+      "src": "OLX, 29.12.2026",
+      "prio": 3,
+      "posted": "2026-12-29",
+      "kw": [
+        "obsługa klienta",
+        "aktywna sprzedaż",
+        "promowanie oferty",
+        "praca z ludźmi",
+        "dbanie o ekspozycję",
+        "wygląd salonu",
+        "otwartość na zmiany",
+        "chęć uczenia się",
+        "zaangażowanie",
+        "cele sprzedażowe",
+        "branża optyczna",
+        "praca zmianowa",
+        "praca w weekendy"
+      ],
+      "cvt": {
+        "headline": "Doradczyni klienta w salonie optycznym",
+        "first": "skills",
+        "profile": "Lubię, kiedy klient wychodzi zadowolony, i wiem, ile zależy od **uśmiechu i spokojnej rozmowy**. Tego nauczyły mnie **trzy lata praktyki w salonie fryzjerskim**. Szybko wchodzę w nowe tematy, dlatego chętnie poznam branżę optyczną i nauczę się aktywnej sprzedaży.",
+        "exp": [
+          "Bezpośrednio obsługiwałam klientów{n}: pytałam o potrzeby i pomagałam podjąć decyzję.",
+          "Przedstawiałam ofertę salonu i zachęcałam do wypróbowania dodatkowych produktów.",
+          "Dopasowywałam kosmetyki do konkretnej osoby i pokazywałam, jak z nich korzystać.",
+          "Dbałam o czystość i dobry wygląd salonu przez cały dzień pracy.",
+          "Przygotowywałam narzędzia i stanowiska{z}, zachowując zasady higieny."
+        ],
+        "skills": [
+          "Obsługa klienta: uśmiech, uważne słuchanie, pomoc w wyborze.",
+          "Sprzedaż: przedstawianie oferty, dopasowanie i polecanie produktów.",
+          "Postawa w pracy: otwartość na zmiany, zaangażowanie, chęć nauki.",
+          "Kierunek rozwoju: branża optyczna, aktywna sprzedaż, ekspozycja salonu."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-30",
+      "phone": "",
+      "email": "",
+      "id": "ccc-marcelin-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "CCC, Marcelin",
+      "role": "sprzedawczyni",
+      "area": "Grunwald",
+      "address": "Bukowska 156, 60-198 Poznań",
+      "web": "https://www.olx.pl/oferta/praca/sprzedawca-ccc-poznan-marcelin-k-m-CID4-ID1dIMyw.html",
+      "pay": "",
+      "contract": "umowa o pracę, niepełny etat",
+      "about": "Магазин обуви на Bukowska: прямо пишут, что это может быть первая работа и всему научат. Umowa o pracę, премии, рабочая обувь за счёт фирмы. Нужно помогать покупателям, принимать поставки, раскладывать товар и собирать интернет-заказы. Неполная ставка, смены и выходные. Зарплата не указана, спроси. Это запасной вариант, не салон.",
+      "src": "OLX, 28.12.2026",
+      "prio": 3,
+      "posted": "2026-12-28",
+      "kw": [
+        "obsługa klienta",
+        "przyjęcie dostawy",
+        "wykładanie towaru",
+        "pakowanie zamówień online",
+        "dbanie o ekspozycję",
+        "estetyka produktów",
+        "porządek na sali sprzedaży",
+        "zaangażowanie",
+        "proaktywna postawa",
+        "współpraca",
+        "chęć rozwoju",
+        "otwartość na klientów",
+        "zainteresowanie modą",
+        "praca zmianowa",
+        "praca w weekendy"
+      ],
+      "cvt": {
+        "headline": "Sprzedawczyni w salonie obuwniczym, początkująca w handlu",
+        "first": "exp",
+        "profile": "Szukam **pierwszej pracy w sklepie**, w której przyda się to, co już umiem: kontakt z klientem, porządek i praca w zespole. Mam za sobą **trzy lata praktyki w salonie fryzjerskim** i dyplom zawodowy. Jestem zaangażowana, sama widzę, co trzeba zrobić, i chcę dobrze poznać pracę z towarem.",
+        "exp": [
+          "Pilnowałam stanu kosmetyków, uzupełniałam je i odkładałam na właściwe miejsce.",
+          "Pomagałam klientom{n} znaleźć usługę lub produkt odpowiedni do ich potrzeb.",
+          "Utrzymywałam porządek w salonie i dbałam o jego estetyczny wygląd.",
+          "Szykowałam z wyprzedzeniem narzędzia i stanowiska{z}, żeby zespół mógł pracować bez przerw.",
+          "Pokazywałam klientom produkty i odpowiadałam na pytania o ich stosowanie.",
+          "Wspierałam mistrzów podczas usług i wykonywałam podstawowe usługi fryzjerskie."
+        ],
+        "skills": [
+          "Praca z produktem: uzupełnianie, kontrola dostępności, właściwe przechowywanie.",
+          "Klient: otwartość, pomoc w wyborze, uprzejma rozmowa.",
+          "Zespół: współpraca, proaktywna postawa, zaangażowanie.",
+          "Kierunek rozwoju: ekspozycja obuwia, przyjęcie dostaw, zamówienia online."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-30",
+      "phone": "",
+      "email": "",
+      "id": "kamalion-avenida-2026-12",
+      "group": "retail",
+      "cv": "odziez",
+      "tpl": "sklep",
+      "name": "Kamalion, Avenida",
+      "role": "asystentka sprzedaży",
+      "area": "Wilda",
+      "address": "Galeria Avenida, Poznań",
+      "web": "https://www.olx.pl/oferta/praca/asystent-ka-sprzedazy-galeria-avenida-poznan-60-80h-msc-CID4-ID1dRV9X.html",
+      "pay": "ставка + премии, сумма не указана",
+      "contract": "umowa zlecenie, 60–80 часов в месяц",
+      "about": "Стильные чехлы и аксессуары для телефонов в Avenida: опыт в продажах не обязателен, важны открытость и желание общаться. Часов немного, 60–80 в месяц, поэтому подойдёт как подработка рядом с салоном. Нужны будни и часть выходных. Ставку не указали, спроси. Это запасной вариант.",
+      "src": "OLX, 28.12.2026",
+      "prio": 3,
+      "posted": "2026-12-28",
+      "kw": [
+        "obsługa klienta",
+        "budowanie relacji z klientem",
+        "aktywna sprzedaż",
+        "prezentowanie produktów",
+        "promowanie akcesoriów",
+        "wygląd punktu sprzedaży",
+        "entuzjazm",
+        "otwartość",
+        "praca w zespole",
+        "moda",
+        "elastyczny czas pracy",
+        "praca zmianowa",
+        "praca w weekendy"
+      ],
+      "cvt": {
+        "headline": "Asystentka sprzedaży akcesoriów",
+        "first": "skills",
+        "profile": "Łatwo zaczynam rozmowę i **z entuzjazmem pokazuję rzeczy, które mogą się komuś spodobać**. W salonie fryzjerskim, podczas **trzyletniej praktyki**, prezentowałam klientom kosmetyki i dbałam o przyjazną atmosferę. Chcę rozwijać się w sprzedaży modnych akcesoriów.",
+        "exp": [
+          "Prezentowałam produkty salonu i podpowiadałam, co jeszcze może się przydać.",
+          "Budowałam dobry kontakt z klientami{n}, zaczynając od zwykłej, życzliwej rozmowy.",
+          "Wyjaśniałam różnice między kosmetykami i pomagałam wybrać odpowiedni.",
+          "Dbałam, aby salon wyglądał schludnie i zapraszająco.",
+          "Pracowałam ramię w ramię z mistrzami: asystowałam im i przygotowywałam kosmetyki{z}."
+        ],
+        "skills": [
+          "Prezentacja produktów: pokazanie, wyjaśnienie, propozycja dodatkowa.",
+          "Relacje: entuzjazm, otwartość, swobodna rozmowa z klientem.",
+          "Punkt sprzedaży: porządek, estetyka, przyjazna atmosfera.",
+          "Kierunek rozwoju: aktywna sprzedaż, akcesoria do telefonów i elektroniki."
+        ]
+      }
+    },
     {
       "added": "2026-12-29",
       "phone": "",
@@ -684,7 +906,7 @@
       "about": "Свежее объявление: выставлено сегодня, опыт и CV не нужны. Нужно советовать косметику, работать на кассе, раскладывать товар и собирать интернет-заказы. Договор umowa o pracę без испытательного срока, есть обучение. Смены и выходные, заявка через форму на сайте фирмы.",
       "src": "OLX, 23.12.2026",
       "prio": 2,
-      "posted": "2026-12-23",
+      "posted": "2026-12-30",
       "kw": [
         "doradztwo klientom",
         "dobór kosmetyków",
@@ -794,7 +1016,7 @@
       "about": "Магазин одежды в галерее, полставки по umowa o pracę, опыт не нужен. Нужно помогать с выбором образа, раскладывать вещи и следить за порядком. Смены утром или после обеда и выходные. Зарплата не указана, спроси о ней. Это запасной вариант, не салон.",
       "src": "OLX, 22.12.2026",
       "prio": 3,
-      "posted": "2026-12-22",
+      "posted": "2026-12-29",
       "kw": [
         "pomoc klientom w wyborze stylizacji",
         "prezentacja asortymentu",
@@ -1228,7 +1450,7 @@
       }
     },
     "drop-hair": {
-      "posted": "2026-12-25",
+      "posted": "2026-12-30",
       "cvt": {
         "headline": "Asystentka fryzjera / Młodsza fryzjerka",
         "first": "exp",

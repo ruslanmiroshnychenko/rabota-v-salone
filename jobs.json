@@ -1,6 +1,158 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "jobs": [
+    {
+      "added": "2026-12-31",
+      "phone": "",
+      "email": "",
+      "id": "gxbar-poznan-hairstylist-2026-12",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "name": "G×Bar, салон укладок",
+      "role": "stylistka fryzur",
+      "area": "",
+      "address": "",
+      "web": "https://pl.jooble.org/desc/6378789345085129739",
+      "pay": "",
+      "contract": "pełny etat",
+      "about": "Здесь нужны укладки, локоны и косы: в открытой части объявления про стрижку и окрашивание ни слова. Просят от года опыта парикмахером, у тебя три года школьной практики: так честно и напиши. Объявление на английском, и язык указан в требованиях, а у тебя A2: уточни, насколько он нужен. На Jooble текст обрезан, полный открывается по кнопке отклика. Адрес, зарплату и договор спроси у салона.",
+      "src": "Jooble, 29.12.2026",
+      "prio": 2,
+      "posted": "2026-12-29",
+      "kw": [
+        "stylizacja włosów",
+        "modelowanie na szczotkę",
+        "upięcia i skręty",
+        "warkocze",
+        "doświadczenie jako fryzjer",
+        "szkolenia i warsztaty",
+        "rodzaje włosów",
+        "kształt twarzy",
+        "doradztwo klientom",
+        "troska o klienta",
+        "język angielski"
+      ],
+      "cvt": {
+        "headline": "Stylistka fryzur, dyplomowana fryzjerka",
+        "first": "skills",
+        "profile": "**Stylizacja włosów** była stałą częścią mojej **trzyletniej praktyki w salonie**, obok mycia i pielęgnacji. Potrafię ocenić rodzaj włosów i dobrać do nich kosmetyki. Chcę rozwijać się w modelowaniu na szczotkę, warkoczach i upięciach, dlatego szukam salonu, w którym liczą się szkolenia i troska o klienta.",
+        "exp": [
+          "Stylizowałam włosy klientów{n} po myciu i zabiegach pielęgnacyjnych.",
+          "Oceniałam rodzaj włosów i wybierałam kosmetyki do pielęgnacji oraz stylizacji.",
+          "Radziłam klientom, jak dbać o włosy w domu i po co sięgnąć między wizytami.",
+          "Dopytywałam o oczekiwania, żeby każdy wychodził z salonu zadowolony.",
+          "Wspierałam mistrzów podczas usług i uczyłam się, obserwując ich pracę.",
+          "Szykowałam stanowiska{z}, dezynfekowałam szczotki i pozostałe narzędzia."
+        ],
+        "skills": [
+          "Stylizacja: układanie włosów, mycie i przygotowanie, kosmetyki do stylizacji.",
+          "Porady dla klienta: rodzaje włosów, pielęgnacja domowa, dobór produktów.",
+          "Kierunek rozwoju: modelowanie na szczotkę, warkocze, upięcia, dobór fryzury do kształtu twarzy.",
+          "Podejście do pracy: troska o klienta, dokładność, chęć udziału w szkoleniach."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-31",
+      "phone": "",
+      "email": "",
+      "id": "mydlarnia-u-franciszka-jezyce-2026-12",
+      "group": "shop",
+      "cv": "kosmetyki",
+      "tpl": "sklep",
+      "name": "Mydlarnia u Franciszka, магазин натуральной косметики",
+      "role": "sprzedawczyni / doradczyni klienta",
+      "area": "Jeżyce",
+      "address": "",
+      "web": "https://www.olx.pl/oferta/praca/obsluga-klienta-w-sklepie-z-kosmetykami-naturalnymi-CID4-ID1dTuJe.html",
+      "pay": "от 31,40 zł/час brutto + премии",
+      "contract": "umowa zlecenie, niepełny etat",
+      "about": "Магазин натуральной косметики набирает людей в новую точку в Познани. Опыт не нужен: учат уходу за кожей, телом и волосами, обучение входит в рабочее время. Подбирать косметику клиентам ты уже умеешь. Обрати внимание: предпочитают учеников и студентов, поэтому сразу спроси, возьмут ли без этого статуса. Неполная ставка, смены и выходные. Точный адрес не указан.",
+      "src": "OLX, 30.12.2026",
+      "prio": 2,
+      "posted": "2026-12-30",
+      "kw": [
+        "obsługa klienta",
+        "doradztwo w wyborze kosmetyków",
+        "kosmetyki naturalne",
+        "pielęgnacja skóry, ciała i włosów",
+        "nawiązywanie kontaktu z klientami",
+        "pozytywne nastawienie",
+        "uśmiech",
+        "chęć zdobywania wiedzy o kosmetykach",
+        "dbanie o miejsce pracy",
+        "standardy obsługi",
+        "praca zmianowa",
+        "praca w weekendy",
+        "status studenta lub ucznia"
+      ],
+      "cvt": {
+        "headline": "Doradczyni klienta w sklepie z kosmetykami naturalnymi",
+        "first": "exp",
+        "profile": "O pielęgnacji włosów rozmawiałam z klientami przez **trzy lata praktyki w salonie**: pytałam, czego potrzebują, i pomagałam **wybrać odpowiedni kosmetyk**. Z wykształcenia jestem fryzjerką. Teraz chcę poznać kosmetyki naturalne oraz pielęgnację skóry i ciała, żeby doradzać jeszcze szerzej.",
+        "exp": [
+          "Pomagałam w wyborze kosmetyków, biorąc pod uwagę rodzaj włosów i potrzeby klientów{n}.",
+          "Tłumaczyłam prostymi słowami, jak używać produktu w domu, i proponowałam coś do kompletu.",
+          "Witałam klientów, nawiązywałam rozmowę i dbałam o miłą atmosferę wizyty.",
+          "Sprawdzałam, których kosmetyków zaczyna brakować, uzupełniałam je i odpowiednio przechowywałam.",
+          "Dbałam o czystość miejsca pracy oraz powierzone narzędzia.",
+          "Używałam kosmetyków do mycia, pielęgnacji i stylizacji podczas usług, więc znam je z praktyki."
+        ],
+        "skills": [
+          "Doradztwo kosmetyczne: pielęgnacja włosów, dobór produktu, objaśnianie zastosowania.",
+          "Kontakt z klientem: uśmiech, pozytywne nastawienie, uważne słuchanie.",
+          "Porządek w sklepie: uzupełnianie kosmetyków, czystość, dbałość o miejsce pracy.",
+          "Kierunek rozwoju: kosmetyki naturalne, pielęgnacja skóry i ciała."
+        ]
+      }
+    },
+    {
+      "added": "2026-12-31",
+      "phone": "",
+      "email": "",
+      "id": "salon-urody-jesiolowska-grunwald-2026-12",
+      "group": "salon",
+      "cv": "salon",
+      "tpl": "ogloszenie",
+      "name": "Salon Urody Karolina Jesiołowska",
+      "role": "fryzjerka",
+      "area": "Grunwald",
+      "address": "",
+      "web": "https://www.olx.pl/oferta/praca/stanowisko-fryzjer-CID4-ID1dcQJU.html",
+      "pay": "4 000–7 000 zł/мес. brutto",
+      "contract": "umowa o pracę, niepełny etat",
+      "about": "Салон красоты в районе Grunwald, неполная ставка по umowa o pracę, смены. Ищут парикмахера с опытом, но сколько лет, не пишут: всё остальное обещают обсудить на собеседовании. Честно скажи, что у тебя диплом и три года школьной практики, и спроси, готовы ли доучить. Нужны CV и książeczka sanepidowska. Точный адрес не указан.",
+      "src": "OLX, 30.12.2026",
+      "prio": 3,
+      "posted": "2026-12-30",
+      "kw": [
+        "fryzjer",
+        "doświadczenie zawodowe",
+        "książeczka sanepidowska",
+        "praca zmianowa",
+        "niepełny etat"
+      ],
+      "cvt": {
+        "headline": "Fryzjerka po szkole branżowej, z praktyką w salonie",
+        "first": "exp",
+        "profile": "Za mną **trzy lata regularnej pracy w salonie** w ramach praktyki i **dyplom zawodowy fryzjera**. Znam codzienny rytm salonu: od przygotowania stanowiska, przez mycie i układanie włosów, po rozmowę z klientem. Szukam stałego miejsca, w którym będę doskonalić strzyżenie i koloryzację przy bardziej doświadczonych koleżankach.",
+        "exp": [
+          "Wykonywałam podstawowe usługi fryzjerskie, a przy trudniejszych asystowałam mistrzom.",
+          "Myłam i układałam włosy{n}, wcześniej dobierając odpowiednią pielęgnację.",
+          "Przed każdą usługą szykowałam narzędzia, kosmetyki i stanowiska{z}.",
+          "Pytałam klientów o oczekiwania i podpowiadałam, jaka usługa lub kosmetyk się sprawdzi.",
+          "Po usługach dezynfekowałam narzędzia, przestrzegając higieny i BHP.",
+          "Pilnowałam, by w salonie nie brakowało kosmetyków."
+        ],
+        "skills": [
+          "Praca przy włosach: mycie, pielęgnacja, układanie, podstawowe usługi fryzjerskie.",
+          "Zaplecze salonu: przygotowanie narzędzi, dezynfekcja, zapas kosmetyków.",
+          "Rozmowa z klientem: pytanie o potrzeby, doradztwo, uprzejmość.",
+          "Kierunek rozwoju: strzyżenie, koloryzacja."
+        ]
+      }
+    },
     {
       "added": "2026-12-30",
       "phone": "",
@@ -627,12 +779,12 @@
       "area": "Stare Miasto",
       "address": "ul. Święty Marcin 51, 61-806 Poznań",
       "web": "https://www.olx.pl/oferta/praca/szukamy-fryzjerki-do-salonu-w-centrum-miasta-lub-wynajem-stanowisko-fryzjerskie-CID4-ID1dPNXp.html",
-      "pay": "ставка + % от услуг, сумма не указана",
-      "contract": "вид договора не указан, pełny etat",
+      "pay": "6 000–9 000 zł/мес. brutto, ставка + % от услуг",
+      "contract": "umowa o pracę, zlecenie, staż и другие; pełny etat",
       "about": "Выставлено сегодня, салон в самом центре, зовут и украинок, польский не обязателен. Берут ли начинающих, не написано: сразу скажи, что ты после школы, и спроси о месте помощницы. Соглашайся на ставку с процентом, а не на аренду кресла, и уточни договор.",
-      "src": "OLX, 24.12.2026",
+      "src": "OLX, 31.12.2026",
       "prio": 2,
-      "posted": "2026-12-25",
+      "posted": "2026-12-31",
       "kw": [
         "usługi fryzjerskie",
         "obsługa klientek",

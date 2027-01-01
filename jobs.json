@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "jobs": [
     {
       "added": "2026-12-31",
@@ -172,7 +172,7 @@
       "until": "2027-01-28",
       "src": "pracuj.pl, 29.12.2026",
       "prio": 3,
-      "posted": "2026-12-29",
+      "posted": "2027-01-01",
       "kw": [
         "obsługa klienta",
         "doradztwo",
@@ -730,7 +730,7 @@
       "about": "Опыт и CV не нужны, договор umowa o pracę сразу без испытательного срока. Полставки: советовать косметику, работать на кассе, раскладывать товар и собирать интернет-заказы. Смены и выходные. Отбор проходит через онлайн-игру на сайте фирмы. Это запасной вариант, не салон.",
       "src": "OLX, 24.12.2026",
       "prio": 3,
-      "posted": "2026-12-24",
+      "posted": "2026-12-31",
       "kw": [
         "doradzanie klientom",
         "dobór kosmetyków",
@@ -1599,7 +1599,8 @@
           "Sklep: estetyczny wygląd, ekspozycja, uzupełnianie towaru.",
           "Mocne strony: sumienność, zaangażowanie, komunikatywność, praca w zespole, chęć zdobywania wiedzy."
         ]
-      }
+      },
+      "closed": true
     },
     "drop-hair": {
       "posted": "2026-12-30",
